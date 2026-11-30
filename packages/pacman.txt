@@ -4,6 +4,7 @@ base
 base-devel
 bat
 batsignal
+btrfs-progs
 bluez
 bluez-utils
 brightnessctl
@@ -19,6 +20,7 @@ dnsmasq
 docker
 docker-compose
 dosfstools
+earlyoom
 efibootmgr
 eza
 fd
@@ -79,6 +81,7 @@ qt6-multimedia-ffmpeg
 qt6-svg
 ripgrep
 rtkit
+scrcpy
 seahorse
 slurp
 sof-firmware

@@ -25,28 +25,27 @@ case "$1" in
             Step s "volume ${1%\%}" 2>/dev/null)" = "b true" ] && exit 0 ;;
 esac
 
-# Same tiering convention as waybar's own battery icons elsewhere in this
-# desktop (different icon per range, not one static speaker glyph).
-#
-# Absolute paths, not theme names -- see brightness_osd.sh for the full
-# story: mako has no GTK-style theme resolution. candy-icons (Papirus's
-# replacement) ships these same four under `status/scalable`, real,
-# hardcoded-fill (confirmed `grep -c currentColor` is 0 on all four
-# before using them) -- scalable SVGs this time rather than a fixed
-# 32x32 raster, so no size tradeoff versus this repo's other 48x48
-# notification icons.
+# Standard symbolic icon names, not file paths (2026-11-24): akashvani, the
+# notification server, draws volume/brightness as an OSD slider and colours
+# it by the icon's name (audio-volume-* blue, display-brightness yellow); a
+# path showed a generic "N" and a plain white bar. A different icon per
+# range, like the bar's battery icons.
 volume_icon() {
     local pct="$1"
     if [ "$pct" -eq 0 ]; then
-        echo "/usr/share/icons/candy-icons/status/scalable/audio-volume-muted.svg"
+        echo "audio-volume-muted"
     elif [ "$pct" -lt 34 ]; then
-        echo "/usr/share/icons/candy-icons/status/scalable/audio-volume-low.svg"
+        echo "audio-volume-low"
     elif [ "$pct" -lt 67 ]; then
-        echo "/usr/share/icons/candy-icons/status/scalable/audio-volume-medium.svg"
+        echo "audio-volume-medium"
     else
-        echo "/usr/share/icons/candy-icons/status/scalable/audio-volume-high.svg"
+        echo "audio-volume-high"
     fi
 }
+
+# One replacing OSD (the synchronous hint); no app name of its own, so
+# volume and brightness share one slot (akashvani replaces per app).
+osd() { notify-send -h string:x-canonical-private-synchronous:sys-notify -u low -h int:value:"$1" -i "$2" "Volume" "$3"; }
 
 adjust_volume() {
     # $1 like "+5%" or "-5%" (as passed by sway/waybar bindings)
@@ -88,10 +87,10 @@ adjust_volume() {
 if [ "$1" = "mute-toggle" ]; then
     pactl set-sink-mute @DEFAULT_SINK@ toggle
     if pactl get-sink-mute @DEFAULT_SINK@ | grep -q yes; then
-        notify-send -h string:x-canonical-private-synchronous:sys-notify -u low -i "$(volume_icon 0)" "Volume" "Muted"
+        osd 0 "$(volume_icon 0)" "Muted"
     else
         percentage=$(pactl get-sink-volume @DEFAULT_SINK@ | grep -Po '\d+(?=%)' | head -n 1)
-        [ -n "$percentage" ] && notify-send -h string:x-canonical-private-synchronous:sys-notify -u low -h int:value:"$percentage" -i "$(volume_icon "$percentage")" "Volume" "${percentage}%"
+        [ -n "$percentage" ] && osd "$percentage" "$(volume_icon "$percentage")" "${percentage}%"
     fi
     exit 0
 fi
@@ -105,4 +104,4 @@ adjust_volume "$1"
 percentage=$(pactl get-sink-volume @DEFAULT_SINK@ | grep -Po '\d+(?=%)' | head -n 1)
 
 # Fire the notification with a progress bar
-[ -n "$percentage" ] && notify-send -h string:x-canonical-private-synchronous:sys-notify -u low -h int:value:"$percentage" -i "$(volume_icon "$percentage")" "Volume" "${percentage}%"
+[ -n "$percentage" ] && osd "$percentage" "$(volume_icon "$percentage")" "${percentage}%"

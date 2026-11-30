@@ -2,6 +2,9 @@
 # at a third of the CPU and disk share the desktop has (weight 30 vs 100):
 # a dev stack (postgres, an antivirus scanner, object storage) yields to the
 # apps you're using, and gets the whole machine when you aren't. Not a cap.
+# Memory: above 60% of this machine's RAM the kernel reclaims container memory
+# first (slower containers), before the desktop is squeezed (2026-11-24). A
+# soft line, not a kill: earlyoom still decides what closes when all is full.
 [Unit]
 Description=Docker containers (lower CPU and I/O weight than the desktop)
 Before=slices.target
@@ -9,3 +12,4 @@ Before=slices.target
 [Slice]
 CPUWeight=30
 IOWeight=30
+MemoryHigh=60%

@@ -36,6 +36,13 @@
   command line. Respect declined commands; never retry a denied request
   unasked, and never use it to get around a refusal. If `dvarapala` is
   missing, fall back to giving the commands as before.
+- **Secrets you need (an API token, a password)**: never ask the user to
+  paste one into the chat (it lands in the conversation's log), and never
+  ask them to run `read -s` (a `!` command has no keyboard). Ask dvarapala
+  with `"secrets": [{path, what, why}]` (alone or with commands): the user
+  types it into its window, it's saved to that file (0600, in their home,
+  never in a repo) before your commands run, and you only learn whether it
+  was saved. Read it from the file.
 - **Opening things in a browser** (links, URLs, HTML files you made): use
   `xdg-open <url-or-file>`, which opens the system's default browser,
   whatever it is. Never launch a specific browser (`google-chrome`,
@@ -45,12 +52,33 @@
   its tag, in its README, on its website and on its own screen where there's
   room. Never write or adapt a verse. The `tool-identity` skill has the
   details (vishvakarma gives it to every agent).
-- **Our tools' screens**: colour that means something (the theme's colours:
-  red danger, green done, yellow waiting, peach what to look for, accent where
-  you are), and forms that open read-only, so stray typing changes nothing.
-  The `tool-identity` skill has the details.
+- **Our tools' screens and websites look Spatial** (Vayu's design): graphite
+  glass that floats, very round, where you are shown by brighter glass or a
+  near-white pill, no glows; colour only where it means something (red danger,
+  green done, yellow waiting, peach what to look for), and forms that open
+  read-only, so stray typing changes nothing. The `tool-identity` skill has the
+  details.
 - **Every corner is rounded, in every tool** (a rule): frames, cards, bubbles, popups,
   buttons, progress bars and website boxes. In a terminal use `╭╮╰╯`, even beside
   heavy lines (`━┃`): Unicode has no heavy arc, and `┌┐└┘` or `┏┓┗┛` are never used.
   In CSS, a visible corner never has `border-radius: 0`. The only exceptions are
   what can't be rounded: fullscreen windows, and tmux's own pane borders.
+- **Every mobile app is true dark, with a light mode** (a rule, every app we
+  make for the phone): dark is the default and is *true* dark: the page is pure
+  black `#000000` (an OLED turns those pixels off), panels and cards rise from
+  it in the app's own dark shades, no grey or tinted "near-black" page. Light
+  mode follows the phone's setting and is soft, never glaring white: a warm
+  off-white page (parchment, not `#fff`), panels a step brighter, dark ink text,
+  the meaning colours deepened to keep 4.5:1. Both come from one palette per
+  mode (no colour hard-coded for one mode); the splash, status bar and Android
+  window match the mode; a terminal or a picture-like tile may stay dark. Check
+  both modes on a device or emulator before calling it done.
+- **Every list or search page gets search + sort** (a rule, every project: mobile,
+  web, admin panels, and the API behind them): a search bar that is case-insensitive
+  (several words in any order; a clear button; an empty state naming the search),
+  searching the fields agreed for that page (ask when unsure; by default the item's
+  name and its owner's name, e.g. campaign + brand name), sorting with the
+  usual options (newest, oldest, name A–Z / Z–A, plus what fits the data, current
+  sort visible, stable tie-break), and filters that combine with both. Search and
+  sort on the server when the list is paginated; client-side only when the whole
+  list is loaded. Test search, sort and their combination.

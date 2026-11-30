@@ -33,14 +33,7 @@ fi
 
 percentage=$(brightnessctl -m | cut -d, -f4 | tr -d '%')
 
-# Real (absolute-path) icon, not a theme name -- mako has no GTK-style
-# theme resolution, only ever searches hicolor/pixmaps plus icon-path
-# (see mako/config). Papirus used to solve this with a real-fill
-# display-brightness.svg; candy-icons (its replacement) has no icon of
-# that name at all (confirmed with `find`) -- preferences-desktop-display
-# is the closest real concept it does ship, confirmed `grep -c
-# currentColor` is 0 before using it, same discipline as everywhere else
-# in this repo that swapped in a stand-in icon.
-ICON=/usr/share/icons/candy-icons/preferences/scalable/preferences-desktop-display.svg
-
-[ -n "$percentage" ] && notify-send -h string:x-canonical-private-synchronous:sys-notify -u low -h int:value:"$percentage" -i "$ICON" "Brightness" "${percentage}%"
+# The standard symbolic icon name (2026-11-24): akashvani draws this as an
+# OSD slider and colours it by the name (display-brightness: yellow, as on
+# the bar). The old absolute path to a colour icon showed a generic "N".
+[ -n "$percentage" ] && notify-send -h string:x-canonical-private-synchronous:sys-notify -u low -h int:value:"$percentage" -i display-brightness "Brightness" "${percentage}%"

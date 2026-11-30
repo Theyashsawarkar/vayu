@@ -88,6 +88,17 @@ done < <(grep -hvE '^\s*(#|$)' "$DOTFILES_DIR"/system/etc/sysctl.d/*.conf)
 check "greetd uses tuigreet-launch" grep -q 'tuigreet-launch' /etc/greetd/config.toml
 check "tuigreet-ace built (/usr/local/bin/tuigreet-ace)" test -x /usr/local/bin/tuigreet-ace
 check "console font ter-v24n-ace set" grep -qx 'FONT=ter-v24n-ace' /etc/vconsole.conf
+# Swap: 8 GiB zram + 8 GiB disk swapfile (zram-generator.conf,
+# /etc/vayu/ensure-swapfile). Sizes in bytes, as swapon reports them:
+# a page or so under 8 GiB (the swap header).
+swap_size() { swapon --noheadings --bytes --show=NAME,SIZE | awk -v n="$1" '$1 == n { print $2 }'; }
+gib8=$((8 * 1024 * 1024 * 1024))
+z=$(swap_size /dev/zram0)
+if [ "${z:-0}" -ge $((gib8 - 1024 * 1024)) ] && [ "${z:-0}" -le "$gib8" ]; then ok "zram swap 8 GiB"; else bad "zram swap is ${z:-off} bytes, want 8 GiB (zram-generator.conf applies at the next boot)"; fi
+sf=$(swapon --noheadings --show=NAME | grep -E '^/(swap/)?swapfile$' | head -1)
+s=$( [ -n "$sf" ] && swap_size "$sf")
+if [ "${s:-0}" -ge $((gib8 - 1024 * 1024)) ] && [ "${s:-0}" -le "$gib8" ]; then ok "disk swapfile 8 GiB ($sf)"
+else bad "disk swapfile is ${s:-off}, want 8 GiB (journalctl -b -u vayu-swapfile says why: it grows to 8 GiB by itself once the disk has room)"; fi
 
 section "System services"
 for u in "${SYSTEM_UNITS_NOW[@]}" "${SYSTEM_UNITS_ENABLE[@]}"; do

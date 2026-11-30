@@ -28,7 +28,8 @@ systemctl --user start sway-session.target || log "couldn't start sway-session.t
 UNITS="waybar.service vyom.service nada.service bar-events.service
   sway-audio-idle-inhibit.service
   swaylock-on-sleep.service batsignal.service cliphist@text.service cliphist@image.service
-  pramana.service drishya.service vishvakarma.service sutradhar.service"
+  pramana.service drishya.service vishvakarma.service sutradhar.service
+  earlyoom-notify.service"
 # shellcheck disable=SC2086 # a list of unit names
 for u in $UNITS; do
   systemctl --user restart "$u" || log "couldn't start $u (journalctl --user -u $u)"

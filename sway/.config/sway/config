@@ -135,7 +135,7 @@ bindsym $mod+Mod1+space exec ~/.local/bin/nada ctl toggle
 bindsym $mod+Mod1+period exec ~/.local/bin/nada ctl next
 #: Play previous song (nāda)
 bindsym $mod+Mod1+comma exec ~/.local/bin/nada ctl prev
-for_window [app_id="^dev\.vayu\.Nada$"] floating enable, resize set 1180 720, move position center, blur enable, corner_radius 20, shadows enable
+for_window [app_id="^dev\.vayu\.Nada$"] floating enable, resize set 1180 720, move position center, blur enable, corner_radius 28, shadows enable
 # Settings: vinyasa (github.com/Theyashsawarkar/vinyasa, installed by kosha):
 # themes for every tool (through varna), fonts, wallpaper, windows. Floating
 # glass, like nāda.
@@ -143,11 +143,11 @@ for_window [app_id="^dev\.vayu\.Nada$"] floating enable, resize set 1180 720, mo
 bindsym $mod+comma exec ~/.local/bin/vinyasa
 #: Open settings (vinyasa, second key)
 bindsym $mod+Shift+equal exec ~/.local/bin/vinyasa
-for_window [app_id="^dev\.vayu\.Vinyasa$"] floating enable, resize set 1180 760, move position center, blur enable, corner_radius 20, shadows enable
+for_window [app_id="^dev\.vayu\.Vinyasa$"] floating enable, resize set 1180 760, move position center, blur enable, corner_radius 28, shadows enable
 # The mini player (nāda's `z`) is a layer-shell surface in the corner.
 layer_effects "nada" {
     blur enable
-    corner_radius 18
+    corner_radius 24
     shadows enable
 }
 
@@ -156,7 +156,7 @@ layer_effects "nada" {
 # prompt (apps asking for admin rights, github.com/Theyashsawarkar/pramana).
 # Float them centred with the glass blur the other popups have, above
 # whatever is on screen.
-for_window [app_id="^io\.github\.theyashsawarkar\.(Dvarapala|Pramana)$"] floating enable, move position center, blur enable, corner_radius 20, shadows enable, sticky enable
+for_window [app_id="^io\.github\.theyashsawarkar\.(Dvarapala|Pramana)$"] floating enable, move position center, blur enable, corner_radius 28, shadows enable, sticky enable
 
 # mpv's video window (music-search.py's play action, audio-only mode
 # never creates a window at all) -- floating and centered rather than
@@ -190,8 +190,22 @@ bindsym $mod+Shift+y exec ~/.local/bin/drishya
 bindsym $mod+Control+y exec ~/.local/bin/drishya quit
 # Every drishya window floats at 80%; the mini player's rule comes after
 # and overrides size and place (sway runs matching rules in order).
-for_window [app_id="^dev\.vayu\.Drishya$"] floating enable, resize set 80 ppt 80 ppt, move position center, blur enable, corner_radius 20, shadows enable
-for_window [app_id="^dev\.vayu\.Drishya$" title="^drishya mini$"] sticky enable, resize set 25 ppt 25 ppt, move position 73 ppt 72 ppt, corner_radius 14
+for_window [app_id="^dev\.vayu\.Drishya$"] floating enable, resize set 80 ppt 80 ppt, move position center, blur enable, corner_radius 28, shadows enable
+for_window [app_id="^dev\.vayu\.Drishya$" title="^drishya mini$"] sticky enable, resize set 25 ppt 25 ppt, move position 73 ppt 72 ppt, corner_radius 20
+# btop, opened by a click on the bar's CPU/RAM capsule: a floating window
+# over what you were doing, closed with q.
+for_window [app_id="^dev\.vayu\.Btop$"] floating enable, resize set 70 ppt 70 ppt, move position center, blur enable, corner_radius 28, shadows enable
+
+# The Android emulator. `phone-emu` runs it without a window and scrcpy shows
+# the phone: one floating window, the phone's shape.
+for_window [app_id="^dev\.vayu\.PhoneEmu$"] floating enable, move position center, corner_radius 28, shadows enable
+# The emulator's own window (Android Studio, or `emulator` run by hand), which
+# is XWayland: tiled, it draws the phone at a fixed size and leaves the rest
+# of the tile white. Its toolbar is a second window that sway centres (behind
+# the phone) just after mapping it, so it's moved beside the phone a moment
+# later.
+for_window [class="^Emulator$" title="^Android Emulator"] floating enable, border none, move position center, corner_radius 28, shadows enable
+for_window [class="^Emulator$" title="^Emulator$"] floating enable, border none, exec ~/.config/sway/scripts/emulator_toolbar.sh
 
 # Cycle notification mode (normal -> silent -> dnd -> normal) -- same
 # script and same three-state cycle the waybar bell's scroll wheel uses
@@ -219,15 +233,17 @@ bindsym $mod+Shift+slash exec $vyom mudra
 
 ### Window Look & Feel (Classy Minimalist)
 # Core border style for windows
-default_border pixel 2
-default_floating_border pixel 2
+# Spatial: a thin rim, not a frame. varna's sway.conf (included last) sets
+# these from the theme too (ui.border_width, ui.gaps, ui.radius).
+default_border pixel 1
+default_floating_border pixel 1
 font pango:JetBrainsMono Nerd Font 12
 
 # --- Window Geometry (Margins / Gaps) ---
 # Inner gaps separate adjacent windows from each other
-gaps inner 4
+gaps inner 8
 # Outer gaps separate windows from the screen edges and Waybar
-gaps outer 4
+gaps outer 8
 # inverse_outer (not plain "on"): outer (screen-edge) gaps show
 # specifically when a workspace has exactly one window -- the common
 # case -- so there's always a visible margin to the screen edge then.
@@ -242,13 +258,16 @@ smart_gaps inverse_outer
 # should just stay there, not silently toggle away to wherever you'd
 # been previously. Sway's default (off) is what's wanted here.
 
-# --- SwayFX Aesthetics (Rounded Corners & Shadows) ---
-# Smooth corners that match the curvature of your Waybar pills
-corner_radius 12
-# Subtle drop-shadows to give windows separation from the wallpaper
+# --- SwayFX: the Spatial look (docs/ARCHITECTURE.md, "One look") ---
+# Very round windows that float on big soft shadows, and a deep blur behind
+# glass (strong enough that text on a panel never fights the wallpaper).
+corner_radius 20
 shadows on
-shadow_blur_radius 20
-shadow_color #0000007F
+shadow_blur_radius 40
+shadow_color #00000080
+blur_passes 3
+blur_radius 8
+blur_saturation 1.3
 
 # Real compositor-level background blur behind every Vyom panel (the
 # launcher and system panels), via SwayFX's layer_effects (scenefx). This
@@ -258,43 +277,37 @@ shadow_color #0000007F
 # so over a dark part a panel looked solid; without it the panel blurs
 # the windows actually behind it, which always reads as glass.
 # The card fills the surface exactly, so corner_radius is its CSS
-# border-radius (vyom/style.css).
+# border-radius (vyom/style.css: 28 px).
 layer_effects "vyom" {
     blur enable
-    corner_radius 20
+    corner_radius 28
     shadows enable
+}
+
+# The bar: its capsules are glass too (waybar/style.css, "Spatial"), so
+# SwayFX blurs behind them; blur_ignore_transparent keeps the gaps between
+# capsules clear. No shadows: one would frame the whole bar as a box.
+layer_effects "waybar" {
+    blur enable
+    blur_ignore_transparent enable
 }
 
 # The notification popups: akashvani's (inside Vyom), one layer surface
 # named "notifications" holding every card with a gap between them.
 # blur_ignore_transparent blurs only the cards, not the transparent gaps
 # between and around them; corner_radius matches the cards' CSS
-# border-radius (the theme's radius, 12 px: varna's vyom.css). No shadows: a
+# border-radius (the theme's radius, 20 px: varna's vyom.css). No shadows: a
 # surface's shadow would frame the whole stack, gaps included, as one box.
 layer_effects "notifications" {
     blur enable
     blur_ignore_transparent enable
-    corner_radius 12
+    corner_radius 20
 }
 
-# --- Theme Window Borders ---
-# Color configuration for window frames
-# Focused border: Red. Went Mauve -> Sapphire -> Lavender -> Mauve before
-# this -- asked for something more "dominant" than Mauve read as. Red is
-# the single boldest, most commanding hue in this palette -- everywhere
-# else in this setup it's reserved for real alerts (network disconnected,
-# battery critical, the power button), which is a real trade-off worth
-# naming: unlike those, this is a *persistent* fixture on every focused
-# window, not a transient alert, and the two read differently enough in
-# practice (a thin border outline vs. a whole waybar pill going red) that
-# it shouldn't actually get mistaken for "something's wrong" -- but flag
-# it if it ever does read that way.
-# class                 border  bground text    indicator child_border
-client.focused          #F38BA8 #11111B #CDD6F4 #F38BA8   #F38BA8
-client.focused_inactive #45475A #1E1E2E #A6ADC8 #45475A   #45475A
-client.unfocused        #313244 #1E1E2E #6C7086 #313244   #313244
-# Urgent = danger red, the same as everywhere else in this setup.
-client.urgent           #DC2626 #11111B #CDD6F4 #DC2626   #DC2626
+# --- Window borders ---
+# The theme sets them (varna's sway.conf, included at the end): in Vayu's
+# Spatial look a focused window has a thin light rim and the others almost
+# none; urgent is red.
 
 
 ### Wallpaper configuration

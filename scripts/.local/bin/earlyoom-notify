@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Turns earlyoom's kills (system journal) into a notification, so a test
+# run or browser tab that vanished says why. Run by earlyoom-notify.service
+# for the whole session. earlyoom itself runs as root with no way to reach
+# the session's notification daemon, hence this watcher. The user can read
+# the system journal (wheel), so no privileges are needed.
+#
+# earlyoom logs e.g.:
+#   sending SIGTERM to process 4321 uid 1000 "node": oom_score 712, VmRSS 3120 MiB, cmdline "..."
+set -uo pipefail
+journalctl -f -n0 -o cat -u earlyoom.service --grep '^sending SIG' |
+while IFS= read -r line; do
+  name=$(sed -nE 's/.*"([^"]*)": oom_score.*/\1/p' <<<"$line")
+  rss=$(sed -nE 's/.*VmRSS ([0-9]+) MiB.*/\1/p' <<<"$line")
+  pid=$(sed -nE 's/.*to process ([0-9]+).*/\1/p' <<<"$line")
+  echo "earlyoom closed ${name:-?} (pid ${pid:-?}, ${rss:-?} MiB)" >&2
+  notify-send -a earlyoom -u critical -i dialog-warning \
+    "Memory full: closed ${name:-a process}" \
+    "It was using ${rss:-?} MiB (pid ${pid:-?}). earlyoom closed it so the laptop wouldn't freeze. Details: journalctl -u earlyoom"
+done

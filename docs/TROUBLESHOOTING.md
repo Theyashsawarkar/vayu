@@ -469,6 +469,29 @@ machine starts and it shows. To have it every time again, set `timeout 3` in
 `/boot/loader/loader.conf`, and drop the `loader.conf` block in `system/apply.sh`,
 or the next run sets it back.
 
+## Phone emulator: the toolbar covers the phone, or stays behind when I move it
+
+The Android emulator's toolbar is a separate window, which sway can't attach
+to the phone's. It is placed beside a centred phone once, when it opens; drag
+it with `Super` + left mouse after that. `phone-emu` has no toolbar: it shows
+the phone with scrcpy (`Alt+b` back, `Alt+h` home, `Alt+s` recent apps).
+If it says the emulator stopped: `journalctl --user -u phone-emu -e`.
+
+## Look: panels look washed out, or the old colours came back
+
+The Spatial look is glass: it needs SwayFX's blur behind it. Without blur
+(plain sway, or a GPU that can't do it) the panels show the wallpaper sharply
+and text is harder to read; raise the glass with `varna set ui.glass 0.7`.
+If the old mauve look is back after an update, the theme wasn't re-applied:
+
+```sh
+varna apply vayu          # Vayu's own theme, Spatial
+swaymsg reload            # corners, blur, shadows
+systemctl --user restart vyom waybar
+```
+
+The previous look is still a theme: `varna apply catppuccin-mocha`.
+
 ## Video: a site won't play a video, or plays it in low quality
 
 Zen and Firefox have AV1 turned off on GPUs that can't decode it
@@ -477,6 +500,37 @@ that only offers AV1 (rare) then can't play. To allow it, set `media.av1.enabled
 to true in `about:config` and delete that line from the marked block in the
 profile's `user.js` (`browser-perf-prefs` writes it back on the next login: remove
 the AV1 lines from the script too).
+
+## Freeze: the laptop stops responding (mouse, keyboard, bar all stuck)
+
+Almost always memory running out: when RAM and swap are full, Linux keeps
+re-reading programs from disk and everything stalls for minutes, long before
+the kernel's own OOM killer acts. Look for `Under memory pressure` near the
+end of `journalctl -b -1`.
+
+What guards against it now:
+- **earlyoom** closes the biggest process (test runners, node workers,
+  databases and browser tabs first; never sway, the bar, kitty, tmux or
+  Claude) once available RAM is under 5% and free swap under 40%. You get a
+  red notification naming it; `journalctl -u earlyoom` has the details.
+  Thresholds and lists: `system/etc/default/earlyoom`, then
+  `system/apply.sh`.
+- **Swap**: 8 GiB zram + 8 GiB `/swap/swapfile`, recreated at boot if it
+  goes missing or changes size (`journalctl -b -u vayu-swapfile`). It keeps
+  10 GiB of the disk free: short of room it makes a smaller one and grows it
+  to 8 GiB at a later boot, and never shrinks one it made.
+- **CPU**: autogroup scheduling, so one terminal's build shares the CPU with
+  the desktop instead of crowding it out. **Containers**: Docker's slice gets
+  less CPU and disk time, and its memory is reclaimed first above 60% of RAM.
+- **The bar's CPU chip and RAM stick** turn yellow at 70% and red at 90%
+  (hover for the numbers). Click one for btop and close what you don't need.
+
+Trade-off: earlyoom will sometimes close a test run or a tab you wanted,
+rather than let the machine hang. systemd-oomd is masked on purpose: it
+kills whole cgroups, and the whole desktop is one (`session-N.scope`).
+
+If it's frozen right now: hold Alt+PrtSc and press S, U, B a second apart
+(sync, read-only, reboot); safer than the power button.
 
 ## Docker: containers are slow while I work
 

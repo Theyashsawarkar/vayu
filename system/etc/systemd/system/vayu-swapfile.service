@@ -1,0 +1,16 @@
+# Puts the 8 GiB disk swapfile back at every boot if it is missing or the
+# wrong size, then switches it on (behind zram). See
+# /etc/vayu/ensure-swapfile. Owns the swapfile: there is no fstab line for
+# it, so nothing else can switch on a stale one.
+[Unit]
+Description=Vayu disk swapfile (8 GiB, overflow behind zram)
+After=local-fs.target
+Before=earlyoom.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/etc/vayu/ensure-swapfile
+
+[Install]
+WantedBy=multi-user.target

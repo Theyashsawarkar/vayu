@@ -12,7 +12,7 @@ charge: an agent can ask, only you can approve.
 
 | Tool | What it does | How agents use it |
 |---|---|---|
-| [dvarapala](#dvarapala) | Runs the commands an agent can't run itself, as root or as you, after you see each one and why (marked ROOT or YOU) and tick which to allow; your password once for the root ones. | `dvarapala` (JSON on stdin), or the MCP tool `request_commands` |
+| [dvarapala](#dvarapala) | Runs the commands an agent can't run itself, as root or as you, after you see each one and why (marked ROOT or YOU) and tick which to allow; your password once for the root ones. It also asks you for a secret an agent needs (a token): you type it into its window and it's saved to a file only you can read, never shown to the agent. | `dvarapala` (JSON on stdin), or the MCP tool `request_commands` |
 | [vishvakarma](#vishvakarma) | Every skill and MCP tool of Vayu's, in every agent (Claude Code on every account, Codex, opencode, Gemini CLI), every session. | Nothing to do: it's already there |
 | [ekatva](#ekatva) | Your phone: status, ring, lock, SMS, calls, its clipboard and files; an SMS or a call only after you allow it. | `ekatva mcp` (MCP server), or the `ekatva` command |
 | [sutradhar](#sutradhar) | Your real browser (Chrome, Firefox, Zen): tabs, reading pages, clicking, typing, uploads, downloads, like you; payments, passwords and OTPs are always handed to you. | `sutradhar mcp` (MCP server), or `sutradhar call <tool> [json]` |

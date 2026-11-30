@@ -378,28 +378,46 @@ whose stderr went elsewhere). Python tools (vyom, nada) log through
 warning and up, `vayu-logs <tool>` one tool, `--list` who logged what,
 `-f` follow).
 
-## One look: every popup is a Vyom-style glass panel
+## One look: Spatial, graphite glass that floats
 
-Every floating surface (Vyom's panels, nāda, vinyasa, dvarapala's root
-approval, notifications, tmux popups) follows one visual language, so the
-desktop reads as one thing. Vyom's panels are the reference. A new popup
-follows it:
+Every floating surface (Vyom's panels, nāda, drishya, vinyasa, dvarapala's
+root approval, notifications, the bar's capsules, tmux popups) and every tool's
+website follows one visual language, Spatial (chosen 2026-11-25 over liquid
+glass, aurora, Material You, clay, soft UI, minimal and poster), so the desktop
+reads as one thing. Vyom's panels are the reference (`vyom/style.css`). A new
+surface follows it:
 
-- **Glass**: the theme's `base` at varna's `ui.glass` (0.55) over the
-  compositor's blur: `layer_effects` for layer surfaces, a `for_window ...
-  blur enable, corner_radius 20, shadows enable` rule for windows (nāda,
-  vinyasa, dvarapala in sway's config). dvarapala alone stays at 0.84: what's
-  behind a root prompt must never read as part of it.
-- **Shape**: 20 px corners on the panel, 12 px on rows and cards, 10 px on
-  buttons, inputs and pills; a 1 px border in the accent (soft on panels).
-- **Structure**: a top bar with the mode pill (a glyph and the tool's name
-  on its colour at 15%), the content, then a footer of key caps
-  (`Enter` copy · `Esc` close) and a status on the right.
-- **Colour**: only the theme's, through varna (palette.json or a
-  generated include); the accent frames popups and marks the selection;
-  status colours only for status. Nothing hard-coded except a fallback.
-- **Type**: the interface font for UI text (notifications too), the mono
-  font only for code, commands and key caps.
+- **Glass**: the theme's `base` at varna's `ui.glass` (0.44 in Vayu) with a
+  faint white lift, over the compositor's blur (`blur_passes 3`,
+  `blur_radius 8`, `blur_saturation 1.3`): `layer_effects` for layer surfaces,
+  a `for_window ... blur enable, corner_radius 28, shadows enable` rule for
+  floating windows. A 1 px white hairline (about 13%) and a lit top edge
+  (`inset 0 1px` white at about 15%); big soft shadows (`shadow_blur_radius 40`).
+  dvarapala alone stays nearly solid: what's behind a root prompt must never
+  read as part of it.
+- **Shape**: very round. Panels and floating windows 28 px, tiled windows
+  20 (`ui.radius`), cards, tiles and rows 18 to 24 px; buttons, inputs,
+  search bars, tabs, chips, segmented controls, sliders and progress bars
+  are pills; icons sit in circles.
+- **Where you are**: brighter glass, not a hue. The accent is near-white:
+  the selection is the accent at about 15% with a light 1 px rim, and the one
+  current thing (the workspace, the main button, NORMAL mode) is a filled
+  near-white pill with dark text. Never a coloured left bar or frame.
+- **Colour**: only the theme's, through varna, and only where it means
+  something: red danger, green done or on, yellow waiting, peach look here,
+  teal and blue for status. A tile's icon fills with its colour only when it's
+  on. No glows. Nothing hard-coded except a fallback.
+- **Structure**: a top bar with the mode pill (a glyph and the tool's name),
+  the content, then a footer of key caps (`Enter` copy, `Esc` close) and a
+  status on the right.
+- **Type**: the interface font (Adwaita Sans) for UI text, the mono font only
+  for code, commands and key caps; sentence case, no all-caps labels in new
+  work.
+- **Websites**: the shared `scripts/build-site.py` (every tool repo has the
+  same copy) draws the same look: a floating glass navigation pill,
+  near-white for links and the main button, glass cards and code, and the
+  tool's own colour only as its signature (the logo's glow, the shloka's line,
+  the release dots).
 
 The settings that tie them together live in varna: `ui.glass`, the
 palette, the fonts. Change them there, never per tool.
@@ -583,8 +601,10 @@ Masking left the resume setup behind. The 2026-09-29 stability pass
 found and removed it: `resume=`/`resume_offset=` in `/etc/kernel/cmdline`
 (the UKI's command line), the `resume` hook in `/etc/mkinitcpio.conf`'s
 `HOOKS`, and a 12 GB `/swapfile` sized to hold a hibernation image (RAM
-is 9.6 GB). The swapfile is now 4 GB of plain overflow behind the 4 GB
-zram swap, and nothing reads a resume image any more. If any of these
+is 9.6 GB). The swapfile was then 4 GB of plain overflow behind a 4 GB
+zram swap, and nothing reads a resume image any more. (Since 2026-11-24:
+8 GiB zram plus an 8 GiB `/swap/swapfile` in its own btrfs subvolume,
+re-checked at every boot by `vayu-swapfile.service`; see CHANGELOG.) If any of these
 comes back, hibernate is half set up again.
 
 Verified live across multiple real lid close/open cycles afterward:
@@ -773,7 +793,8 @@ clean up the now-dangling `~/.config/sway/scripts/lock.sh` symlink it left behin
 Both used to be `nwg-bar` button popups (`volume.json`, and no popup at all for
 brightness). Neither belongs in a button grid -- adjusting volume/brightness is
 fundamentally a "drag to a value" interaction, and `nwg-bar` categorically can't
-render one (buttons only, confirmed reading its Go source). Replaced with:
+render one (buttons only, confirmed reading its Go source). Replaced with
+the two modules below.
 
 - **`pulseaudio` waybar module**: click = mute/unmute (`sway/.config/sway/scripts/volume_osd.sh
   mute-toggle`), right-click = `pavucontrol` (a real GTK mixer with per-device drag

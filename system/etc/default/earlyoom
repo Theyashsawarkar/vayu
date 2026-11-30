@@ -1,0 +1,31 @@
+# earlyoom: closes the biggest memory hog *before* the laptop freezes.
+#
+# Why: when RAM and swap run out, the kernel's own OOM killer waits until
+# there is truly nothing left. Long before that, Linux keeps dropping the
+# code of running programs and re-reading it from disk, so the mouse,
+# keyboard and bar stop for minutes (2026-11-24: four Claude sessions, a
+# browser and vitest's integration workers + mongod froze this machine
+# solid). systemd-oomd was the old answer but is masked: it kills whole
+# cgroups, and sway plus every app started from it share one
+# (session-N.scope), so it would close the entire desktop.
+#
+# When:  available RAM <= 5% AND free swap <= 40%. Swap is 8 GB zram + 8 GB
+#        /swap/swapfile, so this fires once zram is full and the disk
+#        swapfile is a few GB in: slow, but before it thrashes. At half
+#        of both (2.5% / 20%) it sends SIGKILL instead of SIGTERM.
+# Whom:  the process with the highest oom_score, preferring the usual
+#        runaway dev jobs (test runners, node workers, databases, Gradle,
+#        a browser's content processes) and never the desktop itself
+#        (sway, the bar, Vyom, the terminal, tmux, Claude sessions, ssh).
+# Tell:  earlyoom-notify.service (a user unit) turns each kill in the
+#        journal into a critical notification naming the process.
+#
+# systemd splits $EARLYOOM_ARGS on whitespace and passes quotes through
+# literally, so the regexes have no spaces or quotes ('.' stands for the
+# space in Firefox/Zen's "Isolated Web Co").
+# Node renames its main thread, so a vitest worker shows up as
+# "node-MainThread": hence node.*. ekatva's service names itself
+# "ekatva-daemon" so it isn't taken for one (2026-11-30: killed twice while a
+# Gradle build filled memory, and the phone lost the laptop); avoided, with
+# ekatva-link, as part of the desktop.
+EARLYOOM_ARGS="-r 0 -m 5 -s 40 --prefer ^(node.*|vitest|jest|mongod.*|postgres|java|gradle.*|kotlin.*|tsserver|esbuild|Isolated.Web.Co|Web.Content|chromium|chrome)$ --avoid ^(systemd.*|sway|Xwayland|waybar|vyom|greetd|kitty|tmux.*|claude|sshd|pipewire.*|wireplumber|dbus.*|ekatva-daemon|ekatva-link)$"

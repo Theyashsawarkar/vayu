@@ -9,7 +9,8 @@ SYSTEM_UNITS_NOW=(
   bluetooth.service
   docker.socket             # docker starts on first use, not at boot
   power-profiles-daemon.service
-  systemd-oomd.service
+  earlyoom.service          # closes the biggest memory hog before a freeze (/etc/default/earlyoom)
+  vayu-swapfile.service     # keeps the 8 GiB disk swapfile there and on (/etc/vayu/ensure-swapfile)
   systemd-timesyncd.service
   fstrim.timer
   ufw.service
@@ -38,6 +39,9 @@ SYSTEM_UNITS_MASKED=(
   suspend-then-hibernate.target
   systemd-tpm2-setup-early.service systemd-pcrproduct.service
   systemd-pcrlogin@.service
+  # systemd-oomd kills whole cgroups, and sway and every app share one
+  # (session-N.scope): it would close the desktop. earlyoom replaces it.
+  systemd-oomd.service systemd-oomd.socket
 )
 
 # User units enabled and started now.

@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+# Android emulator without its own window: it runs headless (a user unit, so
+# its log is in the journal) and scrcpy shows the phone in one Wayland window
+# that keeps the phone's shape at any size. Closing the window leaves the
+# phone running.
+set -euo pipefail
+
+usage() {
+    cat <<'USAGE'
+phone-emu [open] [AVD]   start the emulator if none is running, and show it
+phone-emu start [AVD]    start it without a window (for tests and agents)
+phone-emu stop           stop the emulator phone-emu started
+phone-emu status         say whether an emulator is running
+phone-emu list           list the AVDs
+
+Without AVD: $PHONE_EMU_AVD, else the first one.
+With several phones running, $PHONE_EMU_SERIAL (emulator-5554) picks one.
+$PHONE_EMU_HEIGHT (700) sets the window's height in pixels.
+USAGE
+}
+
+unit=phone-emu.service
+port=${PHONE_EMU_PORT:-5554}
+
+die() { echo "phone-emu: $*" >&2; exit 1; }
+
+find_tool() { # name, folder in the SDK
+    local sdk
+    for sdk in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" "$HOME/Android/Sdk" /opt/android-sdk; do
+        if [[ -n $sdk && -x $sdk/$2/$1 ]]; then echo "$sdk/$2/$1"; return; fi
+    done
+    command -v "$1" || die "$1 not found (set ANDROID_HOME to the Android SDK)"
+}
+adb=$(find_tool adb platform-tools)
+
+# The emulator to use: one that is already up, whoever started it. The port
+# of phone-emu's own (it may not be in adb's list yet) comes first.
+running() {
+    if [[ -n ${PHONE_EMU_SERIAL:-} ]]; then echo "$PHONE_EMU_SERIAL"; return; fi
+    if systemctl --user -q is-active "$unit"; then echo "emulator-$port"; return; fi
+    "$adb" devices 2>/dev/null | awk '/^emulator-/ && $2 != "offline" { print $1; exit }'
+}
+
+start() {
+    local emulator avd serial
+    serial=$(running)
+    if [[ -n $serial ]]; then
+        [[ -z ${1:-} ]] || echo "phone-emu: $serial is already running; using it" >&2
+        return
+    fi
+    emulator=$(find_tool emulator emulator)
+    # The emulator prints warnings among the names: keep the name lines only.
+    avd=${1:-${PHONE_EMU_AVD:-$("$emulator" -list-avds 2>/dev/null | grep -xE '[A-Za-z0-9._-]+' | head -n1 || true)}}
+    [[ -n $avd ]] || die "no AVD yet: make one in Android Studio's Device Manager"
+    systemctl --user reset-failed "$unit" 2>/dev/null || true
+    # shellcheck disable=SC2086  # PHONE_EMU_ARGS is a list of flags
+    systemd-run --user --quiet --collect --unit="$unit" \
+        -E ANDROID_ADB_SERVER_PORT="${ANDROID_ADB_SERVER_PORT:-5037}" \
+        "$emulator" -avd "$avd" -port "$port" -no-window -no-boot-anim ${PHONE_EMU_ARGS:-}
+    echo "phone-emu: starting $avd" >&2
+}
+
+wait_boot() {
+    local serial=$1 i
+    for ((i = 0; i < 180; i++)); do
+        [[ $("$adb" -s "$serial" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r') == 1 ]] && return
+        if ((i > 2)) && [[ $serial == "emulator-$port" && -z ${PHONE_EMU_SERIAL:-} ]] &&
+            ! systemctl --user -q is-active "$unit" &&
+            ! "$adb" devices | grep -q "^$serial"; then
+            die "the emulator stopped; see: journalctl --user -u $unit -e"
+        fi
+        sleep 1
+    done
+    die "the phone didn't finish starting in 3 minutes; see: journalctl --user -u $unit -e"
+}
+
+cmd=open
+case ${1:-} in
+    open | start | stop | status | list) cmd=$1; shift ;;
+    -h | --help | help) usage; exit ;;
+    -*) usage >&2; exit 2 ;;
+esac
+
+case $cmd in
+    list) "$(find_tool emulator emulator)" -list-avds ;;
+    status)
+        serial=$(running)
+        if [[ -n $serial ]]; then echo "running ($serial)"; else echo "not running"; fi
+        ;;
+    stop)
+        systemctl --user -q is-active "$unit" || die "phone-emu hasn't started an emulator"
+        "$adb" -s "emulator-$port" emu kill >/dev/null 2>&1 || true
+        # It saves its snapshot on the way out; then make sure it's gone.
+        for _ in {1..20}; do systemctl --user -q is-active "$unit" || exit 0; sleep 1; done
+        systemctl --user stop "$unit"
+        ;;
+    start) start "${1:-}"; wait_boot "$(running)" ;;
+    open)
+        command -v scrcpy >/dev/null || die "scrcpy isn't installed (pacman -S scrcpy)"
+        start "${1:-}"
+        serial=$(running)
+        wait_boot "$serial"
+        # SDL3 and SDL2 names for the window's app_id (sway's rule matches it).
+        # The emulator plays the sound itself, so scrcpy doesn't.
+        export SDL_APP_ID=dev.vayu.PhoneEmu SDL_VIDEO_WAYLAND_WMCLASS=dev.vayu.PhoneEmu
+        export SDL_VIDEO_DRIVER=wayland SDL_VIDEODRIVER=wayland ADB="$adb"
+        size=()
+        [[ -z ${PHONE_EMU_HEIGHT:-} ]] || size=(--window-height="$PHONE_EMU_HEIGHT")
+        exec scrcpy --serial="$serial" --window-title=Phone --no-audio "${size[@]}"
+        ;;
+esac

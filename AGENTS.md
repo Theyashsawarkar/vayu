@@ -49,9 +49,12 @@ failing silently. Known limits go in `docs/TROUBLESHOOTING.md`
   `UNITS` list in `sway-session.sh`, never an `exec` in sway's config (that
   races the environment import). A `*.service.d` drop-in folder goes in
   `STOW_REAL_DIRS` (systemd ignores a symlinked one).
-- A new popup or panel looks like Vyom's: glass at varna's `ui.glass`,
-  20 px corners, a mode pill, key caps in the footer, the theme's colours
-  only (docs/ARCHITECTURE.md, "One look").
+- **Everything follows the Spatial look** (a rule, since 2026-11-25): every
+  popup, panel, window and website looks like Vyom's: graphite glass at
+  varna's `ui.glass` with a lit top edge, very round (28 px panels, pills for
+  controls), where you are shown by brighter glass or a near-white pill
+  (never a coloured bar), colour only for meaning, no glows, a mode pill, key
+  caps in the footer, the theme's colours only (docs/ARCHITECTURE.md, "One look").
 - **Every corner is rounded, in every tool** (a rule): frames, cards, bubbles, popups,
   buttons, progress bars and website boxes. In a terminal use `╭╮╰╯`, even beside
   heavy lines (`━┃`): Unicode has no heavy arc, and `┌┐└┘` or `┏┓┗┛` are never used.

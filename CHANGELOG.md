@@ -238,6 +238,100 @@ from /proc and each unit's cgroup CPU:
   shows them too. The old Catppuccin-era pictures are gone; only the boot
   splash shot stays.
 
+## 2026-11-25 (secrets go through dvarapala, never the chat)
+
+- **Agents ask for a secret through dvarapala** (1.8.0: `"secrets"` in a
+  request): you type it into its window and it's saved to a file only you
+  can read; the agent never sees it. The global agent notes
+  (`claude/.claude/CLAUDE.md`) say so, and AI-TOOLS.md mentions it.
+
+## 2026-11-25 (Spatial: Vayu's new look)
+
+- **The whole desktop is Spatial now**: graphite glass that floats, very
+  round, near-white for where you are, colour only where it means
+  something, no glows. Chosen from nine directions drawn on the same desktop
+  (liquid glass, spatial, aurora, Material You, clay, soft UI, minimal,
+  poster). The Vayu theme in varna is Spatial (the old look is `varna apply
+  catppuccin-mocha`); Vyom, every Vyom tool, drishya, vinyasa, dvarapala,
+  pramana, sutradhar, vaikhari and every tool's website follow it.
+- **sway**: thin 1 px rims, 8 px gaps, 20 px corners on windows and 28 on
+  floating ones and Vyom's panels, deeper blur (3 passes, radius 8,
+  saturation 1.3) and bigger soft shadows. The red focused-window border
+  is gone: the theme sets borders (a thin light rim when focused). The bar's
+  capsules are blurred glass too (`layer_effects "waybar"`).
+- **waybar**: graphite glass capsules with a lit top edge instead of a
+  glow in each capsule's own colour; the current workspace is a near-white
+  pill. Every icon is white, as in the design (Jyoti too: a white line
+  diya, its flame filled for Nandādīpa); only an alarm is coloured (red for
+  disconnected, muted, and CPU or RAM from 85%; no yellow step). The text is
+  in the interface font with fixed-width digits. Clicking CPU or RAM opens btop
+  in the theme's colours (it ran without varna's config before).
+- **The website** (this repo's) has the same look.
+- The rule is written down: `docs/ARCHITECTURE.md` "One look", CLAUDE.md,
+  AGENTS.md and the `tool-identity` skill.
+
+## 2026-11-25 (a clean Android emulator window)
+
+- **`phone-emu`**: starts the Android emulator without its own window (a user
+  unit, log in the journal) and shows the phone with scrcpy, one floating
+  window in the phone's shape. Closing it leaves the phone running;
+  `phone-emu stop` ends it, `phone-emu start` runs it with no window at all.
+- **The emulator's own window floats too**: tiled, it left most of its tile
+  white. Its toolbar (a separate window) goes beside the phone.
+
+## 2026-11-24 (no more memory freezes)
+
+- **earlyoom replaces systemd-oomd**: the laptop froze solid when RAM ran out
+  (four Claude sessions, a browser, vitest's workers and mongod). systemd-oomd
+  was running but watching nothing, and set up it would close the whole
+  desktop. earlyoom closes only the biggest offender, preferring dev jobs and
+  never the desktop, and a notification (`earlyoom-notify.service`) says what
+  it closed. systemd-oomd is masked.
+- **Swap is 8 GiB zram + 8 GiB on disk, always**: zram no longer depends on
+  RAM size, and `vayu-swapfile.service` puts back `/swap/swapfile` (its own
+  btrfs subvolume, outside snapshots) at every boot if it's missing or the
+  wrong size. `vayu-verify` checks both. Nothing to do on a new machine: on a
+  disk short of room it makes the biggest swapfile that keeps 10 GiB free and
+  grows it to 8 GiB at a later boot; it never shrinks one, and a filesystem
+  that can't hold a swapfile (btrfs over several disks) just gets zram.
+- **CPU and container load are set, not left to defaults**: the scheduler's
+  autogroup (a build maxing every core in one terminal gets one share, so the
+  desktop stays responsive) is in `99-custom.conf`; Docker's slice reclaims
+  container memory above 60% of RAM before the desktop is squeezed.
+- **CPU and RAM on the bar**: two small capsules, a chip (CPU) and a RAM
+  stick, whose colour is the status: green, yellow from 70%, red from 90%,
+  outline included. No numbers on the bar; the tooltip has them (and GiB
+  used, swap), a click opens btop in a floating window.
+- **The volume, brightness and battery capsule is compact**: 186 px instead
+  of 234, the parts closer together, contents centred. Muted volume shows the
+  red muted icon and 0% (the word "Muted" needed the extra room).
+  The network capsule is just the Wi-Fi icon now: the speed is in its click
+  panel.
+- **The right side of the bar lines up**: every icon-only capsule is the same
+  36 x 33 px with its icon centred (measured: within half a pixel), 8 px
+  apart. The bar's font is now JetBrainsMono Nerd Font *Propo*, whose icons
+  are as wide as they draw; the monospaced one pushed icons 2-4 px right.
+  CPU's icon is the octicon chip, picked from a page of options.
+- **Jyoti on the bar: click puts it out, right-click switches the level**
+  (Akhaṇḍa <-> Nandādīpa). The capsule only shows while the flame is lit, so
+  a click used to "toggle" it off anyway; now it's explicit. Nandādīpa needs
+  ekatva (it holds the lid block); without it, right-click says so.
+  `jyoti-toggle.sh off|switch|akhanda|nandadipa` do the same from a script.
+- **Quick settings picks Jyoti's level**: while Jyoti is lit, a row under the
+  tiles has Akhaṇḍa and Nandādīpa buttons (kendra's new tile `levels`), and
+  the tile's subtitle names the level instead of always saying Akhaṇḍa.
+- **The volume and brightness pop-up is redone** (akashvani): a coloured
+  icon and bar (volume blue, brightness yellow, as on the bar), "65%", and
+  one pop-up that replaces itself. The OSD scripts send standard icon names;
+  the old file paths showed a generic "N" on a plain white line.
+- **No tooltip on volume and brightness**: it popped up over the slider
+  pop-up (top right) while you scrolled. Their values are on the capsule and
+  in the pop-up.
+- **Tooltips have one look**: a bold title in the capsule's colour with its
+  value, the details, then a small dim line of what a click does;
+  in the UI font on a rounded dark card. The battery says what it's doing
+  (time left and power draw, time to full, full on the charger).
+
 ## 2026-11-23 (sutradhar: agents in your browser)
 
 - **vaikhari is retired**: sutradhar posts to X and LinkedIn from your own

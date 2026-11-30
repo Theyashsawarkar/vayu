@@ -1,0 +1,18 @@
+[Unit]
+StartLimitIntervalSec=0
+Description=Notify when earlyoom closes a process to stop a memory freeze
+Documentation=file://%h/.local/bin/earlyoom-notify
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/earlyoom-notify
+Restart=always
+RestartSec=2
+# Back off (2 s up to 60 s) instead of hitting the start limit and staying
+# dead: a quick repeated failure at login killed a unit for the session.
+RestartSteps=5
+RestartMaxDelaySec=60
+
+# No [Install]: started by sway-session.sh, so it lives and dies with the
+# sway session (notifications need it).

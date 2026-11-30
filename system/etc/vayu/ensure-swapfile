@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Keeps the disk swapfile at exactly 8 GiB and switched on, behind zram.
+# Run at every boot by vayu-swapfile.service (and by system/apply.sh), so a
+# deleted, shrunk or grown swapfile is put back without anyone noticing.
+#
+# Swap here: zram first (8 GB, priority 100, zram-generator.conf), this
+# file as overflow (priority 10). Without it, a full zram left nothing
+# between the desktop and a freeze (docs/TROUBLESHOOTING.md, "Freeze").
+#
+# btrfs (this setup's default): the file lives in its own subvolume,
+# /swap, so it is never part of a snapshot of / (a swapfile blocks
+# snapshotting its subvolume), and `btrfs filesystem mkswapfile` makes it
+# no-copy-on-write and uncompressed, which swap requires. Any other
+# filesystem: a plain /swapfile.
+set -euo pipefail
+SIZE_GIB=8
+PRIO=10
+log() { echo "vayu-swapfile: $*" >&2; }
+
+if [ "$(findmnt -no FSTYPE /)" = btrfs ]; then
+  file=/swap/swapfile
+  if [ ! -d /swap ]; then
+    btrfs subvolume create /swap >/dev/null
+    log "created btrfs subvolume /swap"
+  fi
+else
+  file=/swapfile
+fi
+
+active=false
+swapon --noheadings --show=NAME | grep -qx "$file" && active=true
+
+# Never fill the disk to make swap: keep 10 GiB free. Short of room for 8 GiB,
+# make the biggest whole GiB that fits (at least 1); the next boot grows it
+# back to 8 GiB once there's space. No user step either way.
+avail_for() {  # bytes free on the swapfile's filesystem, counting the file itself
+  local a; a=$(df --output=avail -B1 "$(dirname "$file")" | tail -1)
+  [ -f "$file" ] && a=$((a + $(stat -c %s "$file")))
+  echo "$a"
+}
+fit=$(( ($(avail_for) - 10 * 1024 * 1024 * 1024) / (1024 * 1024 * 1024) ))
+[ "$fit" -gt "$SIZE_GIB" ] && fit=$SIZE_GIB
+[ "$fit" -lt 1 ] && [ -f "$file" ] && fit=1   # an existing file is checked below
+if [ "$fit" -lt 1 ] && ! [ -f "$file" ]; then
+  log "under 11 GiB free on $(dirname "$file"): no disk swapfile this boot (zram still on); it's made once there's room"
+  exit 0
+fi
+size=$((fit * 1024 * 1024 * 1024))
+
+cur=0; [ -f "$file" ] && cur=$(stat -c %s "$file")
+if [ "$cur" -ge "$size" ] && [ "$cur" -le $((SIZE_GIB * 1024 * 1024 * 1024)) ] && [ $((cur % (1024 * 1024 * 1024))) -eq 0 ]; then
+  # Right size, or bigger than the room left now but within 8 GiB: keep
+  # it. A disk filling up later never takes swap away.
+  fit=$((cur / 1024 / 1024 / 1024))
+else
+  [ "$fit" -lt "$SIZE_GIB" ] && log "room for ${fit} GiB only (keeping 10 GiB free): using that until there's space for ${SIZE_GIB}"
+  if [ -e "$file" ]; then
+    log "$file is $(stat -c %s "$file") bytes, want $size: recreating"
+    # swapoff needs room in RAM/zram for what's in the file; at boot the
+    # file is nearly empty, mid-session it may not fit: retry next boot.
+    $active && { swapoff "$file" || { log "can't swapoff $file now (memory busy); fixing it at next boot"; exit 0; }; }
+    rm -f "$file"
+    active=false
+  fi
+  # A filesystem that can't hold a swapfile (btrfs over several disks, some
+  # network or FUSE ones): say so and go on with zram; never fail the boot.
+  if [ "$file" = /swap/swapfile ]; then
+    btrfs filesystem mkswapfile --size "${fit}g" "$file" >/dev/null ||
+      { log "this btrfs can't hold a swapfile (several devices?): zram only"; rm -f "$file"; exit 0; }
+  else
+    { fallocate -l "$size" "$file" && chmod 600 "$file" && mkswap "$file" >/dev/null; } ||
+      { log "this filesystem can't hold a swapfile: zram only"; rm -f "$file"; exit 0; }
+  fi
+  log "made $file (${fit} GiB)"
+fi
+
+$active || swapon -p "$PRIO" "$file" || { log "swapon $file failed: zram only"; exit 0; }
+log "$file active, ${fit} GiB, priority $PRIO"
