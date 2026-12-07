@@ -5,6 +5,14 @@ along the way. Newest first. Version markers (`## vX.Y.Z`) mark release
 boundaries on top of the dated entries -- see `docs/VERSIONING.md` for the
 full branch/release process.
 
+## 2026-12-07 (the site moves to AWS)
+
+- **vayu.theyashsawarkar.dev is served from AWS** (S3 + CloudFront in the
+  personal account) instead of GitHub Pages, like every other
+  theyashsawarkar.dev site. `.github/workflows/site-aws.yml` builds the same
+  Jekyll site on each push to development and uploads it; the role comes
+  from GitHub OIDC (no keys). `_config.yml` is still the Jekyll config.
+
 ## 2026-11-28 (the bar's icons in colour, sliders out of the way, btop toggles)
 
 - **The bar's device icons have colour** (cool half of the theme only, so
