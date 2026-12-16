@@ -5,208 +5,204 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vayu: a keyboard-driven Arch Linux desktop</title>
 <meta name="description" content="Vayu is a keyboard-driven Arch Linux desktop on Wayland and Sway, with its own panels, notifications, phone link and music player, in one graphite-glass look. Named after the Hindu god of wind.">
-<meta name="theme-color" content="#0e0f11">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Sanskrit&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/tiro-vayu.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* the hero waits, hidden, for its fonts (home.js then adds "ready"); if that never comes, show it anyway */
+document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("ready")},2500)</script>
+<link rel="stylesheet" href="assets/home.css">
+<script src="assets/home.js" defer></script>
 </head>
-<body class="home">
-<div class="backdrop" aria-hidden="true"></div>
-
-<div class="topnav-wrap">
-<nav class="topnav" aria-label="Main">
-  <a class="brand" href="#" aria-label="Vayu home"><svg class="brand-logo" viewBox="-12 -8 318 126" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="8"><path d="M0 0 L22 52 L44 0"/><path d="M84 52 L106 0 L128 52"/><path d="M168 0 L190 27 L212 0 M190 27 V52"/><path d="M252 0 V32 C252 45 262 52 274 52 C286 52 296 45 296 32 V0"/></g><path stroke-width="6.5" d="M-6 80 H262 C284 80 300 90 294 102 C289 111 276 109 277 99"/></g></svg><span class="sr-only">Vayu</span></a>
-  <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span class="nav-toggle-bars" aria-hidden="true"></span></button>
-  <div class="navlinks" id="navlinks">
-    <a href="#tour">Tour</a>
-    <a href="#tools">Tools</a>
-    <a href="#install">Install</a>
-    <a href="docs/KEYBINDINGS.html">Keys</a>
-    <a href="docs/ARCHITECTURE.html">Architecture</a>
-    <a href="CHANGELOG.html">Changelog</a>
-    <a class="nav-gh" href="https://github.com/Theyashsawarkar/vayu">GitHub</a>
-  </div>
-</nav>
-</div>
+<body id="top">
+<canvas class="breeze" aria-hidden="true"></canvas>
 
 <header class="hero">
-  <h1><span class="sr-only">Vayu</span><svg class="vayu-logo" viewBox="-12 -8 318 126" aria-hidden="true" focusable="false">
-    <!-- The boot splash logo (splash/logo.svg): the letters write
-         themselves, then the wind line sweeps out and curls. -->
-    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path class="draw" style="--d:0s" pathLength="1" stroke-width="4" d="M0 0 L22 52 L44 0"/>
-      <path class="draw" style="--d:.12s" pathLength="1" stroke-width="4" d="M84 52 L106 0 L128 52"/>
-      <path class="draw" style="--d:.24s" pathLength="1" stroke-width="4" d="M168 0 L190 27 L212 0"/>
-      <path class="draw" style="--d:.6s" pathLength="1" stroke-width="4" d="M190 27 V52"/>
-      <path class="draw" style="--d:.36s" pathLength="1" stroke-width="4" d="M252 0 V32 C252 45 262 52 274 52 C286 52 296 45 296 32 V0"/>
-      <path class="draw wind" style="--d:.7s" pathLength="1" stroke-width="3" d="M-6 80 H262 C284 80 300 90 294 102 C289 111 276 109 277 99"/>
-    </g>
-  </svg></h1>
+  <!-- The logo: Vāyu's six-cornered maṇḍala with his seed syllable यं (Ṣaṭ-cakra-nirūpaṇa), its two triangles woven,
+       weaving itself in once. -->
+  <a class="brand" href="#top" aria-label="Vayu"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="76" height="76" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<style>
+  .logo .bu,.logo .bd{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.5s cubic-bezier(.65,0,.35,1) forwards}
+  .logo .bd{animation-delay:.5s}
+  .logo .core{transform-box:view-box;transform-origin:100px 100px;animation:core 1s cubic-bezier(.65,0,.35,1) 1s both}
+  .logo .yam{transform-box:fill-box;transform-origin:center;animation:yam 1s cubic-bezier(.65,0,.35,1) 1.5s both}
+  @keyframes dr{to{stroke-dashoffset:0}}
+  @keyframes core{from{opacity:0;transform:scale(.8)}}
+  @keyframes yam{from{opacity:0;transform:translateY(8px)}}
+  @media (prefers-reduced-motion:reduce){.logo .bu,.logo .bd,.logo .core,.logo .yam{animation:none;stroke-dasharray:none}}</style><defs><linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".96"/><stop offset=".55" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+<radialGradient id="smoke" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#cfc9c1" stop-opacity=".34"/><stop offset="1" stop-color="#5a5650" stop-opacity=".08"/></radialGradient>
+<linearGradient id="pane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3c43"/><stop offset="1" stop-color="#141518"/></linearGradient>
+<clipPath id="hu"><circle cx="124.83" cy="57" r="16.8"/><circle cx="124.83" cy="143" r="16.8"/><circle cx="50.35" cy="100" r="16.8"/></clipPath><clipPath id="hd"><circle cx="149.65" cy="100" r="16.8"/><circle cx="75.17" cy="143" r="16.8"/><circle cx="75.17" cy="57" r="16.8"/></clipPath>
+<mask id="mu" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><rect x="-20" y="-20" width="240" height="240" fill="#fff"/><g clip-path="url(#hd)"><path class="bd" pathLength="1" d="M109 170.41Q100 186 91 170.41L34.52 72.59Q25.52 57 43.52 57L156.48 57Q174.48 57 165.48 72.59Z" stroke="#000" stroke-width="16"/></g></mask>
+<mask id="md" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><rect x="-20" y="-20" width="240" height="240" fill="#fff"/><g clip-path="url(#hu)"><path class="bu" pathLength="1" d="M91 29.59Q100 14 109 29.59L165.48 127.41Q174.48 143 156.48 143L43.52 143Q25.52 143 34.52 127.41Z" stroke="#000" stroke-width="16"/></g></mask></defs><path class="core" d="M112.9 62.76Q121.5 62.76 125.8 70.21L138.7 92.55Q143 100 138.7 107.45L125.8 129.79Q121.5 137.24 112.9 137.24L87.1 137.24Q78.5 137.24 74.2 129.79L61.3 107.45Q57 100 61.3 92.55L74.2 70.21Q78.5 62.76 87.1 62.76Z" fill="url(#smoke)"/><g mask="url(#mu)"><path class="bu" pathLength="1" d="M91 29.59Q100 14 109 29.59L165.48 127.41Q174.48 143 156.48 143L43.52 143Q25.52 143 34.52 127.41Z" stroke="url(#lit)" stroke-width="7"/></g><g mask="url(#md)"><path class="bd" pathLength="1" d="M109 170.41Q100 186 91 170.41L34.52 72.59Q25.52 57 43.52 57L156.48 57Q174.48 57 165.48 72.59Z" stroke="url(#lit)" stroke-width="7"/></g><path class="yam" d="M99.88992 114.01456Q96.64256 114.01456 93.75296 112.2808Q90.86336 110.54704 88.8544 107.62992Q86.84544000000001 104.7128 86.18496 101.08016Q90.47808 100.0344 92.48704000000001 98.796Q94.49600000000001 97.55760000000001 94.49600000000001 95.68624Q94.49600000000001 94.97072 94.13824000000001 93.86992000000001Q93.78048000000001 92.76912 92.89984000000001 91.50319999999999H84.31360000000001L82.44224 87.9256V87.3752H115.6864L117.55776 90.9528V91.50319999999999H111.11808L111.22816 122.0504H110.67776L106.27456000000001 119.18832L106.3296 112.03312Q104.67840000000001 113.13392 103.02720000000001 113.57424Q101.376 114.01456 99.88992 114.01456ZM106.49472 91.50319999999999H95.92704Q98.45888000000001 95.356 98.45888000000001 98.05296Q98.45888000000001 100.14448 96.72512 101.74064Q94.99136 103.3368 90.97344000000001 104.4376Q91.02848 106.0888 91.93664000000001 107.49232Q92.8448 108.89583999999999 94.3584 109.72144Q95.872 110.54704 97.74336000000001 110.54704Q99.61472 110.54704 101.76128 109.61135999999999Q103.90784000000001 108.67568 106.38464 106.6392ZM101.10079999999999 75.92688000000001 104.9536 79.77968 101.10079999999999 83.5224 97.30304 79.77968Z" fill="#f4f4f2"/></svg><span aria-hidden="true">vayu</span></a>
 
-  <figure class="shlok">
-    <blockquote lang="sa">नमस्ते वायो । त्वमेव प्रत्यक्षं ब्रह्मासि ॥</blockquote>
-    <figcaption>Salutations to you, Vāyu. You alone are the visible Brahman. <cite>Taittirīya Upaniṣad 1.1.1</cite></figcaption>
-  </figure>
+  <h1 class="verse" lang="sa"><span class="sr-only" lang="en">Vayu. </span><span class="l1">नमस्ते वायो ।</span><span class="l2">त्वमेव प्रत्यक्षं ब्रह्मासि ॥</span></h1>
+  <p class="gloss">Salutations to you, Vāyu. You alone are the visible Brahman.<cite>Taittirīya Upaniṣad 1.1.1</cite></p>
 
-  <p class="lead">An Arch Linux desktop you drive from the keyboard. Sway tiles the windows; Vayu's own panels, notifications, phone link and music player sit on top, all in one graphite glass.</p>
-
-  <div class="cta-row">
-    <a class="btn btn-primary" href="#install">Install</a>
-    <a class="btn" href="https://github.com/Theyashsawarkar/vayu">Source on GitHub</a>
-    <span class="version-pill" id="version-badge-wrap" hidden>Latest <span id="version-badge"></span></span>
+  <div class="hero-row">
+    <div class="pitch">
+      <p class="lead">An Arch Linux desktop you drive from the keyboard.</p>
+      <p class="more">Sway tiles the windows; Vayu's own panels, notifications, phone link and music player float on top, all in one graphite glass.</p>
+      <div class="cta"><a class="btn primary" href="#install">Install Vayu</a><a class="btn" href="#tools">See the tools</a></div>
+    </div>
+    <figure class="video" id="tour" aria-label="A tour of the desktop"></figure>
   </div>
 </header>
 
-<main>
-  <section id="tour" class="tour" aria-label="A tour of the desktop">
-    <div class="tour-tabs" role="tablist" aria-label="What to show">
-      <button type="button" role="tab" class="tour-tab" aria-selected="true" data-shot="desktop">The desktop<span class="keys"><kbd>Super</kbd><kbd>↵</kbd></span></button>
-      <button type="button" role="tab" class="tour-tab" aria-selected="false" tabindex="-1" data-shot="panel-kendra">Quick settings<span class="keys"><kbd>Super</kbd><kbd>Q</kbd></span></button>
-      <button type="button" role="tab" class="tour-tab" aria-selected="false" tabindex="-1" data-shot="panel-dvara">Apps<span class="keys"><kbd>Super</kbd><kbd>D</kbd></span></button>
-      <button type="button" role="tab" class="tour-tab" aria-selected="false" tabindex="-1" data-shot="panel-tarang">Wi-Fi<span class="keys"><kbd>Super</kbd><kbd>⇧</kbd><kbd>W</kbd></span></button>
-      <button type="button" role="tab" class="tour-tab" aria-selected="false" tabindex="-1" data-shot="panel-mudra">Every key<span class="keys"><kbd>Super</kbd><kbd>⇧</kbd><kbd>/</kbd></span></button>
-      <button type="button" role="tab" class="tour-tab" aria-selected="false" tabindex="-1" data-shot="notifications">Notifications</button>
-    </div>
-    <figure class="screen">
-      <img id="tour-img" src="assets/shots/desktop.webp" width="1920" height="1080" alt="The Vayu desktop: Neovim and the narada mail client tiled side by side under the glass bar, over a forest wallpaper." fetchpriority="high">
-      <figcaption id="tour-caption">Two windows tiled, the bar above them. Every window and panel floats in its own glass.</figcaption>
-    </figure>
-  </section>
-
-  <section class="principles" aria-label="How it works">
-    <div class="principle">
-      <h2>Keys first</h2>
-      <p>Every panel opens on a key and is run from the keyboard. Inside every tool the same vim keys work: <kbd>j</kbd> <kbd>k</kbd> to move, <kbd>/</kbd> to search, <kbd>Space</kbd> for the menu, <kbd>?</kbd> for every key.</p>
-    </div>
-    <div class="principle">
-      <h2>One look</h2>
-      <p>The bar, the panels, the terminal, Neovim and tmux all take their colours from one theme. Change it once in <a href="https://varna.theyashsawarkar.dev/">varna</a> and every window follows, live.</p>
-    </div>
-    <div class="principle">
-      <h2>Yours to read</h2>
-      <p>Every config is a plain file in this repo, linked into place with GNU Stow. The tools are small, separate projects you can install, update or remove one at a time.</p>
-    </div>
-  </section>
-
-  <section id="tools" class="tools">
-    <div class="section-head">
-      <h2>Made for Vayu</h2>
-      <p>The desktop's own tools. Each is its own project with its own site, and works on other Wayland desktops too.</p>
-    </div>
-
-    <div class="tool-groups">
-      <div class="tool-group glass wide">
-        <h3>Panels <span>in <a href="https://vyom.theyashsawarkar.dev/">Vyom</a>, the panel runtime</span></h3>
-        <ul class="tool-list">
-          <li><a href="https://dvara.theyashsawarkar.dev/"><img src="assets/tools/dvara.svg" alt="" width="36" height="36"><b>dvara</b><span>Apps, their actions, open windows</span></a></li>
-          <li><a href="https://kendra.theyashsawarkar.dev/"><img src="assets/tools/kendra.svg" alt="" width="36" height="36"><b>kendra</b><span>Quick settings</span></a></li>
-          <li><a href="https://akashvani.theyashsawarkar.dev/"><img src="assets/tools/akashvani.svg" alt="" width="36" height="36"><b>akashvani</b><span>Notifications and their history</span></a></li>
-          <li><a href="https://tarang.theyashsawarkar.dev/"><img src="assets/tools/tarang.svg" alt="" width="36" height="36"><b>tarang</b><span>Wi-Fi and hotspot</span></a></li>
-          <li><a href="https://setu.theyashsawarkar.dev/"><img src="assets/tools/setu.svg" alt="" width="36" height="36"><b>setu</b><span>Bluetooth, with battery levels</span></a></li>
-          <li><a href="https://smriti.theyashsawarkar.dev/"><img src="assets/tools/smriti.svg" alt="" width="36" height="36"><b>smriti</b><span>Clipboard history</span></a></li>
-          <li><a href="https://bhava.theyashsawarkar.dev/"><img src="assets/tools/bhava.svg" alt="" width="36" height="36"><b>bhava</b><span>Emoji</span></a></li>
-          <li><a href="https://mudra.theyashsawarkar.dev/"><img src="assets/tools/mudra.svg" alt="" width="36" height="36"><b>mudra</b><span>Search every keybinding</span></a></li>
-          <li><a href="https://ganit.theyashsawarkar.dev/"><img src="assets/tools/ganit.svg" alt="" width="36" height="36"><b>ganit</b><span>Calculator and converter</span></a></li>
-          <li><a href="https://urja.theyashsawarkar.dev/"><img src="assets/tools/urja.svg" alt="" width="36" height="36"><b>urja</b><span>Battery and power</span></a></li>
-          <li><a href="https://patra.theyashsawarkar.dev/"><img src="assets/tools/patra.svg" alt="" width="36" height="36"><b>patra</b><span>Docker containers</span></a></li>
-          <li><a href="https://raga.theyashsawarkar.dev/"><img src="assets/tools/raga.svg" alt="" width="36" height="36"><b>raga</b><span>Search YouTube and play</span></a></li>
-          <li><a href="https://vishram.theyashsawarkar.dev/"><img src="assets/tools/vishram.svg" alt="" width="36" height="36"><b>vishram</b><span>Lock, sleep, restart</span></a></li>
-        </ul>
+<main class="wrap">
+  <section id="why" class="block" aria-labelledby="why-h">
+    <div class="head"><h2 id="why-h">Made to stay out of your way</h2><p>Three ideas run through every part of it, from the bar to the smallest panel.</p></div>
+    <div class="ideas glass">
+      <div class="idea">
+        <span class="orb" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/></svg></span>
+        <h3>Keys first</h3>
+        <p>Every panel opens on a key, and the same few keys work inside every tool. Your hands stay where they are.</p>
       </div>
-
-      <div class="tool-group glass">
-        <h3>Apps</h3>
-        <ul class="tool-list">
-          <li><a href="https://ekatva.theyashsawarkar.dev/"><img src="assets/tools/ekatva.svg" alt="" width="36" height="36"><b>ekatva</b><span>Your phone and laptop as one: calls, messages, files</span></a></li>
-          <li><a href="https://nada.theyashsawarkar.dev/"><img src="assets/tools/nada.svg" alt="" width="36" height="36"><b>nāda</b><span>Music from your files and YouTube, with lyrics</span></a></li>
-          <li><a href="https://narada.theyashsawarkar.dev/"><img src="assets/tools/narada.svg" alt="" width="36" height="36"><b>narada</b><span>Gmail, Google Chat and WhatsApp in the terminal</span></a></li>
-          <li><a href="https://vinyasa.theyashsawarkar.dev/"><img src="assets/tools/vinyasa.svg" alt="" width="36" height="36"><b>vinyasa</b><span>Settings: themes, fonts, wallpaper</span></a></li>
-        </ul>
+      <div class="idea">
+        <span class="orb" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" stroke="none"/></svg></span>
+        <h3>One look</h3>
+        <p>The bar, the panels, the terminal and the editor share one theme. Change it once in <a href="https://varna.theyashsawarkar.dev/">varna</a> and every window follows, live.</p>
       </div>
-
-      <div class="tool-group glass">
-        <h3>Underneath</h3>
-        <ul class="tool-list">
-          <li><a href="https://varna.theyashsawarkar.dev/"><img src="assets/tools/varna.svg" alt="" width="36" height="36"><b>varna</b><span>One theme for every tool, applied live</span></a></li>
-          <li><a href="https://kosha.theyashsawarkar.dev/"><img src="assets/tools/kosha.svg" alt="" width="36" height="36"><b>kosha</b><span>Installs and updates the tools</span></a></li>
-          <li><a href="https://dvarapala.theyashsawarkar.dev/"><img src="assets/tools/dvarapala.svg" alt="" width="36" height="36"><b>dvarapala</b><span>AI agents ask for root commands; you approve each</span></a></li>
-          <li><a href="https://sutradhar.theyashsawarkar.dev/"><img src="assets/tools/sutradhar.svg" alt="" width="36" height="36"><b>sutradhar</b><span>AI agents use your own browser</span></a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="stack glass">
-      <h3>And the classics, set up with care</h3>
-      <dl>
-        <div><dt>Sway<small>SwayFX</small></dt><dd>Tiling, with real blur, rounded corners and shadows</dd></div>
-        <div><dt>Waybar</dt><dd>White icons; red only when something needs you</dd></div>
-        <div><dt>Kitty + tmux</dt><dd>Sessions that survive a reboot</dd></div>
-        <div><dt>Neovim</dt><dd>A small config of its own, no distro</dd></div>
-        <div><dt>Zsh</dt><dd>Powerlevel10k, completions, history search</dd></div>
-        <div><dt>MPD</dt><dd>The music library under nāda</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="install" class="install">
-    <div class="section-head">
-      <h2>Install</h2>
-      <p>On a fresh Arch install: after <code>archinstall</code>, log in on the console as your own user, with the network up, and run one line.</p>
-    </div>
-
-    <div class="install-panel glass">
-      <div class="channel-toggle" role="tablist" aria-label="Update channel">
-        <span class="channel-thumb" aria-hidden="true"></span>
-        <button type="button" class="channel-btn active" data-channel="stable" role="tab" aria-selected="true" tabindex="0">Stable <span class="channel-version" id="version-stable"></span></button>
-        <button type="button" class="channel-btn" data-channel="nightly" role="tab" aria-selected="false" tabindex="-1">Nightly <span class="channel-version" id="version-nightly"></span></button>
-      </div>
-      <p class="channel-desc" id="channel-desc">Stable follows <code>main</code>: tagged releases only, the safe choice.</p>
-      <pre class="install-snippet"><code id="install-cmd">bash &lt;(curl -fsSL https://raw.githubusercontent.com/Theyashsawarkar/vayu/main/install.sh) stable</code></pre>
-
-      <div class="install-notes">
-        <div>
-          <h3>What it does</h3>
-          <p>Installs every package, links every config into place, sets up zsh, tmux and Neovim, the login screen and the boot splash, and turns on the services. Files already in the way are backed up first. Safe to run again.</p>
-        </div>
-        <div>
-          <h3>What it needs</h3>
-          <ul>
-            <li>Your user can use <code>sudo</code></li>
-            <li>archlinux.org, github.com and the AUR can be reached</li>
-            <li>About 15 GB free in your home folder</li>
-          </ul>
-        </div>
-        <div>
-          <h3>If a step fails</h3>
-          <p>The rest still runs, and the summary says how to fix each failure. The full log is in <code>~/.local/state/vayu/install-logs/</code>. <a href="docs/TROUBLESHOOTING.html">Troubleshooting</a> lists known problems.</p>
-        </div>
+      <div class="idea">
+        <span class="orb" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.5V8h4M8.5 12.5h7M8.5 16h5"/></svg></span>
+        <h3>Yours to read</h3>
+        <p>Every setting is a plain file you can open. Each tool is its own small project you can add or remove.</p>
       </div>
     </div>
   </section>
 
-  <section class="docs" aria-labelledby="docs-h">
-    <div class="section-head">
-      <h2 id="docs-h">Read more</h2>
+  <section id="tools" class="block" aria-labelledby="tools-h">
+    <div class="head"><h2 id="tools-h">Made for Vayu</h2><p>The desktop's own tools. Each is its own project with its own site, and works on other Wayland desktops too.</p></div>
+
+    <div class="group glass">
+      <div class="ghead"><h3>Panels</h3><span class="count">13</span><p>Open on a key, float over your windows, close when you're done. They run in <a href="https://vyom.theyashsawarkar.dev/">Vyom</a>, the panel runtime.</p></div>
+      <div class="list three-col">
+        <a class="tool" href="https://dvara.theyashsawarkar.dev/"><img src="assets/tools/dvara.svg" alt="" width="40" height="40" loading="lazy"><div><b>dvara</b><span>Apps, their actions, open windows</span></div></a>
+        <a class="tool" href="https://kendra.theyashsawarkar.dev/"><img src="assets/tools/kendra.svg" alt="" width="40" height="40" loading="lazy"><div><b>kendra</b><span>Quick settings</span></div></a>
+        <a class="tool" href="https://akashvani.theyashsawarkar.dev/"><img src="assets/tools/akashvani.svg" alt="" width="40" height="40" loading="lazy"><div><b>akashvani</b><span>Notifications and their history</span></div></a>
+        <a class="tool" href="https://tarang.theyashsawarkar.dev/"><img src="assets/tools/tarang.svg" alt="" width="40" height="40" loading="lazy"><div><b>tarang</b><span>Wi-Fi and hotspot</span></div></a>
+        <a class="tool" href="https://setu.theyashsawarkar.dev/"><img src="assets/tools/setu.svg" alt="" width="40" height="40" loading="lazy"><div><b>setu</b><span>Bluetooth, with battery levels</span></div></a>
+        <a class="tool" href="https://smriti.theyashsawarkar.dev/"><img src="assets/tools/smriti.svg" alt="" width="40" height="40" loading="lazy"><div><b>smriti</b><span>Clipboard history</span></div></a>
+        <a class="tool" href="https://bhava.theyashsawarkar.dev/"><img src="assets/tools/bhava.svg" alt="" width="40" height="40" loading="lazy"><div><b>bhava</b><span>Emoji</span></div></a>
+        <a class="tool" href="https://mudra.theyashsawarkar.dev/"><img src="assets/tools/mudra.svg" alt="" width="40" height="40" loading="lazy"><div><b>mudra</b><span>Search every keybinding</span></div></a>
+        <a class="tool" href="https://ganit.theyashsawarkar.dev/"><img src="assets/tools/ganit.svg" alt="" width="40" height="40" loading="lazy"><div><b>ganit</b><span>Calculator and converter</span></div></a>
+        <a class="tool" href="https://urja.theyashsawarkar.dev/"><img src="assets/tools/urja.svg" alt="" width="40" height="40" loading="lazy"><div><b>urja</b><span>Battery and power</span></div></a>
+        <a class="tool" href="https://patra.theyashsawarkar.dev/"><img src="assets/tools/patra.svg" alt="" width="40" height="40" loading="lazy"><div><b>patra</b><span>Docker containers</span></div></a>
+        <a class="tool" href="https://raga.theyashsawarkar.dev/"><img src="assets/tools/raga.svg" alt="" width="40" height="40" loading="lazy"><div><b>raga</b><span>Search YouTube and play</span></div></a>
+        <a class="tool" href="https://vishram.theyashsawarkar.dev/"><img src="assets/tools/vishram.svg" alt="" width="40" height="40" loading="lazy"><div><b>vishram</b><span>Lock, sleep, restart</span></div></a>
+      </div>
     </div>
-    <nav class="doc-list glass" aria-labelledby="docs-h">
-      <a href="docs/KEYBINDINGS.html"><b>Keybindings</b><span>The main keys, and the Space grammar every tool shares</span></a>
-      <a href="docs/ARCHITECTURE.html"><b>Architecture</b><span>How the repo maps to your home folder, and why each choice was made</span></a>
-      <a href="docs/AI-TOOLS.html"><b>Tools for AI agents</b><span>dvarapala, sutradhar, sangam, ekatva and vishvakarma</span></a>
-      <a href="docs/TROUBLESHOOTING.html"><b>Troubleshooting</b><span>Known problems by what you see, and the fix for each</span></a>
-      <a href="docs/VERSIONING.html"><b>Versioning</b><span>Stable and Nightly, and how a release is made</span></a>
-      <a href="CHANGELOG.html"><b>Changelog</b><span>What changed and why, newest first</span></a>
+
+    <div class="pair">
+      <div class="group glass">
+        <div class="ghead"><h3>Apps</h3><span class="count">4</span><p>Full windows for the things you spend time in.</p></div>
+        <a class="tool" href="https://ekatva.theyashsawarkar.dev/"><img src="assets/tools/ekatva.svg" alt="" width="40" height="40" loading="lazy"><div><b>ekatva</b><span>Your phone and laptop as one: calls, messages, files</span></div></a>
+        <a class="tool" href="https://nada.theyashsawarkar.dev/"><img src="assets/tools/nada.svg" alt="" width="40" height="40" loading="lazy"><div><b>nāda</b><span>Music from your files and YouTube, with lyrics</span></div></a>
+        <a class="tool" href="https://narada.theyashsawarkar.dev/"><img src="assets/tools/narada.svg" alt="" width="40" height="40" loading="lazy"><div><b>narada</b><span>Gmail, Google Chat and WhatsApp in the terminal</span></div></a>
+        <a class="tool" href="https://vinyasa.theyashsawarkar.dev/"><img src="assets/tools/vinyasa.svg" alt="" width="40" height="40" loading="lazy"><div><b>vinyasa</b><span>Settings: themes, fonts, wallpaper</span></div></a>
+      </div>
+      <div class="group glass">
+        <div class="ghead"><h3>Underneath</h3><span class="count">4</span><p>What keeps it all in one piece, and lets AI agents help safely.</p></div>
+        <a class="tool" href="https://varna.theyashsawarkar.dev/"><img src="assets/tools/varna.svg" alt="" width="40" height="40" loading="lazy"><div><b>varna</b><span>One theme for every tool, applied live</span></div></a>
+        <a class="tool" href="https://kosha.theyashsawarkar.dev/"><img src="assets/tools/kosha.svg" alt="" width="40" height="40" loading="lazy"><div><b>kosha</b><span>Installs and updates the tools</span></div></a>
+        <a class="tool" href="https://dvarapala.theyashsawarkar.dev/"><img src="assets/tools/dvarapala.svg" alt="" width="40" height="40" loading="lazy"><div><b>dvarapala</b><span>AI agents ask for root commands; you approve each</span></div></a>
+        <a class="tool" href="https://sutradhar.theyashsawarkar.dev/"><img src="assets/tools/sutradhar.svg" alt="" width="40" height="40" loading="lazy"><div><b>sutradhar</b><span>AI agents use your own browser</span></div></a>
+      </div>
+    </div>
+
+    <div class="group glass classics">
+      <div class="ghead"><h3>And the classics</h3><span class="count">6</span><p>The well-known pieces underneath, each set up with care.</p></div>
+      <div class="tiles">
+        <div class="tile"><span class="ti" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="10" height="16" rx="2.5"/><rect x="15" y="4" width="6" height="7" rx="2"/><rect x="15" y="13" width="6" height="7" rx="2"/></svg></span><div><b>Sway <small>SwayFX</small></b><span>Tiling, with real blur, rounded corners and shadows</span></div></div>
+        <div class="tile"><span class="ti" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="6" rx="3"/><path d="M6 7h3M15 7h.01M18 7h.01M4 15h16M4 19h10"/></svg></span><div><b>Waybar</b><span>White icons; red only when something needs you</span></div></div>
+        <div class="tile"><span class="ti" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="3.5"/><path d="m7 10 3 2.5L7 15M12 15h5"/></svg></span><div><b>Kitty and tmux</b><span>Sessions that survive a reboot</span></div></div>
+        <div class="tile"><span class="ti" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span><div><b>Neovim</b><span>A small config of its own, no distro</span></div></div>
+        <div class="tile"><span class="ti" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 8 4 4-4 4M11 17h9"/></svg></span><div><b>Zsh</b><span>Powerlevel10k, completions, history search</span></div></div>
+        <div class="tile"><span class="ti" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span><div><b>MPD</b><span>The music library under nāda</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="block" aria-labelledby="install-h">
+    <div class="head"><h2 id="install-h">Choose how new, then one line</h2><p>On a fresh Arch install: after <code>archinstall</code>, log in on the console as your own user, with the network up, and run one line.</p></div>
+    <div class="chan" role="radiogroup" aria-label="Update channel">
+      <button class="ch glass" type="button" role="radio" aria-checked="true" data-channel="stable">
+        <span class="top"><span class="dot" aria-hidden="true"></span><span class="name">Stable</span><span class="ver" id="version-stable"></span></span>
+        <span class="what">Follows <code>main</code>: tagged releases only. What most people want.</span>
+        <span class="tag good">The safe choice</span></button>
+      <button class="ch glass" type="button" role="radio" aria-checked="false" tabindex="-1" data-channel="nightly">
+        <span class="top"><span class="dot" aria-hidden="true"></span><span class="name">Nightly</span><span class="ver" id="version-nightly"></span></span>
+        <span class="what">Follows <code>development</code>: each day's work as it lands. New things first.</span>
+        <span class="tag wait">It can break</span></button>
+    </div>
+    <pre class="snippet"><code id="install-cmd">bash &lt;(curl -fsSL https://raw.githubusercontent.com/Theyashsawarkar/vayu/main/install.sh) stable</code><button class="copy" type="button">Copy</button></pre>
+    <div class="checks">
+      <div><h3>You need</h3>
+        <p class="row"><i class="n" aria-hidden="true">1</i><span>A fresh Arch, after <code>archinstall</code>, your user in <code>sudo</code></span></p>
+        <p class="row"><i class="n" aria-hidden="true">2</i><span>About 15 GB free in your home folder</span></p>
+        <p class="row"><i class="n" aria-hidden="true">3</i><span>archlinux.org, github.com and the AUR reachable</span></p></div>
+      <div><h3>It does</h3>
+        <p class="row"><i class="ok" aria-hidden="true">✓</i><span>Installs every package and links every config</span></p>
+        <p class="row"><i class="ok" aria-hidden="true">✓</i><span>Sets up zsh, tmux, Neovim, the login screen and the boot splash</span></p>
+        <p class="row"><i class="ok" aria-hidden="true">✓</i><span>Backs up what's in the way first; safe to run again</span></p></div>
+      <div><h3>If a step fails</h3>
+        <p class="row"><i class="look" aria-hidden="true">!</i><span>The rest still runs; the summary says how to fix each failure</span></p>
+        <p class="row"><i class="look" aria-hidden="true">!</i><span>The log: <code>~/.local/state/vayu/install-logs/</code></span></p>
+        <p class="row"><i class="look" aria-hidden="true">!</i><span><a href="docs/TROUBLESHOOTING.html">Troubleshooting</a> lists known problems</span></p></div>
+    </div>
+  </section>
+
+  <section id="docs" class="block" aria-labelledby="docs-h">
+    <div class="head"><h2 id="docs-h">Read more</h2></div>
+    <nav class="bento" aria-labelledby="docs-h">
+      <a class="bx glass b-keys" href="docs/KEYBINDINGS.html"><h3>Keybindings</h3><p>The main keys, and the Space grammar every tool shares.</p>
+        <span class="art kbrows" aria-hidden="true">
+          <span><kbd>Tab</kbd><kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd><kbd>T</kbd><kbd>Y</kbd></span>
+          <span><kbd class="w2">Caps</kbd><kbd>A</kbd><kbd>S</kbd><kbd class="lit">D</kbd><kbd>F</kbd><kbd>G</kbd></span>
+          <span><kbd class="w2">⇧</kbd><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><kbd>/</kbd></span>
+          <span><kbd>Ctrl</kbd><kbd class="lit w2">Super</kbd><kbd>Alt</kbd><kbd class="w4">Space</kbd></span></span></a>
+      <a class="bx glass b-arch" href="docs/ARCHITECTURE.html"><h3>Architecture</h3><p>How the repo maps to your home folder, and why each choice was made.</p>
+        <span class="art tree" aria-hidden="true"><b>dotfiles/</b>sway/.config/sway <i>→</i> ~/.config/sway
+          kitty/.config/kitty <i>→</i> ~/.config/kitty</span></a>
+      <a class="bx glass b-ai" href="docs/AI-TOOLS.html"><h3>Tools for AI agents</h3><p>Agents ask for root, use your browser, reach your phone; you approve each.</p>
+        <span class="art aiic" aria-hidden="true"><img src="assets/tools/dvarapala.svg" alt="" width="44" height="44" loading="lazy"><img src="assets/tools/sutradhar.svg" alt="" width="44" height="44" loading="lazy"><img src="assets/tools/ekatva.svg" alt="" width="44" height="44" loading="lazy"><img src="assets/tools/kosha.svg" alt="" width="44" height="44" loading="lazy"></span></a>
+      <a class="bx glass b-tr" href="docs/TROUBLESHOOTING.html"><h3>Troubleshooting</h3><p>Every problem by what you see, each with its fix.</p>
+        <span class="art sym" aria-hidden="true"><span>Boot: stuck on the Vayu logo</span><span>Hotspot: devices join but nothing loads</span></span></a>
+      <a class="bx glass b-ver" href="docs/VERSIONING.html"><h3>Versioning</h3><p>Stable, Nightly, and how a release is made.</p>
+        <svg class="art branch" viewBox="0 0 240 56" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M8 40 H232" stroke="rgba(244,244,242,.6)" stroke-width="3"/><path d="M8 16 H232" stroke="rgba(244,244,242,.25)" stroke-width="3"/><path d="M150 16 C170 16 170 40 190 40" stroke="rgba(244,244,242,.45)" stroke-width="2.5"/>
+          <circle cx="40" cy="16" r="5" fill="#1a1b1f" stroke="rgba(244,244,242,.4)" stroke-width="2"/><circle cx="95" cy="16" r="5" fill="#1a1b1f" stroke="rgba(244,244,242,.4)" stroke-width="2"/><circle cx="150" cy="16" r="5" fill="#1a1b1f" stroke="rgba(244,244,242,.4)" stroke-width="2"/><circle cx="190" cy="40" r="6" fill="#f4f4f2"/></svg></a>
+      <a class="bx glass b-log" href="CHANGELOG.html"><h3>Changelog</h3><p>What changed and why, newest first.</p>
+        <span class="art logline" id="latest-change" hidden><time></time><span></span></span></a>
     </nav>
   </section>
+
 </main>
 
-<footer>
-  <p>Vayu is MIT licensed. <a href="https://github.com/Theyashsawarkar/vayu/tags">Releases</a> <a href="https://github.com/Theyashsawarkar/vayu/issues">Report a problem</a></p>
+<!-- a sign-off, as on the blog (blogs.theyashsawarkar.dev): who made it, a note, then the links as glass spheres -->
+<footer class="signoff">
+  <p class="sig">— Yash</p>
+  <p class="note">Thanks for looking. Vayu is the desktop I use every day, and every piece of it is free and open source: take the whole thing, or only the tool you like.</p>
+  <div class="row">
+    <span class="small">© 2026 · <a href="https://theyashsawarkar.dev/">Yash Sawarkar</a> · MIT licence</span>
+    <nav class="links" aria-label="Project">
+      <a class="fl gh" href="https://github.com/Theyashsawarkar/vayu" aria-label="GitHub"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span><span class="lb" aria-hidden="true"><span class="t">GitHub</span></span></a>
+      <a class="fl rel" href="https://github.com/Theyashsawarkar/vayu/tags" aria-label="Releases"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a1 1 0 0 1 .7.3l7.2 7.2a1 1 0 0 1 0 1.4l-8.1 8.1a1 1 0 0 1-1.4 0l-7.2-7.2a1 1 0 0 1-.3-.7Z"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/></svg></span><span class="lb" aria-hidden="true"><span class="t">Releases</span></span></a>
+      <a class="fl bug" href="https://github.com/Theyashsawarkar/vayu/issues" aria-label="Report a problem"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6.5V5a4 4 0 0 1 8 0v1.5"/><rect x="6" y="6.5" width="12" height="13" rx="6"/><path d="M12 11v8.5M3 12h3M18 12h3M4 7l2.5 1.5M20 7l-2.5 1.5M4 18l2.5-1.5M20 18l-2.5-1.5"/></svg></span><span class="lb" aria-hidden="true"><span class="t">Report a problem</span></span></a>
+    </nav>
+  </div>
 </footer>
-<script src="assets/nav.js"></script>
-<script src="assets/tour.js"></script>
-<script src="assets/copy.js"></script>
-<script src="assets/version.js"></script>
-<script src="assets/channel.js"></script>
+
+<nav class="dock" aria-label="Sections">
+  <a class="home" href="#top" aria-label="Vayu, to the top"><img src="assets/logo/vayu-logo.svg" alt="" width="34" height="34"></a>
+  <div class="tabs">
+    <a href="#tour"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5Z" fill="currentColor"/></svg><span class="lb">Tour</span></a>
+    <a href="#tools"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/></svg><span class="lb">Tools</span></a>
+    <a href="#install"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg><span class="lb">Install</span></a>
+    <a href="#docs"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5c3-1.3 6.2-1.3 9.5.8 3.3-2.1 6.5-2.1 9.5-.8v13c-3-1.3-6.2-1.3-9.5.8-3.3-2.1-6.5-2.1-9.5-.8Z"/><path d="M12 6.3v13"/></svg><span class="lb">Docs</span></a>
+    <a href="https://github.com/Theyashsawarkar/vayu"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span class="lb">GitHub</span></a>
+  </div>
+</nav>
 </body>
 </html>

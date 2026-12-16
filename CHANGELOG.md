@@ -5,6 +5,60 @@ along the way. Newest first. Version markers (`## vX.Y.Z`) mark release
 boundaries on top of the dated entries -- see `docs/VERSIONING.md` for the
 full branch/release process.
 
+## 2026-12-16 (the tour's thumbnail and replay; a caret only where you type)
+
+- **The tour shows its thumbnail** before it plays and again when it ends, the big
+  button then a replay; its frame has a light hairline drawn over the picture, so the
+  edge holds on dark and bright frames. The desktop in it is a floating screen, inset
+  with its own rounded corners over its blurred wallpaper, so the page's rounded frame
+  never cuts into the bar or a window; the opening and closing cards sit on that same
+  blurred desktop, and the read-only Neovim in it shows no cursor.
+- **The home page enters like the portfolio**: it waits for its fonts (at most 1.2 s) so
+  nothing jumps when they swap in, then the verse rises out of a blur word by word (whole
+  words, so conjuncts stay joined), the rest fades up after it and the dock rises last.
+- **A caret only where you can type** is now a global rule (`claude/.claude/CLAUDE.md`):
+  the home page hides the caret everywhere but real fields (`caret-color`), so a stray
+  one no longer blinks in the verse.
+
+## 2026-12-15 (a new home page and a logo from Vāyu's own maṇḍala)
+
+- **A new logo.** Vāyu's six-cornered maṇḍala with his seed syllable यं at its
+  heart, the way the Ṣaṭ-cakra-nirūpaṇa describes the air element (hexagonal,
+  smoke-coloured, yaṃ above it); its two triangles are woven over and under,
+  and it weaves itself in when the page opens. यं is drawn as outlines, so no
+  file needs a font. `assets/logo/`: the logo, the animated one, an app icon in
+  a glass tile, and a favicon that keeps a bindu instead of यं (yaṃ can't be
+  read at 16 px).
+- **A new home page** (`index.html`, `assets/home.css`, `assets/home.js`). The
+  verse is the first thing you see, with the logo's wind line under it; the
+  portfolio's bottom dock replaces the top bar; the screenshots are gone and a
+  70-second tour of the desktop takes their place, with a title for each part: recorded in a
+  private headless sway on demo data only (made-up networks, devices and music), on Hubble's
+  M82, the galaxy with a wind (credited on its last card), with a soft score made for it in
+  code (wind, a pad, a plucked line, a quiet pulse). AV1 and H.264 (8.2 and 8.6 MB), loaded
+  only when it comes into view, its poster saying what Vayu is; the controls (chapters on the
+  track, sound, full screen) show only while the pointer is over the bottom of the video.
+- **Install** is two cards, Stable and Nightly, each with its live version; the
+  line follows the one you choose, then a checklist of what it needs, what it does
+  and what to do if a step fails. **Read more** is a bento that shows each page
+  before you open it; the Changelog tile reads the newest entry from this file.
+- **Faster.** The old page fetched all six screenshots on every visit (1.34 MB);
+  now nothing heavy loads until you press play. Google Fonts (a render-blocking
+  stylesheet from another server) is replaced by fonts served with the site, the
+  Devanagari one cut to the letters the page uses (184 KB to 43 KB). Five
+  scripts became one, deferred. No more live blur inside the page, only on the
+  dock, which ends the Firefox/Zen flicker there.
+- **A breeze of dots** behind the whole page replaces the swept lines: a quiet grid of
+  dots that a breeze crosses every few seconds, lifting the dots it passes (after a dot
+  field moved by a slow wave, jorge.saldivar.co). Under text the dots dim to a third, so
+  they never fight what you read. One canvas, at most 30 frames a second, only while
+  the tab is open, and still with reduced motion.
+- **A sign-off instead of a footer bar**, as on the blog: "— Yash" in serif italic, a
+  short note, then the licence line and GitHub, Releases and Report a problem as glass
+  spheres that open their names. The panels are now solid, so the dots show only on the
+  page around them.
+- The docs pages still use the old look (`assets/style.css`); they move next.
+
 ## 2026-12-07 (the site moves to AWS)
 
 - **vayu.theyashsawarkar.dev is served from AWS** (S3 + CloudFront in the

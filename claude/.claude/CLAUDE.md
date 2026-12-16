@@ -63,6 +63,16 @@
   heavy lines (`━┃`): Unicode has no heavy arc, and `┌┐└┘` or `┏┓┗┛` are never used.
   In CSS, a visible corner never has `border-radius: 0`. The only exceptions are
   what can't be rounded: fullscreen windows, and tmux's own pane borders.
+- **A caret only where you can type** (a rule, every site, web app, app and
+  recording we make): the blinking text caret appears only in a real input
+  field (input, textarea, select, contenteditable). Everything else is
+  read-only and never shows one, even with caret browsing (F7) on or after a
+  click: headlines, verses, tags, buttons, nav, cards. On the web:
+  `html{caret-color:transparent}` and `caret-color:auto` back on the fields;
+  interface parts `user-select:none` with the arrow (or the hand on what's
+  clickable), the I-beam only over text meant to be read and copied. In
+  screenshots and demo videos too: a read-only terminal or editor shows no
+  cursor (in Neovim `hi Cursor blend=100`, `set nocursorline`).
 - **Every mobile app is true dark, with a light mode** (a rule, every app we
   make for the phone): dark is the default and is *true* dark: the page is pure
   black `#000000` (an OLED turns those pixels off), panels and cards rise from
