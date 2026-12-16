@@ -1,0 +1,21 @@
+#!/bin/sh
+# the tour's upower: the demo earbuds' own batteries (left, right, case), as UPower lists them
+cat <<'X'
+Device: /org/freedesktop/UPower/devices/headset_dev_AA_BB_CC_00_01_90
+  native-path:          /org/bluez/hci0/dev_AA_BB_CC_00_01_90
+  model:                Aurora Buds Pro Left
+  left
+    percentage:          92%
+
+Device: /org/freedesktop/UPower/devices/headset_dev_AA_BB_CC_00_01_90_r
+  native-path:          /org/bluez/hci0/dev_AA_BB_CC_00_01_90
+  model:                Aurora Buds Pro Right
+  right
+    percentage:          88%
+
+Device: /org/freedesktop/UPower/devices/battery_dev_AA_BB_CC_00_01_90_c
+  native-path:          /org/bluez/hci0/dev_AA_BB_CC_00_01_90
+  model:                Case
+  case
+    percentage:          64%
+X

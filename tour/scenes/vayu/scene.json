@@ -1,0 +1,90 @@
+{
+ "main": 59.4,
+ "more": true,
+ "chapters": [
+  [
+   0.6,
+   4.2,
+   "A quiet desktop",
+   "The bar and the wallpaper. Nothing else until you ask.",
+   ""
+  ],
+  [
+   4.9,
+   9.3,
+   "Windows tile themselves",
+   "Open a terminal and a mail client; Sway places them.",
+   "Super,↵"
+  ],
+  [
+   9.9,
+   13.1,
+   "Every app, a few letters away",
+   "Apps, their actions and open windows, in dvara.",
+   "Super,D"
+  ],
+  [
+   13.9,
+   18.0,
+   "Music, in nāda",
+   "Your files and YouTube, with lyrics, in one player.",
+   "Super,⇧,M"
+  ],
+  [
+   19.0,
+   22.6,
+   "Quick settings",
+   "Wi-Fi, Bluetooth, power and more, in one panel.",
+   "Super,Q"
+  ],
+  [
+   23.8,
+   27.6,
+   "Wi-Fi",
+   "Every network by signal. Join with Enter.",
+   "Super,⇧,W"
+  ],
+  [
+   28.8,
+   32.4,
+   "Bluetooth",
+   "Your devices, with their battery levels.",
+   "Super,⇧,B"
+  ],
+  [
+   33.5,
+   39.4,
+   "Notifications",
+   "Glass cards that wait for you, and their history.",
+   "Super,⇧,N"
+  ],
+  [
+   40.6,
+   44.4,
+   "Clipboard history",
+   "Everything you copied, searchable.",
+   "Super,M"
+  ],
+  [
+   45.6,
+   49.0,
+   "Every key, searchable",
+   "Search a keybinding by what it does.",
+   "Super,⇧,/"
+  ],
+  [
+   50.2,
+   53.2,
+   "Emoji",
+   "Find one by its name.",
+   "Super,."
+  ],
+  [
+   54.4,
+   58.0,
+   "Calculator",
+   "Answers as you type, in hex and binary too.",
+   "Super,C"
+  ]
+ ]
+}

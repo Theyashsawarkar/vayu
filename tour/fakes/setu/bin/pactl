@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+import sys, json, os, time
+a = sys.argv[1:]
+# the volume the tour's wpctl stand-in keeps (TOUR_STATE/home/volume: "0.62 0"), as pactl would report it
+VF = os.path.join(os.environ.get("TOUR_STATE", "/nonexistent"), "home", "volume")
+def vol():
+    try:
+        v, m = open(VF).read().split()
+        return round(float(v) * 100), m == "1"
+    except (OSError, ValueError):
+        return 62, False
+if a[:1] == ["subscribe"]:            # speak when the volume changes, like PipeWire's pulse server does
+    last = None
+    while True:
+        try: now = os.path.getmtime(VF)
+        except OSError: now = None
+        if now != last and last is not None:
+            print("Event 'change' on sink #48", flush=True)
+        last = now; time.sleep(0.1)
+if a[:1] == ["get-default-sink"]: print("bluez_output.AA_BB_CC_00_00_01.1"); sys.exit()
+if "cards" in a:
+    print(json.dumps([
+     {"name":"bluez_card.AA_BB_CC_00_00_01","properties":{"api.bluez5.address":"AA:BB:CC:00:00:01"},"active_profile":"a2dp-sink",
+      "profiles":{"a2dp-sink":{"priority":18},"headset-head-unit":{"priority":2}}},
+     {"name":"bluez_card.AA_BB_CC_00_00_02","properties":{"api.bluez5.address":"AA:BB:CC:00:00:02"},"active_profile":"headset-head-unit",
+      "profiles":{"a2dp-sink":{"priority":18},"headset-head-unit":{"priority":2}}}])); sys.exit()
+if "sinks" in a:
+    pc, mu = vol()
+    print(json.dumps([{"name":"bluez_output.AA_BB_CC_00_00_01.1","state":"RUNNING","description":"Aurora Buds Pro","mute":mu,
+                       "volume":{"front-left":{"value_percent":f"{pc}%"},"front-right":{"value_percent":f"{pc}%"}},
+                       "properties":{"api.bluez5.address":"AA:BB:CC:00:00:01","device.bus":"bluetooth","device.form-factor":"headphone"}},
+                      {"name":"bluez_output.AA_BB_CC_00_00_02.1","state":"SUSPENDED","properties":{"api.bluez5.address":"AA:BB:CC:00:00:02"}}])); sys.exit()
+print("[]")

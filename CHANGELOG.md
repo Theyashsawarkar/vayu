@@ -16,6 +16,11 @@ full branch/release process.
 - **The home page enters like the portfolio**: it waits for its fonts (at most 1.2 s) so
   nothing jumps when they swap in, then the verse rises out of a blur word by word (whole
   words, so conjuncts stay joined), the rest fades up after it and the dock rises last.
+- **The lock can't die with a panel** (`vayu-lock`): locking from kendra or the power menu
+  put swaylock inside `vyom.service`, so restarting Vyom killed the lock and left sway's
+  solid red screen (still locked, nothing to unlock with). The lock now runs in its own
+  systemd scope; if the scope can't be made it locks directly, so a lock never fails to
+  happen. Troubleshooting has "Lock: the whole screen turns solid red".
 - **A caret only where you can type** is now a global rule (`claude/.claude/CLAUDE.md`):
   the home page hides the caret everywhere but real fields (`caret-color`), so a stray
   one no longer blinks in the verse.

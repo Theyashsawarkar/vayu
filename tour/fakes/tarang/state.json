@@ -1,0 +1,128 @@
+{
+ "radio": "disabled",
+ "active": "",
+ "wired": "",
+ "nets": [
+  {
+   "SSID": "Home Fiber 5G",
+   "SECURITY": "WPA2",
+   "SIGNAL": "88",
+   "FREQ": "5180 MHz",
+   "CHAN": "36",
+   "BSSID": "AA:BB:CC:00:00:01",
+   "RATE": "866 Mbit/s",
+   "psk": "demo-pass-1"
+  },
+  {
+   "SSID": "Pixel 8 hotspot",
+   "SECURITY": "WPA3",
+   "SIGNAL": "71",
+   "FREQ": "5745 MHz",
+   "CHAN": "149",
+   "BSSID": "AA:BB:CC:00:00:02",
+   "RATE": "540 Mbit/s",
+   "psk": "demo-pass-2"
+  },
+  {
+   "SSID": "Home Fiber",
+   "SECURITY": "WPA2",
+   "SIGNAL": "64",
+   "FREQ": "2437 MHz",
+   "CHAN": "6",
+   "BSSID": "AA:BB:CC:00:00:03",
+   "RATE": "130 Mbit/s",
+   "psk": "demo-pass-1"
+  },
+  {
+   "SSID": "Cafe Bloom Guest",
+   "SECURITY": "",
+   "SIGNAL": "58",
+   "FREQ": "2412 MHz",
+   "CHAN": "1",
+   "BSSID": "AA:BB:CC:00:00:04",
+   "RATE": "54 Mbit/s",
+   "psk": ""
+  },
+  {
+   "SSID": "Sharma Home 5G",
+   "SECURITY": "WPA2 WPA3",
+   "SIGNAL": "50",
+   "FREQ": "5500 MHz",
+   "CHAN": "100",
+   "BSSID": "AA:BB:CC:00:00:08",
+   "RATE": "400 Mbit/s",
+   "psk": "demo-pass-9"
+  },
+  {
+   "SSID": "Office-Staff",
+   "SECURITY": "WPA2 802.1X",
+   "SIGNAL": "42",
+   "FREQ": "5220 MHz",
+   "CHAN": "44",
+   "BSSID": "AA:BB:CC:00:00:05",
+   "RATE": "270 Mbit/s",
+   "psk": "x"
+  },
+  {
+   "SSID": "Old Router",
+   "SECURITY": "WEP",
+   "SIGNAL": "31",
+   "FREQ": "2462 MHz",
+   "CHAN": "11",
+   "BSSID": "AA:BB:CC:00:00:06",
+   "RATE": "54 Mbit/s",
+   "psk": "x"
+  },
+  {
+   "SSID": "Airport Free WiFi",
+   "SECURITY": "",
+   "SIGNAL": "22",
+   "FREQ": "2462 MHz",
+   "CHAN": "11",
+   "BSSID": "AA:BB:CC:00:00:07",
+   "RATE": "54 Mbit/s",
+   "psk": ""
+  }
+ ],
+ "saved": {
+  "Home Fiber 5G": {
+   "ssid": "Home Fiber 5G",
+   "uuid": "u1",
+   "ts": 1795672055,
+   "psk": "demo-pass-1"
+  },
+  "Pixel 8 hotspot": {
+   "ssid": "Pixel 8 hotspot",
+   "uuid": "u2",
+   "ts": 1795582115,
+   "psk": "demo-pass-2",
+   "metered": "yes"
+  },
+  "Home Fiber": {
+   "ssid": "Home Fiber",
+   "uuid": "u3",
+   "ts": 1795240115,
+   "psk": "demo-pass-1"
+  }
+ },
+ "hotspot": {
+  "on": false,
+  "ssid": "demo-laptop",
+  "password": "tulsi-river-42",
+  "band": "a",
+  "internet": "Wired connection 1 (enp3s0)",
+  "clients": [
+   {
+    "mac": "02:00:00:00:00:12",
+    "ip": "10.42.0.12",
+    "name": "Pixel-8"
+   },
+   {
+    "mac": "02:00:00:00:00:37",
+    "ip": "10.42.0.37",
+    "name": "Galaxy-Tab-S9"
+   }
+  ]
+ },
+ "scanned": 1795691251.088043
+}

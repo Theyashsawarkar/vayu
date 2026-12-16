@@ -1,0 +1,91 @@
+{
+ "running": true,
+ "adapter": {
+  "path": "/org/bluez/hci0",
+  "address": "AA:BB:CC:00:01:2C",
+  "alias": "vayu",
+  "powered": true,
+  "discoverable": false,
+  "discovering": false,
+  "power_state": "on",
+  "blocked": false
+ },
+ "devices": [
+  {
+   "path": "/org/bluez/hci0/dev_AA_BB_CC_00_01_90",
+   "mac": "AA:BB:CC:00:01:90",
+   "name": "Aurora Buds Pro",
+   "alias": "Aurora Buds Pro",
+   "icon": "audio-headset",
+   "connected": true,
+   "paired": true,
+   "bonded": true,
+   "trusted": true,
+   "blocked": false,
+   "rssi": null,
+   "uuids": [
+    "0000110b-0000-1000-8000-00805f9b34fb",
+    "0000110e-0000-1000-8000-00805f9b34fb",
+    "0000111e-0000-1000-8000-00805f9b34fb"
+   ],
+   "class": 2360344,
+   "battery": 82
+  },
+  {
+   "path": "/org/bluez/hci0/dev_AA_BB_CC_00_01_91",
+   "mac": "AA:BB:CC:00:01:91",
+   "name": "Desk Keyboard",
+   "alias": "Desk Keyboard",
+   "icon": "input-keyboard",
+   "connected": true,
+   "paired": true,
+   "bonded": true,
+   "trusted": true,
+   "blocked": false,
+   "rssi": null,
+   "uuids": [
+    "00001124-0000-1000-8000-00805f9b34fb",
+    "0000180f-0000-1000-8000-00805f9b34fb"
+   ],
+   "class": 9536,
+   "battery": 64
+  },
+  {
+   "path": "/org/bluez/hci0/dev_AA_BB_CC_00_01_92",
+   "mac": "AA:BB:CC:00:01:92",
+   "name": "Travel Speaker",
+   "alias": "Travel Speaker",
+   "icon": "audio-speaker",
+   "connected": false,
+   "paired": true,
+   "bonded": true,
+   "trusted": true,
+   "blocked": false,
+   "rssi": null,
+   "uuids": [
+    "0000110b-0000-1000-8000-00805f9b34fb"
+   ],
+   "class": 2360340,
+   "battery": null
+  },
+  {
+   "path": "/org/bluez/hci0/dev_AA_BB_CC_00_01_93",
+   "mac": "AA:BB:CC:00:01:93",
+   "name": "Phone",
+   "alias": "Phone",
+   "icon": "phone",
+   "connected": false,
+   "paired": true,
+   "bonded": true,
+   "trusted": true,
+   "blocked": false,
+   "rssi": null,
+   "uuids": [
+    "00001105-0000-1000-8000-00805f9b34fb",
+    "0000110a-0000-1000-8000-00805f9b34fb"
+   ],
+   "class": 5898764,
+   "battery": null
+  }
+ ]
+}

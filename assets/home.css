@@ -60,6 +60,7 @@ html.bg-halo :is(.verse,.gloss,.pitch .lead,.pitch .more,.head,.signoff .note){t
 .brand .logo{width:64px;height:64px;display:block}
 .brand span{font:200 26px/1 var(--sans);letter-spacing:.3em}
 .verse{font:400 clamp(44px,5.8vw,100px)/1.06 var(--deva);letter-spacing:-.01em;margin:0}
+.verse.long{font-size:clamp(36px,4.2vw,72px)}   /* a tool's verse with long lines: two lines still, never four */
 .verse span{display:block;width:fit-content}
 .verse .l2{color:var(--ink3)}
 .gloss{width:fit-content;margin-top:16px;color:var(--ink2);font-size:16px}
@@ -250,6 +251,94 @@ nav.dock .home img{width:34px;height:34px}
   transition:opacity var(--fluid-t) var(--fluid),--lc 1.1s var(--fluid)}
 .gliding > .glide-lens{opacity:1}
 
+/* ── the family's sites (every Vayu tool's site is this page, built by its scripts/build-site.py) ── */
+.brand .logo.tile{border-radius:18px}
+.doc-head .brand .logo.tile{width:52px;height:52px;border-radius:15px}
+/* until a tool has its tour: its screenshot, whole and at its own shape, floating over the blurred M82 the tours use */
+.video.still{background:#05060a url(tour/backdrop.webp) center/cover}
+.video.still img{position:absolute;left:50%;top:50%;translate:-50% -50%;width:auto;height:auto;max-width:88%;max-height:84%;
+  border-radius:16px;border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 70px -22px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.4)}
+.video.still.cut img{border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 26px 40px rgba(0,0,0,.6));max-height:86%}   /* a cut-out panel has its own edge */
+/* what a tool does: its README's features as rows of glass */
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.feat{padding:14px 16px;border-radius:20px;transition:background .8s var(--fluid)}
+.feat:hover{background:var(--glass-hi)}
+.feat b{display:block;font-weight:600;font-size:15px;color:var(--ink);margin-bottom:4px}
+.feat span{display:block;color:var(--ink3);font-size:14px;line-height:1.55}
+.feat code,.idea code,.head code,.pitch code{font:400 .88em var(--mono);padding:1px 6px;border-radius:7px;background:rgba(244,244,242,.07);color:var(--ink2)}
+/* a tool's bento: the guide large, the rest beside it, however many there are */
+.bento[class*=" n"]{grid-template-columns:repeat(12,1fr)}
+.bento[class*=" n"] > .bx{grid-column:span 3}
+.bento[class*=" n"] > .b-guide{grid-column:span 6;grid-row:span 2}
+.bento.n1 > .bx{grid-column:span 12}
+.bento.n2 > .bx:nth-child(2){grid-column:span 6;grid-row:span 2}
+.bento.n3 > .bx:nth-child(n+2){grid-column:span 6}
+.bento.n4 > .bx:nth-child(2){grid-column:span 6}
+.bento.n6 > .bx:nth-child(6){grid-column:span 12}
+.lines{display:grid;gap:8px}
+.lines span{font-size:13px;color:var(--ink2);padding:8px 12px;border-radius:12px;background:rgba(244,244,242,.05);width:max-content;max-width:100%}
+.lines span:first-child{background:#f4f4f2;color:#0b0b0d}
+.logline{display:flex;gap:10px;align-items:baseline;font-size:13px;color:var(--ink2)}
+.logline time{font:500 12px var(--mono);color:var(--ink3);flex:none}
+/* the reading pages: the guide, the changelog, the decisions */
+.doc-head{padding-top:clamp(56px,9vh,100px)}
+.doc-head .brand{margin-bottom:30px}
+.doc-head h1{font:300 clamp(40px,5vw,72px)/1.02 var(--sans);letter-spacing:-.035em;margin:0}
+.doc-head .sub{color:var(--ink2);max-width:70ch;margin-top:14px;font-size:17px;line-height:1.6}
+.doc-head .sub a{color:var(--ink)}
+.doc{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;margin-top:56px;align-items:start}
+.doc .toc{position:sticky;top:24px;border-radius:26px;padding:14px 8px;max-height:calc(100vh - 140px);overflow:auto;scrollbar-width:none}
+.doc .toc p{font-size:12.5px;color:var(--ink3);margin:2px 12px 8px}
+.doc .toc a{display:block;padding:7px 12px;border-radius:999px;font-size:13.5px;line-height:1.35;color:var(--ink2);text-decoration:none;transition:background .6s var(--fluid),color .6s var(--fluid)}
+.doc .toc a.l3{padding-left:24px;font-size:12.5px;color:var(--ink3)}
+.doc .toc a:hover{background:var(--glass-hi);color:var(--ink)}
+.doc .toc a.on{background:#f4f4f2;color:#0b0b0d}
+.prose{max-width:76ch;font-size:16.5px;line-height:1.72;color:var(--ink2)}
+.prose > :first-child{margin-top:0}
+.prose h2{font:400 32px/1.15 var(--sans);letter-spacing:-.025em;color:var(--ink);margin:72px 0 16px;scroll-margin-top:24px}
+.prose h3{font:600 19px/1.3 var(--sans);color:var(--ink);margin:40px 0 10px;scroll-margin-top:24px}
+.prose h4{font:600 16px var(--sans);color:var(--ink);margin:28px 0 8px}
+.prose p{margin:14px 0}
+.prose a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ink4);text-underline-offset:3px;transition:text-decoration-color .4s}
+.prose a:hover{text-decoration-color:var(--ink)}
+.prose ul,.prose ol{padding-left:22px;margin:14px 0}
+.prose li{margin:7px 0}
+.prose li::marker{color:var(--ink4)}
+.prose strong{color:var(--ink);font-weight:600}
+.prose code{font:400 .86em var(--mono);padding:2px 7px;border-radius:8px;background:rgba(244,244,242,.07);border:1px solid var(--rim);color:var(--ink)}
+.prose pre{margin:18px 0;padding:18px 22px;border-radius:22px;background:linear-gradient(var(--glass),var(--glass)) #000;border:1px solid var(--rim);box-shadow:inset 0 1px 0 var(--rim-top);overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--ink4) transparent}
+.prose pre code{padding:0;border:0;background:none;font-size:13.5px;line-height:1.7;color:var(--ink)}
+.prose table{width:100%;border-collapse:separate;border-spacing:0;margin:18px 0;font-size:14.5px;border:1px solid var(--rim);border-radius:20px;overflow:hidden;display:block;overflow-x:auto}
+.prose th,.prose td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--rim);vertical-align:top}
+.prose tr:last-child td{border-bottom:0}
+.prose th{color:var(--ink);font-weight:600;background:rgba(244,244,242,.04)}
+.prose blockquote{margin:18px 0;padding:16px 22px;border-radius:22px;background:rgba(244,244,242,.04);border:1px solid var(--rim)}
+.prose blockquote p{margin:4px 0}
+.prose img{max-width:100%;height:auto;border-radius:22px;border:1px solid var(--rim);display:block;margin:20px auto}
+.prose p[align=center]{text-align:center}
+.prose hr{border:0;height:1px;background:var(--rim);margin:44px 0}
+.release + .release{margin-top:12px}
+.release h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px}
+.release h2 .date{font-size:15px;color:var(--ink3)}
+.release h2 .rel{font-size:13px;color:var(--ink2);padding:5px 12px;border-radius:999px;border:1px solid var(--rim);text-decoration:none}
+.adrmeta{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--ink3);margin:0 0 20px}
+.status{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;background:rgba(142,226,166,.12);color:var(--green)}
+.status.superseded,.status.deprecated{background:rgba(243,212,127,.12);color:var(--yellow)}
+.status.proposed{background:rgba(247,176,125,.12);color:var(--peach)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{display:block;padding:22px 24px;border-radius:26px;text-decoration:none;transition:transform .8s var(--fluid),background .8s var(--fluid)}
+.card:hover{transform:translateY(-3px);background:linear-gradient(var(--glass2),var(--glass2)) #000}
+.card .n{font-size:12.5px;color:var(--ink3)}
+.card h3{font:600 17px/1.35 var(--sans);color:var(--ink);margin:10px 0 6px}
+.card p{color:var(--ink3);font-size:14px;line-height:1.55;margin:0}
+.js :is(.doc-head h1,.doc-head .sub,.doc){opacity:0;transform:translate3d(0,16px,0);transition:opacity 1.1s var(--out),transform 1.4s var(--out)}
+.js .doc-head .sub{transition-delay:.12s}.js .doc{transition-delay:.24s}
+.js.ready :is(.doc-head h1,.doc-head .sub,.doc){opacity:1;transform:none}
+@media (max-width:900px){
+  .feats,.cards{grid-template-columns:1fr}
+  .bento[class*=" n"]{grid-template-columns:1fr}.bento[class*=" n"] > .bx{grid-column:auto!important;grid-row:auto!important}
+  .doc{grid-template-columns:1fr;gap:0;margin-top:36px}.doc .toc{display:none}
+}
 @media (max-width:900px){
   .hero{min-height:auto;padding-bottom:40px}
   .hero-row,.ideas,.pair,.list.three-col,.tiles,.chan,.checks{grid-template-columns:1fr}

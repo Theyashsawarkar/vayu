@@ -58,24 +58,11 @@
      networks). Nothing loads until you press play or the box comes into view (preload none, then the source is set);
      AV1 for Chromium and Firefox, H.264 for Safari. Our own controls: play, the chapters as marks on the track, the
      time, full screen. It stops when it scrolls out of view. ── */
-  const CH = [
-    { t: 0, name: "Vayu", keys: [] },
-    { t: 3.2, name: "A quiet desktop", keys: [] },
-    { t: 7.5, name: "Windows tile themselves", keys: ["Super", "↵"] },
-    { t: 12.5, name: "Apps", keys: ["Super", "D"] },
-    { t: 16.5, name: "Music, in nāda", keys: ["Super", "⇧", "M"] },
-    { t: 21.6, name: "Quick settings", keys: ["Super", "Q"] },
-    { t: 26.4, name: "Wi-Fi", keys: ["Super", "⇧", "W"] },
-    { t: 31.4, name: "Bluetooth", keys: ["Super", "⇧", "B"] },
-    { t: 36.1, name: "Notifications", keys: ["Super", "⇧", "N"] },
-    { t: 43.2, name: "Clipboard history", keys: ["Super", "M"] },
-    { t: 48.2, name: "Every key", keys: ["Super", "⇧", "/"] },
-    { t: 52.8, name: "Emoji", keys: ["Super", "."] },
-    { t: 57.0, name: "Calculator", keys: ["Super", "C"] },
-    { t: 61.4, name: "21 tools in all", keys: [] },
-    { t: 65.4, name: "Install", keys: [] },
-  ];
-  const LEN = 70;
+  // the tour's chapters, length and files come from the page (<script type="application/json" id="tour-data">), so every
+  // site built on this page brings its own recording
+  const TD = (() => { try { return JSON.parse($("#tour-data").textContent); } catch { return null; } })();
+  const CH = TD ? TD.chapters : [{ t: 0, name: "", keys: [] }];
+  const LEN = TD ? TD.len : 0;
   const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   const kb = (ks) => ks.map((k) => `<kbd>${k}</kbd>`).join("");
   const play = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
@@ -87,10 +74,10 @@
   const bigPlay = play.replace('width="14" height="14"', 'width="28" height="28"');
   const replay = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.5H8"/></svg>';
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
-  $$(".video").forEach((box) => {
+  $$(".video").forEach((box) => { if (!TD) return;
     box.insertAdjacentHTML("beforeend", `
-      <video muted playsinline preload="none" poster="assets/tour/vayu-tour-poster.webp" aria-label="A 70 second tour of the Vayu desktop: windows tiling, apps, the nāda music player, quick settings, Wi-Fi, Bluetooth, notifications, clipboard history, keybinding search, emoji and the calculator, each opened by its key"></video>
-      <img class="cover" src="assets/tour/vayu-tour-poster.webp" alt="" aria-hidden="true">
+      <video muted playsinline preload="none" poster="${TD.poster}" aria-label="${TD.label}"></video>
+      <img class="cover" src="${TD.poster}" alt="" aria-hidden="true">
       <button class="play" type="button" aria-label="Play the tour">${bigPlay}</button>
       <div class="now" aria-live="polite"></div>
       <div class="ctrl-zone" aria-hidden="true"></div>
@@ -102,7 +89,7 @@
     const v = $("video", box), pp = $(".pp", box), track = $(".track", box), fs = $(".fs", box);
     let loaded = false;
     const load = () => { if (loaded) return; loaded = true;
-      v.innerHTML = '<source src="assets/tour/vayu-tour.webm" type="video/webm; codecs=&quot;av01.0.08M.10, opus&quot;"><source src="assets/tour/vayu-tour.mp4" type="video/mp4">';
+      v.innerHTML = `<source src="${TD.webm}" type="video/webm; codecs=&quot;av01.0.08M.10, opus&quot;"><source src="${TD.mp4}" type="video/mp4">`;
       v.preload = "auto"; v.load(); };
     const dur = () => (isFinite(v.duration) && v.duration) || LEN;
     const show = () => {
@@ -147,9 +134,22 @@
     const onFs = () => { const on = fsEl() === box; fs.innerHTML = on ? shrink : grow; fs.setAttribute("aria-label", on ? "Leave full screen" : "Watch full screen"); };
     document.addEventListener("fullscreenchange", onFs); document.addEventListener("webkitfullscreenchange", onFs);
     // fetch it when it comes near the screen; stop it when it scrolls away
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); else if (!v.paused && fsEl() !== box) v.pause(); }, { rootMargin: "200px" }).observe(box);
+    // the recording downloads in the background once the page itself has finished loading (and the browser is idle),
+    // so it never competes with the page; it stops playing when it scrolls away
+    const later = () => (window.requestIdleCallback ? requestIdleCallback(load, { timeout: 3000 }) : setTimeout(load, 600));
+    document.readyState === "complete" ? later() : addEventListener("load", later, { once: true });
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting && !v.paused && fsEl() !== box) v.pause(); }).observe(box);
     show();
   });
+
+  /* ── a reading page's contents: the section you're in gets the near-white pill ── */
+  const tocLinks = $$(".doc .toc a");
+  if (tocLinks.length) {
+    const heads = tocLinks.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    const spyToc = () => { let on = heads[0]; for (const h of heads) if (h.getBoundingClientRect().top < innerHeight * 0.3) on = h;
+      tocLinks.forEach((a) => a.classList.toggle("on", a.hash.slice(1) === on.id)); };
+    addEventListener("scroll", spyToc, { passive: true }); spyToc();
+  }
 
   /* ── copy ── */
   $$(".copy").forEach((b) => (b.onclick = () => {
@@ -162,27 +162,25 @@
      and each card shows its channel's real version from GitHub's tags ── */
   const chan = $(".chan");
   if (chan) {
-    const CMD = (ch) => `bash <(curl -fsSL https://raw.githubusercontent.com/Theyashsawarkar/vayu/main/install.sh) ${ch}`;
     const cards = $$(".ch", chan), code = $("#install-cmd"), snip = code.closest(".snippet");
-    const choose = (ch, focus) => {
-      cards.forEach((c) => { const on = c.dataset.channel === ch; c.setAttribute("aria-checked", on); c.tabIndex = on ? 0 : -1; if (on && focus) c.focus(); });
+    const choose = (card, focus) => {
+      cards.forEach((c) => { const on = c === card; c.setAttribute("aria-checked", on); c.tabIndex = on ? 0 : -1; if (on && focus) c.focus(); });
       snip.classList.add("fade");
-      setTimeout(() => { code.textContent = CMD(ch); snip.classList.remove("fade"); }, 160);
+      setTimeout(() => { code.textContent = card.dataset.cmd; snip.classList.remove("fade"); }, 160);
     };
-    cards.forEach((c, i) => { c.onclick = () => choose(c.dataset.channel);
+    cards.forEach((c, i) => { c.onclick = () => choose(c);
       c.onkeydown = (e) => { const n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!n) return;
-        e.preventDefault(); choose(cards[(i + n + cards.length) % cards.length].dataset.channel, true); }; });
+        e.preventDefault(); choose(cards[(i + n + cards.length) % cards.length], true); }; });
+    // each card's version from GitHub's tags: "stable" the newest vX.Y.Z, "nightly" the newest vX.Y.Z-nightly
     const cmp = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
-    fetch("https://api.github.com/repos/Theyashsawarkar/vayu/tags?per_page=100").then((r) => (r.ok ? r.json() : [])).then((tags) => {
-      let st = null, ni = null;
+    if (chan.dataset.repo) fetch(`https://api.github.com/repos/${chan.dataset.repo}/tags?per_page=100`).then((r) => (r.ok ? r.json() : [])).then((tags) => {
+      const best = { stable: null, nightly: null };
       for (const { name = "" } of tags) {
-        let m = /^v(\d+)\.(\d+)\.(\d+)$/.exec(name);
-        if (m) { const p = m.slice(1).map(Number); if (!st || cmp(p, st.p) > 0) st = { name, p }; continue; }
-        m = /^v(\d+)\.(\d+)\.(\d+)-nightly$/.exec(name);
-        if (m) { const p = m.slice(1).map(Number); if (!ni || cmp(p, ni.p) > 0) ni = { name, p }; }
+        const m = /^v(\d+)\.(\d+)\.(\d+)(-nightly)?$/.exec(name); if (!m) continue;
+        const k = m[4] ? "nightly" : "stable", p = m.slice(1, 4).map(Number);
+        if (!best[k] || cmp(p, best[k].p) > 0) best[k] = { name: name.replace("-nightly", ""), p };
       }
-      if (st) $("#version-stable").textContent = st.name;
-      if (ni) $("#version-nightly").textContent = ni.name.replace("-nightly", "");
+      $$("[data-ver]", chan).forEach((el) => { const b = best[el.dataset.ver]; if (b) el.textContent = b.name; });
     }).catch(() => {});   // offline or rate-limited: show no number rather than a wrong one
   }
 
@@ -207,7 +205,7 @@
     const c = cv.getContext("2d"), dockEl = $("nav.dock");
     let w = 0, h = 0, step = 22, raf = 0, last = 0, drawn = 0, t = 0, text = [], solid = [];
     // no dot is ever drawn behind a pane, a button, the recording or the dock (in page space; the dock in screen space)
-    const SOLID = ".glass, .btn, .video, .fl, .snippet, .copy", GAP = 6;
+    const SOLID = ".glass, .btn, .video, .fl, .snippet, .copy, .prose pre, .prose table, .prose blockquote, .prose img", GAP = 6;
     const TEXT = ".brand, .verse > span, .gloss, .pitch .lead, .pitch .more, .head h2, .head p, .signoff .sig, .signoff .note, .signoff .small";
     const PAD = 14, FADE = 40, UNDER = 0.33;
     // where the text is, in page coordinates (the text scrolls; the grid stays on screen)

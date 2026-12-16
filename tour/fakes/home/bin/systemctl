@@ -1,0 +1,3 @@
+#!/bin/bash
+# a fake systemctl for the tour: every user unit it's asked about is running
+case " $* " in *" is-active "*) echo active;; *) exit 0;; esac

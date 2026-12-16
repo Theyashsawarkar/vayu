@@ -1,0 +1,8 @@
+#!/bin/bash
+# a fake powerprofilesctl for the tour
+. "$(dirname "$0")/_state"; f=$ST/profile; [ -f $f ] || echo balanced > $f; p=$(cat $f)
+case $1 in
+  get) echo "$p";;
+  set) echo "$2" > $f;;
+  list) for x in performance balanced power-saver; do [ $x = $p ] && echo "* $x:" || echo "  $x:"; echo "    Driver: demo"; echo; done;;
+esac

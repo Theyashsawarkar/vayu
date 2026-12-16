@@ -1,0 +1,10 @@
+#!/bin/sh
+# A fake `iw dev <dev> link` (made-up demo data) for tarang's headless tests.
+cat <<OUT
+Connected to aa:bb:cc:00:00:01 (on wlan0)
+	SSID: Home Fiber 5G
+	freq: 5180.0
+	signal: -47 dBm
+	rx bitrate: 866.7 MBit/s VHT-MCS 9 80MHz short GI VHT-NSS 2
+	tx bitrate: 780.0 MBit/s VHT-MCS 8 80MHz short GI VHT-NSS 2
+OUT

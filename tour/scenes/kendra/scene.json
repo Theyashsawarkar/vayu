@@ -1,0 +1,93 @@
+{
+ "main": 29.6,
+ "chapters": [
+  [
+   4.6,
+   8.4,
+   "Quick settings, one key",
+   "Wi-Fi, Bluetooth, sound, modes and power, in one panel.",
+   "Super,Q"
+  ],
+  [
+   8.8,
+   11.6,
+   "The network, live",
+   "Its speed and the last minute, whatever you're on.",
+   ""
+  ],
+  [
+   12.0,
+   15.4,
+   "Jyoti keeps it awake",
+   "One press, and it lights up.",
+   "j,↵"
+  ],
+  [
+   15.8,
+   19.2,
+   "Earbuds, side by side",
+   "Left, right and the case, each with its battery.",
+   "l"
+  ],
+  [
+   20.4,
+   24.8,
+   "Volume, as liquid",
+   "h and l pour it; it sloshes when it changes.",
+   "h,l"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/kendra/assets/logo.svg",
+  "name": "kendra",
+  "tag": "Quick settings, as one bento of glass."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/kendra/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install kendra",
+  "url": "kendra.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   1408,
+   54,
+   498,
+   585
+  ],
+  "at": 17.6
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 6.4,
+    "dur": 1.8,
+    "to": [
+     1042,
+     0,
+     1230
+    ]
+   },
+   {
+    "at": 25.4,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    1410,
+    56,
+    494,
+    581
+   ],
+   "radius": 28,
+   "strength": 0.85
+  }
+ }
+}

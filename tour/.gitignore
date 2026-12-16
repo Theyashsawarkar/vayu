@@ -1,0 +1,11 @@
+# made by the kit: the private desktop's config and state, the demo music, the recordings and cards
+cfg/
+state/
+cache/
+data/
+music/
+build/
+__pycache__/
+scenes/*/out/
+scenes/*/titles/
+sway.conf

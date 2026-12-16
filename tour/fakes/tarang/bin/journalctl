@@ -1,0 +1,4 @@
+#!/bin/sh
+# A fake journalctl: NetworkManager activated wlan0 1 h 24 min ago (made-up).
+t=$(( $(date +%s) - 5040 ))
+echo "$t.000000 demo NetworkManager[558]: <info>  [$t.0000] device (wlan0): Activation: successful, device activated."

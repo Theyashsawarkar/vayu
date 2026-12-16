@@ -1,6 +1,15 @@
 #!/bin/sh
 # Locks the screen: swaylock with Vayu's lockconfig, coloured by the current
 # theme (varna writes the colours as options, which override the config's).
+#
+# The lock runs in a systemd scope of its own, never inside whatever started it: launched from kendra or vishram it
+# would be part of vyom.service, and restarting Vyom (an update, a reload of its code) would kill the lock with it,
+# leaving sway's solid red "the lock died" screen (2026-12-16). A scope keeps it in the foreground, as swayidle's
+# before-sleep needs, and `-f` still detaches once locked; the scope lives as long as the lock does.
+if [ -z "${VAYU_LOCK_SCOPED:-}" ] && command -v systemd-run >/dev/null 2>&1; then
+  # (if the scope can't be made, lock right here instead: a lock must never fail to happen)
+  VAYU_LOCK_SCOPED=1 systemd-run --user --scope --quiet --collect --unit="vayu-lock-$$" "$0" "$@" && exit 0
+fi
 args=""
 [ -r "$HOME/.local/state/varna/swaylock.args" ] && args=$(cat "$HOME/.local/state/varna/swaylock.args")
 # shellcheck disable=SC2086

@@ -1,0 +1,5 @@
+#!/bin/bash
+# a fake brightnessctl for the tour: the level kept in a file, never the real backlight
+. "$(dirname "$0")/_state"; f=$ST/brightness; [ -f $f ] || echo 70 > $f; p=$(cat $f)
+for a; do case $a in *%) echo "${a%\%}" > $f;; esac; done
+case " $* " in *" set "*) ;; *) echo "demo_backlight,backlight,$((p*960)),$p%,96000";; esac

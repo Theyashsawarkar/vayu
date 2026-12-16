@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8">
+<!-- Titles for the tour video, rendered one at a time to transparent PNGs. ?kind=title|intro|outro&t=&s=&k=Super,D -->
+<style>
+@font-face{font-family:"Inter";src:url(../assets/fonts/inter.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Mono";src:url(../assets/fonts/jetbrains-mono-latin.woff2) format("woff2");font-weight:100 800}
+html,body{margin:0;background:transparent;font-family:Inter,system-ui,sans-serif;color:#f4f4f2;-webkit-font-smoothing:antialiased}
+/* a chapter title: a glass card in the lower left */
+.title{position:absolute;left:48px;bottom:48px;display:flex;align-items:center;gap:26px;padding:24px 30px 24px 26px;border-radius:30px;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),#121317;border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 30px 70px -20px rgba(0,0,0,.9)}
+.title .mk{width:56px;height:56px;flex:none}
+.title h1{margin:0;font-weight:500;font-size:34px;letter-spacing:-.02em;line-height:1.1}
+.title p{margin:6px 0 0;font-size:18px;color:rgba(244,244,242,.72)}
+.keys{display:flex;gap:6px;margin-left:12px}
+kbd{font:500 17px/1 Mono,monospace;padding:10px 14px;border-radius:12px;background:rgba(244,244,242,.08);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 -2px 0 rgba(0,0,0,.45);color:#f4f4f2}
+/* the opening and closing cards: full frame, black */
+/* the opening and closing cards: no backdrop of their own; they sit on the desktop itself (blurred and dimmed in
+   compose.py), with a soft shade behind the words so they read on the galaxy */
+.full{position:absolute;inset:0;background:radial-gradient(42% 46% at 50% 50%,rgba(0,0,0,.5),rgba(0,0,0,.18) 70%,transparent 100%);
+  display:grid;place-items:center;text-align:center}
+.full .in{display:grid;justify-items:center;gap:26px}
+.full img{width:170px;height:170px}
+.full img.tile{width:150px;height:150px;border-radius:40px;box-shadow:0 30px 70px -20px rgba(0,0,0,.9)}
+.full .name{text-shadow:0 2px 30px rgba(0,0,0,.6);font-weight:200;font-size:64px;letter-spacing:.34em;margin-right:-.34em}
+.full .tag{font-size:28px;color:rgba(244,244,242,.75);letter-spacing:-.01em}
+.full .cmd{font:400 22px Mono,monospace;padding:18px 28px;border-radius:999px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.16)}
+.full .cmd b{color:#f7b07d;font-weight:400}
+.more h2{margin:0;font-weight:300;font-size:72px;letter-spacing:-.035em}
+.more .sub{font-size:26px;color:rgba(244,244,242,.75);max-width:30ch;line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(7,84px);gap:22px;margin:10px 0 6px}
+.grid img{width:84px;height:84px;border-radius:24px;box-shadow:0 18px 40px -16px #000}
+.full .url{font-size:22px;color:rgba(244,244,242,.6)}
+.credit{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:15px;color:rgba(244,244,242,.55);letter-spacing:.005em}
+</style>
+<body><script>
+const q = new URLSearchParams(location.search), kind = q.get("kind") || "title";
+const LOGO = q.get("logo") || "../assets/logo/vayu-logo.svg";
+const keys = (q.get("k") || "").split(",").filter(Boolean).map((k) => `<kbd>${k}</kbd>`).join("");
+if (kind === "title") {
+  document.body.innerHTML = `<div class="title"><img class="mk" src="${LOGO}" alt=""><div><h1>${q.get("t")}</h1><p>${q.get("s") || ""}</p></div>${keys ? `<div class="keys">${keys}</div>` : ""}</div>`;
+} else if (kind === "intro") {
+  document.body.innerHTML = `<div class="full"><div class="in"><img class="${q.get("logo") ? "tile" : ""}" src="${LOGO}" alt=""><div class="name">${q.get("name") || "vayu"}</div><div class="tag">${q.get("tag") || "An Arch Linux desktop you drive from the keyboard."}</div></div></div>`;
+} else if (kind === "more" || kind === "more-base") {
+  const tools = "dvara kendra akashvani tarang setu smriti bhava mudra ganit urja patra raga vishram ekatva nada narada vinyasa varna kosha dvarapala sutradhar".split(" ");
+  document.body.innerHTML = `<div class="full more"><div class="in"><h2>This was only the start.</h2>
+    <div class="grid"${kind === "more-base" ? ' style="visibility:hidden"' : ""}>${tools.map((t) => `<img src="../assets/tools/${t}.svg" alt="">`).join("")}</div>
+    <div class="sub">21 tools of its own. Your phone on the laptop, AI agents that ask before they act, Docker, power and themes, all one key away.</div></div></div>`;
+} else {
+  document.body.innerHTML = `<div class="full"><div class="in"><img class="${q.get("logo") ? "tile" : ""}" src="${LOGO}" alt=""><div class="tag">${q.get("line") || "Make it yours. One line installs it all."}</div>
+    <div class="cmd"><b>$</b> ${(q.get("cmd") || "bash <(curl -fsSL https://raw.githubusercontent.com/Theyashsawarkar/vayu/main/install.sh)").replace(/</g, "&lt;")}</div>
+    <div class="url">${q.get("url") || "vayu.theyashsawarkar.dev"}</div></div></div><div class="credit">${q.get("credit") || "Wallpaper: Messier 82, the Cigar Galaxy. NASA, ESA and the Hubble Heritage Team (STScI/AURA)"}</div>`;
+}
+</script></body>

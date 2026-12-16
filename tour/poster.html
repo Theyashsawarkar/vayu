@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8">
+<!-- A tool's thumbnail (the Vayu tour's design A): its name in the galaxy's dark top-left, its panel bottom-right, on M82.
+     ?logo=&name=&tag=&cut=<png>  (rendered at 1920x1080 by poster.py) -->
+<style>
+@font-face{font-family:Inter;src:url(../assets/fonts/inter.woff2)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000;color:#f4f4f2;font-family:Inter}
+.bg{position:absolute;inset:0;background:url(M82_Galactic_Wind.jpg) center/cover}
+.vig{position:absolute;inset:0;background:radial-gradient(55% 60% at 0% 0%,rgba(0,0,0,.6),transparent 75%),radial-gradient(55% 60% at 100% 100%,rgba(0,0,0,.6),transparent 75%)}
+.t{position:absolute;left:100px;top:90px}
+.row{display:flex;align-items:center;gap:26px}
+.row img{width:104px;height:104px;border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+h1{margin:0;font-weight:300;font-size:128px;letter-spacing:-.05em;line-height:1}
+p{margin:18px 0 0;font-size:34px;line-height:1.3;color:rgba(244,244,242,.84);max-width:640px;letter-spacing:-.012em}
+.cut{position:absolute;right:110px;bottom:80px;height:800px;border-radius:30px;border:1.5px solid rgba(255,255,255,.2);box-shadow:0 40px 100px rgba(0,0,0,.7)}
+</style><body><script>
+const q = new URLSearchParams(location.search);
+document.body.innerHTML = `<div class="bg"></div><div class="vig"></div><div class="t"><div class="row"><img src="${q.get("logo")}" alt=""><h1>${q.get("name")}</h1></div><p>${q.get("tag")}</p></div><img class="cut" src="${q.get("cut")}" alt="">`;
+</script>

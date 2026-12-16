@@ -1,0 +1,2 @@
+# shared by the fakes: their state lives in the tour's private state folder, never the real home
+ST=${TOUR_STATE:?}/home; mkdir -p "$ST"

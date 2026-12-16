@@ -1,0 +1,81 @@
+<!doctype html><meta charset="utf-8">
+<!-- Thumbnail options on M82 (the galaxy with a wind). 1920x1080. The galaxy runs bottom-left to top-right with its wind
+     straight up and down through the middle, so text and panels live in the two dark corners: top-left and bottom-right.
+     ?v=a|b|c|d|e&play=1 -->
+<style>
+@font-face{font-family:Inter;src:url(file:///home/yash/dotfiles/assets/fonts/inter.woff2)}
+@font-face{font-family:Mono;src:url(file:///home/yash/dotfiles/assets/fonts/jetbrains-mono-latin.woff2)}
+@font-face{font-family:Serif;src:url(file:///home/yash/dotfiles/assets/fonts/instrument-serif-italic.woff2)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000;color:#f4f4f2;font-family:Inter}
+*{box-sizing:border-box}
+.bg{position:absolute;inset:0;background:url(file:///tmp/claude-1000/-home-yash/4d03ea49-5f37-40be-a5f8-a5cacf33f7e8/scratchpad/rec/M82_Galactic_Wind.jpg) center/cover}
+.vig{position:absolute;inset:0;background:radial-gradient(55% 60% at 0% 0%,rgba(0,0,0,.6),transparent 75%),radial-gradient(55% 60% at 100% 100%,rgba(0,0,0,.6),transparent 75%)}
+.p{position:absolute;border-radius:30px;border:1.5px solid rgba(255,255,255,.2);box-shadow:0 40px 100px rgba(0,0,0,.7);display:block}
+.mark{width:92px;height:92px}
+h1,p{margin:0}
+.line{font-size:32px;letter-spacing:-.012em;color:rgba(244,244,242,.82);line-height:1.3}
+.kbd{display:inline-flex;gap:8px}
+.kbd span{font:500 20px Mono;padding:7px 13px;border-radius:11px;background:rgba(10,11,14,.6);border:1px solid rgba(244,244,242,.2)}
+.deva{font-family:'Noto Serif Devanagari';font-weight:200;line-height:1;color:#f6f3ee}
+.play{position:absolute;left:50%;top:50%;width:120px;height:120px;translate:-50% -50%;border-radius:50%;background:#f4f4f2;box-shadow:0 20px 60px rgba(0,0,0,.45);display:grid;place-items:center;z-index:50}
+.play::after{content:"";border-left:30px solid #111;border-top:19px solid transparent;border-bottom:19px solid transparent;margin-left:8px}
+.tl{position:absolute;left:100px;top:90px}
+
+/* A, Two corners: the name in the top-left dark, nāda and quick settings in the bottom-right dark */
+.a .row{display:flex;align-items:center;gap:24px}
+.a h1{font-weight:300;font-size:128px;letter-spacing:-.05em;line-height:1}
+.a .line{margin-top:16px;width:600px}
+.a .nada{width:760px;right:70px;bottom:70px}
+.a .kendra{width:300px;right:650px;bottom:46px;rotate:-3deg;z-index:2}
+
+/* B, वायु: the Sanskrit name in the top-left dark, the galaxy's wind below it, one panel bottom-right */
+.b .deva{font-size:300px;letter-spacing:-.01em}
+.b .en{display:flex;align-items:baseline;gap:22px;margin-top:6px;padding-left:12px}
+.b .en h1{font-weight:400;font-size:46px;letter-spacing:-.02em}
+.b .en .line{font-size:28px}
+.b .kendra{width:420px;right:100px;bottom:90px;rotate:2deg}
+
+/* C, The deck: the name top-left, every panel stacked in depth in the bottom-right corner */
+.c h1{font-weight:300;font-size:140px;letter-spacing:-.05em;line-height:.95;margin-top:22px}
+.c .line{margin-top:18px;width:620px}
+.c .deck{position:absolute;right:0;bottom:0;width:1100px;height:620px;perspective:1800px}
+.c .deck .p{width:560px;bottom:50px;right:70px}
+
+/* D, One key: a few panels up in the top-left dark, the sentence down in the bottom-right dark, the galaxy between */
+.d .kendra{width:360px;left:100px;top:80px;rotate:-2deg}
+.d .notif{width:380px;left:490px;top:120px;rotate:2deg}
+.d .t{position:absolute;right:100px;bottom:90px;text-align:right}
+.d .t .row{display:inline-flex;align-items:center;gap:16px;font-size:36px;letter-spacing:-.02em}
+.d .t .row .mark{width:58px;height:58px}
+.d h1{font-weight:300;font-size:96px;letter-spacing:-.045em;line-height:1.02;margin-top:20px}
+.d h1 em{font-family:Serif;font-weight:400;letter-spacing:-.015em}
+
+/* E, Breath: no panels at all. The galaxy is the picture; the logo and the name, small and exact, like a film's title */
+.e .vig{background:radial-gradient(60% 70% at 0% 0%,rgba(0,0,0,.55),transparent 75%),linear-gradient(180deg,transparent 70%,rgba(0,0,0,.6))}
+.e .t{position:absolute;left:100px;top:96px;display:flex;align-items:center;gap:30px}
+.e .t .mark{width:120px;height:120px}
+.e .t h1{font-weight:300;font-size:112px;letter-spacing:-.05em;line-height:1}
+.e .t .deva{font-size:46px;margin-top:4px;color:rgba(246,243,238,.75)}
+.e .foot{position:absolute;right:100px;bottom:80px;display:flex;align-items:center;gap:26px}
+.e .foot .line{font-size:38px;color:rgba(244,244,242,.9)}
+</style>
+<body>
+<script>
+const q = new URLSearchParams(location.search), v = q.get("v") || "a";
+const C = (n) => `file:///tmp/claude-1000/-home-yash/4d03ea49-5f37-40be-a5f8-a5cacf33f7e8/scratchpad/rec/out/cut-${n}.png`;
+const img = (n, cls, style = "") => `<img class="p ${cls}" src="${C(n)}" style="${style}" alt="">`;
+const mark = `<img class="mark" src="file:///home/yash/dotfiles/assets/logo/vayu-logo.svg" alt="">`;
+const line = "An Arch Linux desktop you drive from the keyboard.";
+document.body.className = v;
+const deck = ["ganit", "bhava", "smriti", "setu", "tarang", "nada-library"].map((n, i, a) => {
+  const k = a.length - 1 - i;
+  return img(n, "", `transform:rotateY(-28deg) translateX(${-k * 120}px) translateY(${-k * 62}px) translateZ(${-k * 90}px);opacity:${1 - k * .09};z-index:${10 - k}`);
+}).join("");
+document.body.innerHTML = `<div class="bg"></div><div class="vig"></div>` + {
+  a: `<div class="tl"><div class="row">${mark}<h1>vayu</h1></div><p class="line">${line}</p></div>${img("nada-library", "nada")}${img("kendra", "kendra")}`,
+  b: `<div class="tl"><div class="deva">वायु</div><div class="en"><h1>vayu</h1><p class="line">${line}</p></div></div>${img("kendra", "kendra")}`,
+  c: `<div class="tl">${mark}<h1>vayu</h1><p class="line">${line}</p></div><div class="deck">${deck}</div>`,
+  d: `${img("kendra", "kendra")}${img("notifications", "notif")}<div class="t"><div class="row">${mark}vayu</div><h1>Your whole desktop,<br><em>one key</em> away.</h1></div>`,
+  e: `<div class="t">${mark}<div><h1>vayu</h1><div class="deva">वायु</div></div></div><div class="foot"><p class="line">${line}</p></div>`,
+}[v] + (q.get("play") ? `<div class="play"></div>` : "");
+</script>

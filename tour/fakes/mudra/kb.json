@@ -1,0 +1,5 @@
+[{"source":"Sway","keys":"Super+Shift+q","desc":"Kill current window","scope":null,"origin":"custom","command":"kill"},
+{"source":"Tmux","keys":"Ctrl+a c","desc":"Create a new window","scope":null,"origin":"custom","table":"prefix"},
+{"source":"Kitty","keys":"Ctrl+Shift+n","desc":"Open a new OS window","scope":null,"origin":"custom","command":"new_os_window"},
+{"source":"Kitty","keys":"Ctrl+Shift+n","desc":"Open a new window in the current tab","scope":null,"origin":"custom","command":"new_window"},
+{"source":"Vyom","keys":"Tab","desc":"Switch to the next tab","scope":"every panel","origin":"script","file":"panel.py"}]

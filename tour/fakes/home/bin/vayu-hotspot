@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""A fake vayu-hotspot (status --json / on / off) with made-up demo data."""
+import json, os, sys, time
+ST = os.environ.get("TARANG_FAKE_STATE", os.path.expanduser("~/.cache/vyom-redesign/tarang-fake/state.json"))
+s = json.load(open(ST)); h = s.setdefault("hotspot", {})
+a = sys.argv[1:] or ["status"]
+def save():
+    json.dump(s, open(ST, "w"), indent=1)
+if a[0] == "status":
+    on = h.get("on", False)
+    print(json.dumps({"on": on, "ssid": h.get("ssid", ""), "password": h.get("password", ""),
+                      "band": {"a": "5 GHz", "bg": "2.4 GHz"}.get(h.get("band", ""), ""), "device": "wlan0",
+                      "internet": h.get("internet", ""), "client_count": len(h.get("clients", [])) if on else 0,
+                      "clients": h.get("clients", []) if on else []}))
+elif a[0] == "on":
+    time.sleep(1.5)
+    if h.get("fail"):
+        print("vayu-hotspot: " + h["fail"], file=sys.stderr); sys.exit(1)
+    for k, f in (("--ssid", "ssid"), ("--password", "password"), ("--band", "band")):
+        if k in a: h[f] = a[a.index(k) + 1]
+    h.setdefault("ssid", "demo-laptop-hotspot"); h.setdefault("password", "abcd-efgh-jkmn"); h.setdefault("band", "bg")
+    h["on"] = True; s["active"] = ""; save(); print("Hotspot on.")
+elif a[0] == "off":
+    time.sleep(1); h["on"] = False; save(); print("Hotspot off.")

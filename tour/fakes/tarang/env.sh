@@ -1,0 +1,1 @@
+export PATH=/home/yash/.cache/vyom-redesign/tarang-fake/bin:$PATH TARANG_FAKE_STATE=/home/yash/.cache/vyom-redesign/tarang-fake/state.json XDG_CONFIG_HOME=/home/yash/.cache/vyom-redesign/tarang-fake/config

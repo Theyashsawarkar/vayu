@@ -1,0 +1,9 @@
+#!/bin/bash
+# a fake wpctl for the tour: volume and mute kept in a file, never the real audio
+. "$(dirname "$0")/_state"; f=$ST/volume; [ -f $f ] || echo "0.62 0" > $f; read v m < $f
+case $1 in
+  get-volume) [ "$m" = 1 ] && echo "Volume: $v [MUTED]" || echo "Volume: $v";;
+  set-volume) shift; [ "$1" = -l ] && shift 2; echo "${2:-$v} $m" > $f;;
+  set-mute) echo "$v $((1 - m))" > $f;;
+  inspect) echo '  * node.description = "Aurora Buds Pro"'; echo '  * node.name = "bluez_output.demo"';;
+esac

@@ -354,6 +354,23 @@ grep -n 'vayu-lock' ~/.config/sway/idle/config ~/.config/sway/idle/lock-on-sleep
 systemctl --user restart swayidle.service swaylock-on-sleep.service
 ```
 
+## Lock: the whole screen turns solid red
+
+Fixed on 2026-12-16 (see `CHANGELOG.md`). Red is sway's sign that the screen
+is locked but the program drawing the lock has died: the session stays locked
+(safely), with nothing to type the password into. It happened when the lock
+was started from a panel (kendra's lock button, the power menu): the lock then
+belonged to `vyom.service`, and restarting Vyom (an update, or a reload of its
+code) killed it too. `vayu-lock` now runs swaylock in a systemd scope of its
+own, so nothing that started it can take it down.
+
+If the screen is red now, start the lock again; from another TTY
+(`Ctrl+Alt+F2`, log in), or from a terminal you can still reach:
+
+```sh
+swaymsg exec ~/.local/bin/vayu-lock      # the lock screen comes back; unlock as usual
+```
+
 ## Login: the desktop doesn't start after logging in
 
 The screen returns to the login prompt or goes black. Sway's own log goes to

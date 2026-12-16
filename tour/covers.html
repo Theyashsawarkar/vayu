@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8">
+<!-- Album covers for the demo library, drawn here (no stock art). ?n=0..3 picks one. -->
+<style>
+html,body{margin:0;width:800px;height:800px;overflow:hidden}
+.c{position:absolute;inset:0;display:grid;place-items:end start;padding:56px;font:300 54px/1.05 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#f4f4f2}
+.c small{display:block;font-size:22px;letter-spacing:.3em;opacity:.7;margin-top:14px;text-transform:lowercase}
+svg{position:absolute;inset:0}
+</style>
+<div id="c" class="c"></div>
+<script>
+const A = [
+  { t: "Vāyavya", s: "anila collective", bg: "radial-gradient(70% 70% at 25% 20%,#2f6f66,transparent 65%),radial-gradient(70% 70% at 85% 85%,#3b2f6a,transparent 60%),#0c0f12",
+    art: '<path d="M-20 470 C 200 450 420 420 620 450 S 860 580 780 650 C 720 700 650 660 680 610" fill="none" stroke="rgba(244,244,242,.75)" stroke-width="4"/><path d="M-20 520 C 220 505 440 485 660 500" fill="none" stroke="rgba(244,244,242,.3)" stroke-width="2"/>' },
+  { t: "Dhūma", s: "pavana trio", bg: "radial-gradient(80% 60% at 50% 30%,#6b6158,transparent 70%),linear-gradient(180deg,#1a1715,#0b0a09)",
+    art: '<g fill="none" stroke="rgba(244,244,242,.5)" stroke-width="3"><circle cx="400" cy="300" r="90"/><circle cx="400" cy="300" r="150" stroke-opacity=".3"/><circle cx="400" cy="300" r="220" stroke-opacity=".15"/></g>' },
+  { t: "Glass at Dusk", s: "the graphite hours", bg: "linear-gradient(160deg,#c77d5a,#6a3f5c 45%,#141220)",
+    art: '<g fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.4)" stroke-width="2"><rect x="120" y="120" width="300" height="300" rx="70"/><rect x="260" y="220" width="300" height="300" rx="70"/><rect x="400" y="120" width="240" height="240" rx="60"/></g>' },
+  { t: "Sadāgati", s: "pavana trio", bg: "radial-gradient(60% 60% at 70% 30%,#2b4c7e,transparent 65%),radial-gradient(50% 50% at 20% 80%,#225a4a,transparent 60%),#090b10",
+    art: '<g fill="none" stroke="rgba(244,244,242,.55)" stroke-width="3"><path d="M100 300 q 60 -60 120 0 t 120 0 t 120 0 t 120 0 t 120 0"/><path d="M100 360 q 60 -60 120 0 t 120 0 t 120 0 t 120 0 t 120 0" stroke-opacity=".3"/></g>' },
+];
+const a = A[+new URLSearchParams(location.search).get("n") || 0];
+document.body.style.background = a.bg;
+document.body.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 800 800">${a.art}</svg>`);
+document.getElementById("c").innerHTML = `<div>${a.t}<small>${a.s}</small></div>`;
+</script>

@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+# A made-up Bluetooth for setu screenshots and tests: bluetoothctl's output shapes, no radio.
+import sys
+DEV = [
+ ("AA:BB:CC:00:00:01","WH-1000XM5","audio-headphones",1,1,78,None,"Audio Sink"),
+ ("AA:BB:CC:00:00:02","Pixel Buds Pro","audio-headset",1,1,None,None,"Handsfree"),
+ ("AA:BB:CC:00:00:03","MX Master 3S","input-mouse",1,1,64,None,"Human Interface Device"),
+ ("AA:BB:CC:00:00:04","Keychron K3","input-keyboard",1,0,18,None,"Human Interface Device"),
+ ("AA:BB:CC:00:00:05","Living Room Soundbar","audio-card",1,0,None,None,"Audio Sink"),
+ ("AA:BB:CC:00:00:06","JBL Flip 6","audio-card",0,0,None,-56,"Audio Sink"),
+ ("AA:BB:CC:00:00:07","Galaxy Tab S9","input-tablet",0,0,None,-71,""),
+ ("AA:BB:CC:00:00:08","Pixel 8","phone",0,0,None,-79,""),
+ ("5E:11:22:33:44:55","5E-11-22-33-44-55","",0,0,None,-88,""),
+]
+a = [x for x in sys.argv[1:] if not x.startswith("--") and not x.isdigit()]
+if not a: sys.exit(0)
+c = a[0]
+if c == "show":
+    print("Controller 00:11:22:33:44:55 (public)\n\tName: demo-laptop\n\tAlias: demo-laptop\n\tPowered: yes\n\tPowerState: on\n\tDiscoverable: no\n\tPairable: yes\n\tDiscovering: yes")
+elif c == "devices":
+    for m,n,i,p,cn,b,r,u in DEV:
+        if len(a) > 1 and a[1] == "Paired" and not p: continue
+        if len(a) > 1 and a[1] == "Connected" and not cn: continue
+        print(f"Device {m} {n}")
+elif c == "info":
+    for m,n,i,p,cn,b,r,u in DEV:
+        if m == a[1]:
+            yn = lambda v: "yes" if v else "no"
+            print(f"Device {m} (public)\n\tName: {n}\n\tAlias: {n}\n\tIcon: {i}\n\tPaired: {yn(p)}\n\tBonded: {yn(p)}\n\tTrusted: {yn(p)}\n\tBlocked: no\n\tConnected: {yn(cn)}")
+            if u: print(f"\tUUID: {u}                 (0000110b-0000-1000-8000-00805f9b34fb)")
+            if b is not None: print(f"\tBattery Percentage: 0x{b:02x} ({b})")
+            if r is not None: print(f"\tRSSI: 0x{r & 0xffffffff:08x} ({r})")
+elif c in ("connect",): print("Attempting to connect\nConnection successful")
+elif c in ("disconnect",): print("Attempting to disconnect\nSuccessful disconnected")

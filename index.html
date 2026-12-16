@@ -48,6 +48,7 @@ document.documentElement.classList.add("js");setTimeout(function(){document.docu
       <div class="cta"><a class="btn primary" href="#install">Install Vayu</a><a class="btn" href="#tools">See the tools</a></div>
     </div>
     <figure class="video" id="tour" aria-label="A tour of the desktop"></figure>
+    <script type="application/json" id="tour-data">{"len": 70, "webm": "assets/tour/vayu-tour.webm", "mp4": "assets/tour/vayu-tour.mp4", "poster": "assets/tour/vayu-tour-poster.webp", "label": "A 70 second tour of the Vayu desktop: windows tiling, apps, the nāda music player, quick settings, Wi-Fi, Bluetooth, notifications, clipboard history, keybinding search, emoji and the calculator, each opened by its key", "chapters": [{"t": 0, "name": "Vayu", "keys": []}, {"t": 3.2, "name": "A quiet desktop", "keys": []}, {"t": 7.5, "name": "Windows tile themselves", "keys": ["Super", "↵"]}, {"t": 12.5, "name": "Apps", "keys": ["Super", "D"]}, {"t": 16.5, "name": "Music, in nāda", "keys": ["Super", "⇧", "M"]}, {"t": 21.6, "name": "Quick settings", "keys": ["Super", "Q"]}, {"t": 26.4, "name": "Wi-Fi", "keys": ["Super", "⇧", "W"]}, {"t": 31.4, "name": "Bluetooth", "keys": ["Super", "⇧", "B"]}, {"t": 36.1, "name": "Notifications", "keys": ["Super", "⇧", "N"]}, {"t": 43.2, "name": "Clipboard history", "keys": ["Super", "M"]}, {"t": 48.2, "name": "Every key", "keys": ["Super", "⇧", "/"]}, {"t": 52.8, "name": "Emoji", "keys": ["Super", "."]}, {"t": 57.0, "name": "Calculator", "keys": ["Super", "C"]}, {"t": 61.4, "name": "21 tools in all", "keys": []}, {"t": 65.4, "name": "Install", "keys": []}]}</script>
   </div>
 </header>
 
@@ -127,13 +128,13 @@ document.documentElement.classList.add("js");setTimeout(function(){document.docu
 
   <section id="install" class="block" aria-labelledby="install-h">
     <div class="head"><h2 id="install-h">Choose how new, then one line</h2><p>On a fresh Arch install: after <code>archinstall</code>, log in on the console as your own user, with the network up, and run one line.</p></div>
-    <div class="chan" role="radiogroup" aria-label="Update channel">
-      <button class="ch glass" type="button" role="radio" aria-checked="true" data-channel="stable">
-        <span class="top"><span class="dot" aria-hidden="true"></span><span class="name">Stable</span><span class="ver" id="version-stable"></span></span>
+    <div class="chan" role="radiogroup" aria-label="Update channel" data-repo="Theyashsawarkar/vayu">
+      <button class="ch glass" type="button" role="radio" aria-checked="true" data-cmd="bash &lt;(curl -fsSL https://raw.githubusercontent.com/Theyashsawarkar/vayu/main/install.sh) stable">
+        <span class="top"><span class="dot" aria-hidden="true"></span><span class="name">Stable</span><span class="ver" data-ver="stable"></span></span>
         <span class="what">Follows <code>main</code>: tagged releases only. What most people want.</span>
         <span class="tag good">The safe choice</span></button>
-      <button class="ch glass" type="button" role="radio" aria-checked="false" tabindex="-1" data-channel="nightly">
-        <span class="top"><span class="dot" aria-hidden="true"></span><span class="name">Nightly</span><span class="ver" id="version-nightly"></span></span>
+      <button class="ch glass" type="button" role="radio" aria-checked="false" tabindex="-1" data-cmd="bash &lt;(curl -fsSL https://raw.githubusercontent.com/Theyashsawarkar/vayu/main/install.sh) nightly">
+        <span class="top"><span class="dot" aria-hidden="true"></span><span class="name">Nightly</span><span class="ver" data-ver="nightly"></span></span>
         <span class="what">Follows <code>development</code>: each day's work as it lands. New things first.</span>
         <span class="tag wait">It can break</span></button>
     </div>
