@@ -73,6 +73,7 @@ defaults:
 # matter, and unlike the files above, it's the one Jekyll won't build
 # into README.html at all -- confirmed live, see docs/ARCHITECTURE.md).
 exclude:
+  - tour/          # the kit that makes the tours (scripts, stand-ins, the 4K wallpaper): not part of the site
   - gtk/
   - kitty/
   - mpd/
