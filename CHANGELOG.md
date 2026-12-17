@@ -5,6 +5,16 @@ along the way. Newest first. Version markers (`## vX.Y.Z`) mark release
 boundaries on top of the dated entries -- see `docs/VERSIONING.md` for the
 full branch/release process.
 
+## 2026-12-17 (raga, doot and vaikhari retired from Vayu)
+
+- **Three tools leave Vayu**, each because something better was built since: raga
+  (YouTube search into MPD or mpv) for nāda, which plays YouTube Music, and drishya,
+  which plays YouTube videos; doot (the phone through KDE Connect) for ekatva and
+  darpana; vaikhari (posting to X and LinkedIn from the terminal) for Kīrti, which
+  writes and schedules the posts itself. raga is out of `KOSHA_PACKAGES` and the home
+  page's tool grid. Their sites and repos stay, for anyone who still wants them: each
+  site now opens with a note saying what replaced it, and its button leads there.
+
 ## 2026-12-16 (the tour's thumbnail and replay; a caret only where you type)
 
 - **The tour shows its thumbnail** before it plays and again when it ends, the big
