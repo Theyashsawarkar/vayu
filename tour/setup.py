@@ -76,6 +76,11 @@ keep += [
     'for_window [app_id="^dev\\.vayu\\.Vyom$"] floating enable, border none, blur enable, corner_radius 28, shadows enable',
     f"output * bg {R/'M82_Galactic_Wind.jpg'} fill",
     'for_window [app_id="^dev\\.vayu\\.Nada$"] floating enable, resize set 1180 720, move position center, blur enable, corner_radius 28, shadows enable',
+    # a terminal tool's tour: its own translucent kitty, floating in the middle of the desktop (the camera glides in on it)
+    'for_window [app_id="^tour-term$"] floating enable, resize set 1280 760, move position center, blur enable, corner_radius 20, shadows enable',
+    'for_window [app_id="^io\\.github\\.theyashsawarkar\\.(Dvarapala|Pramana)$"] floating enable, move position center, blur enable, corner_radius 28, shadows enable',
+    'for_window [app_id="^dev\\.vayu\\.Drishya$"] floating enable, resize set 80 ppt 80 ppt, move position center, blur enable, corner_radius 28, shadows enable',
+    'for_window [app_id="^tour-app$"] floating enable, move position center, blur enable, corner_radius 20, shadows enable',
     "output HEADLESS-1 resolution 1920x1080 scale 1",
     f"include {H}/.local/state/varna/sway.conf",
     "seat * hide_cursor 1",

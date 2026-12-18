@@ -40,7 +40,7 @@ def view(t):
     return cur, max(0.0, min(1.0, close))
 
 
-dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(O / "raw.mkv"), "-vf", f"fps=60,trim=0:{MAIN},setpts=PTS-STARTPTS",
+dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(O / "raw.mkv"), "-vf", f"fps=60,tpad=stop_mode=clone:stop_duration=4,trim=0:{MAIN},setpts=PTS-STARTPTS",
                         "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "60", "-i", "-",
                         "-c:v", "libx264rgb", "-crf", "8", "-preset", "fast", str(O / "cam.mkv")], stdin=subprocess.PIPE)

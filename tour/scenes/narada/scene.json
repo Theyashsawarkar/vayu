@@ -1,0 +1,86 @@
+{
+ "main": 29.6,
+ "chapters": [
+  [
+   7.6,
+   11.8,
+   "Your mail, with Vim keys",
+   "j and k move; what you pick opens beside it.",
+   "j,k"
+  ],
+  [
+   12.2,
+   16.6,
+   "Mail, Chat and WhatsApp",
+   "One screen, one key between them.",
+   "g,t"
+  ],
+  [
+   17.0,
+   20.8,
+   "Space shows every key",
+   "Wait a moment, and the menu says what follows.",
+   "Space"
+  ],
+  [
+   21.2,
+   26.2,
+   "Find anything",
+   "A mail, a chat, a person or an action.",
+   "/"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/narada/assets/logo.svg",
+  "name": "narada",
+  "tag": "Mail and chat, without the browser tab."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/narada/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install narada",
+  "url": "narada.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   318,
+   178,
+   1284,
+   764
+  ],
+  "at": 9.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 5.6,
+    "dur": 1.8,
+    "to": [
+     260,
+     166,
+     1400
+    ]
+   },
+   {
+    "at": 26.6,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    320,
+    180,
+    1280,
+    760
+   ],
+   "radius": 20,
+   "strength": 0.85
+  }
+ }
+}

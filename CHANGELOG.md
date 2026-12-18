@@ -5,6 +5,21 @@ along the way. Newest first. Version markers (`## vX.Y.Z`) mark release
 boundaries on top of the dated entries -- see `docs/VERSIONING.md` for the
 full branch/release process.
 
+## 2026-12-18 (a tour video on every tool's site)
+
+- **Thirty more tools have their tour**: every panel (dvara, ganit, smriti, bhava, tarang,
+  setu, patra, akashvani, mudra, urja, vishram, darpana, and vyom as a montage) and app
+  (kosha, nāda, drishya, darshan, sangam, narada, pattan, nauka, dvarapala, pramana,
+  vesha, vishvakarma, pranali, varna, vinyasa, vyakarana, Kīrti) now opens its site with
+  a short video, recorded headless on made-up data. The kit gains their scenes, the
+  shared `scenes/lib.sh`, and fakes for what they need (a sandboxed Docker, a demo site
+  for sutradhar, an isolated Sārathi on a throwaway Postgres, an emulator recorder).
+- **Short takes don't break the cut**: the camera and the composer pad a take that ends
+  early instead of failing, and `record.sh` makes a new scene's `out` folder. Demo videos,
+  PDFs and pictures stay on disk, out of git.
+- Still to film: Sārathi and sutradhar (their takes were cut off by a memory shortage),
+  and the phone apps (ekatva, Vāgdevī), which need hardware graphics in the emulator.
+
 ## 2026-12-17 (raga, doot and vaikhari retired from Vayu)
 
 - **Three tools leave Vayu**, each because something better was built since: raga

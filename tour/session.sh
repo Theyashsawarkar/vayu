@@ -6,7 +6,7 @@ mode=${1:-shots}
 R=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 SCENE=${SCENE:-vayu}; SD=$R/scenes/$SCENE
 O=$SD/out; mkdir -p "$O"
-unset SWAYSOCK I3SOCK LD_PRELOAD DISPLAY WAYLAND_DISPLAY MPD_HOST MPD_PORT
+unset SWAYSOCK I3SOCK LD_PRELOAD DISPLAY WAYLAND_DISPLAY MPD_HOST MPD_PORT TMUX TMUX_PANE   # (TMUX: else kitty pictures go out wrapped for a tmux that isn't there)
 export WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=${REC_RENDERER:-gles2}
 export XDG_CONFIG_HOME=$R/cfg XDG_STATE_HOME=$R/state XDG_CACHE_HOME=$R/cache XDG_DATA_HOME=$R/data
 rm -rf "$R/state" "$R/cache" "$R/data"; mkdir -p "$XDG_STATE_HOME" "$XDG_CACHE_HOME" "$XDG_DATA_HOME"
@@ -28,6 +28,7 @@ ln -s /home/yash/.local/share/nvim "$XDG_DATA_HOME/nvim"      # Neovim's install
 
 # a private MPD with the demo library, on a socket in the private runtime dir (never the real one)
 mkdir -p "$XDG_RUNTIME_DIR/mpd"
+rm -f "$XDG_RUNTIME_DIR/mpd/socket"            # a socket left by an earlier run would look ready before MPD is
 sed -e "s|@R@|$R|g" -e "s|^bind_to_address .*|bind_to_address \"$XDG_RUNTIME_DIR/mpd/socket\"|" "$R/mpd.conf" > "$XDG_RUNTIME_DIR/mpd.conf"
 mpd --no-daemon "$XDG_RUNTIME_DIR/mpd.conf" >"$O/mpd.log" 2>&1 & mpdpid=$!
 export MPD_HOST=$XDG_RUNTIME_DIR/mpd/socket

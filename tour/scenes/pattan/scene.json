@@ -1,0 +1,86 @@
+{
+ "main": 37.0,
+ "chapters": [
+  [
+   14.6,
+   18.6,
+   "Your dev servers, answering",
+   "Each port, its app, its project, its status.",
+   "j,k"
+  ],
+  [
+   19.0,
+   23.0,
+   "Everything listening",
+   "Every port on the machine, local or open.",
+   "Tab"
+  ],
+  [
+   23.4,
+   28.0,
+   "Find one",
+   "By port, app, project or URL.",
+   "/"
+  ],
+  [
+   28.4,
+   33.0,
+   "Stop one",
+   "dd stops the server on that port.",
+   "d,d"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/pattan/assets/logo.svg",
+  "name": "pattan",
+  "tag": "Every port your dev servers open, in one place."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/pattan/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install pattan",
+  "url": "pattan.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   318,
+   178,
+   1284,
+   764
+  ],
+  "at": 17.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 12.6,
+    "dur": 1.8,
+    "to": [
+     260,
+     166,
+     1400
+    ]
+   },
+   {
+    "at": 33.4,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    320,
+    180,
+    1280,
+    760
+   ],
+   "radius": 20,
+   "strength": 0.85
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "main": 29.8,
+ "chapters": [
+  [
+   6.6,
+   12.6,
+   "Your videos, as a library",
+   "Folders and thumbnails; l and Enter open one.",
+   "l,↵"
+  ],
+  [
+   13.0,
+   18.6,
+   "Play it here",
+   "Picks up where you stopped, next time.",
+   "↵"
+  ],
+  [
+   19.0,
+   25.6,
+   "Seek and pause by key",
+   "Dot jumps ten seconds; p pauses.",
+   ".,p"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/drishya/assets/logo.svg",
+  "name": "drishya",
+  "tag": "Videos from YouTube, your files or any link, on the keyboard."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/drishya/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install drishya",
+  "url": "drishya.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   196,
+   149,
+   1527,
+   822
+  ],
+  "at": 16.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 4.6,
+    "dur": 1.8,
+    "to": [
+     140,
+     99,
+     1640
+    ]
+   },
+   {
+    "at": 26.0,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    198,
+    151,
+    1523,
+    818
+   ],
+   "radius": 28,
+   "strength": 0.85
+  }
+ }
+}

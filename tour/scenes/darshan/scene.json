@@ -1,0 +1,86 @@
+{
+ "main": 32.6,
+ "chapters": [
+  [
+   7.6,
+   11.6,
+   "Real pages, in the terminal",
+   "PDFs, pictures and Markdown, drawn sharp.",
+   "J,K"
+  ],
+  [
+   12.0,
+   15.8,
+   "Zoom to read",
+   "Plus and minus; equals fits the page again.",
+   "+,-"
+  ],
+  [
+   16.2,
+   22.6,
+   "Find any file",
+   "By name, across the system, with a preview.",
+   "f"
+  ],
+  [
+   23.0,
+   28.6,
+   "Zen, and dark pages",
+   "Nothing but the page; inverted for the night.",
+   "z,Space,u,i"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/darshan/assets/logo.svg",
+  "name": "darshan",
+  "tag": "PDFs, images and Markdown, right in your terminal."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/darshan/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install darshan",
+  "url": "darshan.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   318,
+   178,
+   1284,
+   764
+  ],
+  "at": 9.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 5.6,
+    "dur": 1.8,
+    "to": [
+     260,
+     166,
+     1400
+    ]
+   },
+   {
+    "at": 29.0,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    320,
+    180,
+    1280,
+    760
+   ],
+   "radius": 20,
+   "strength": 0.85
+  }
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "main": 24.6,
+ "panel_scale": 1.6,
+ "chapters": [
+  [
+   3.4,
+   9.6,
+   "Your apps, one key",
+   "The ones you open most, in a dock.",
+   "Super,D"
+  ],
+  [
+   9.8,
+   14.8,
+   "A few letters find it",
+   "The matched letters light up; each app's own actions beside it.",
+   "j,k"
+  ],
+  [
+   15.4,
+   19.6,
+   "Or run a command",
+   "Shift and Enter run what you typed, in a terminal.",
+   "Shift,↵"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/dvara/assets/logo.svg",
+  "name": "dvara",
+  "tag": "Apps, a dock, and a command line, in one launcher."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/dvara/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install dvara",
+  "url": "dvara.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   240,
+   152,
+   1440,
+   816
+  ],
+  "at": 9.4
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 4.2,
+    "dur": 1.8,
+    "to": [
+     200,
+     132,
+     1520
+    ]
+   },
+   {
+    "at": 20.4,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    240,
+    152,
+    1440,
+    816
+   ],
+   "radius": 44,
+   "strength": 0.85
+  }
+ }
+}

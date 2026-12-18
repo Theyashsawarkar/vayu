@@ -1,0 +1,14 @@
+{"main": 32.8, "panel_scale": 1.6,
+ "chapters": [
+  [3.4, 10.2, "Answers as you type", "Math, percentages, functions: the answer is there before you press anything.", "Super,C"],
+  [10.4, 19.8, "Units and money", "Miles to kilometres, dollars to rupees, in the same box.", "↵"],
+  [20.4, 23.0, "A tape you can walk", "Every sum stays; j and k pick one back up.", "Esc,k"],
+  [23.4, 28.2, "A converter, one tab over", "Type a value, see it in every unit.", "Tab"]
+ ],
+ "intro": {"logo": "/home/yash/personal/ganit/assets/logo.svg", "name": "ganit", "tag": "Calculator and converter, answers as you type."},
+ "outro": {"logo": "/home/yash/personal/ganit/assets/logo.svg", "line": "Part of Vayu. One line installs it.", "cmd": "kosha install ganit", "url": "ganit.theyashsawarkar.dev"},
+ "cards_on": "wallpaper",
+ "poster": {"cut": [240, 145, 1440, 830], "at": 18.0},
+ "camera": {"moves": [{"at": 4.2, "dur": 1.8, "to": [200, 132, 1520]}, {"at": 28.6, "dur": 1.6, "to": [0, 0, 1920]}],
+            "spot": {"rect": [240, 145, 1440, 830], "radius": 44, "strength": 0.85}}
+}

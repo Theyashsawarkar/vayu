@@ -1,0 +1,80 @@
+{
+ "main": 25.2,
+ "panel_scale": 1.6,
+ "chapters": [
+  [
+   3.4,
+   8.6,
+   "Earbuds, side by side",
+   "Left, right and the case, each with its battery.",
+   "Super,Shift,B"
+  ],
+  [
+   9.0,
+   13.8,
+   "Every device, its battery",
+   "j and k walk the list; the card follows.",
+   "j,k"
+  ],
+  [
+   14.2,
+   20.4,
+   "Find one by name",
+   "/ filters the list as you type.",
+   "/"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/setu/assets/logo.svg",
+  "name": "setu",
+  "tag": "Bluetooth: every device, its battery, one key."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/setu/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install setu",
+  "url": "setu.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   240,
+   152,
+   1440,
+   816
+  ],
+  "at": 8.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 4.2,
+    "dur": 1.8,
+    "to": [
+     200,
+     132,
+     1520
+    ]
+   },
+   {
+    "at": 21.0,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    240,
+    152,
+    1440,
+    816
+   ],
+   "radius": 44,
+   "strength": 0.85
+  }
+ }
+}

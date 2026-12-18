@@ -1,0 +1,87 @@
+{
+ "main": 23.6,
+ "panel_scale": 1.6,
+ "chapters": [
+  [
+   1.0,
+   4.4,
+   "Notifications drop in",
+   "From the clock, then out of the way.",
+   ""
+  ],
+  [
+   5.0,
+   10.6,
+   "Every app's history",
+   "Stacked by app, the newest first.",
+   "Super,Shift,N"
+  ],
+  [
+   10.8,
+   16.0,
+   "Open a stack",
+   "l opens it; each message, in full.",
+   "l,j"
+  ],
+  [
+   16.4,
+   19.2,
+   "Do not disturb, for a while",
+   "Ctrl+N: an hour, till tomorrow, till you say.",
+   "Ctrl,N"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/akashvani/assets/logo.svg",
+  "name": "akashvani",
+  "tag": "Notifications: on screen with their actions, every app's history stacked."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/akashvani/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install akashvani",
+  "url": "akashvani.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   240,
+   152,
+   1440,
+   816
+  ],
+  "at": 13.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 6.2,
+    "dur": 1.8,
+    "to": [
+     200,
+     132,
+     1520
+    ]
+   },
+   {
+    "at": 19.4,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    240,
+    152,
+    1440,
+    816
+   ],
+   "radius": 44,
+   "strength": 0.85
+  }
+ }
+}

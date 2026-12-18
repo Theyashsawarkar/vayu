@@ -1,0 +1,87 @@
+{
+ "main": 26.2,
+ "panel_scale": 1.6,
+ "chapters": [
+  [
+   3.4,
+   8.2,
+   "Wi‑Fi, one key",
+   "Networks with live signal, the one you're on first.",
+   "Super,Shift,W"
+  ],
+  [
+   8.4,
+   12.2,
+   "Every network nearby",
+   "Signal, band and security at a glance.",
+   "j,k"
+  ],
+  [
+   12.4,
+   18.4,
+   "The password, right there",
+   "Typed in the list; Ctrl+S shows it.",
+   "↵,Ctrl,S"
+  ],
+  [
+   18.8,
+   22.0,
+   "A hotspot, one tab over",
+   "Share this laptop's internet with your phone.",
+   "Tab"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/tarang/assets/logo.svg",
+  "name": "tarang",
+  "tag": "Wi‑Fi and a hotspot, as one panel of glass."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/tarang/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install tarang",
+  "url": "tarang.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   240,
+   152,
+   1440,
+   816
+  ],
+  "at": 7.6
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 4.2,
+    "dur": 1.8,
+    "to": [
+     200,
+     132,
+     1520
+    ]
+   },
+   {
+    "at": 22.0,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    240,
+    152,
+    1440,
+    816
+   ],
+   "radius": 44,
+   "strength": 0.85
+  }
+ }
+}

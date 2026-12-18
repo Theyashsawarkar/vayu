@@ -1,0 +1,87 @@
+{
+ "main": 22.4,
+ "panel_scale": 1.6,
+ "chapters": [
+  [
+   3.4,
+   8.0,
+   "Your clipboard, one key",
+   "Grouped by time: what you just copied first.",
+   "Super,M"
+  ],
+  [
+   8.2,
+   11.8,
+   "Told apart at a glance",
+   "Links, commands and text, each its own colour.",
+   "j,k"
+  ],
+  [
+   12.0,
+   14.2,
+   "Pins stay on top",
+   "m pins what you'll need again.",
+   "m"
+  ],
+  [
+   14.4,
+   18.0,
+   "Search it",
+   "Every word, in any order.",
+   "i"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/smriti/assets/logo.svg",
+  "name": "smriti",
+  "tag": "Clipboard history, grouped by time, told apart by colour."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/smriti/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install smriti",
+  "url": "smriti.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   240,
+   152,
+   1440,
+   816
+  ],
+  "at": 11.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 4.2,
+    "dur": 1.8,
+    "to": [
+     200,
+     132,
+     1520
+    ]
+   },
+   {
+    "at": 18.2,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    240,
+    152,
+    1440,
+    816
+   ],
+   "radius": 44,
+   "strength": 0.85
+  }
+ }
+}

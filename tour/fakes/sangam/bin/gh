@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""A stand-in gh for sangam's tour: made-up repos, people and pull requests (nothing of anyone's). Answers the calls
+sangam makes (auth status/token, the search, pr view/diff, the comments) and refuses anything that would change one."""
+import json, subprocess, sys, datetime as dt
+
+now = dt.datetime.now(dt.timezone.utc)
+def ago(**k): return (now - dt.timedelta(**k)).strftime("%Y-%m-%dT%H:%M:%SZ")
+ME = "demo-dev"
+
+def run(name, ok=True, status="COMPLETED", mins=6):
+    return {"__typename": "CheckRun", "name": name, "workflowName": "CI", "status": status,
+            "conclusion": ("SUCCESS" if ok else "FAILURE") if status == "COMPLETED" else None,
+            "detailsUrl": "https://github.com/acme/portal/actions/runs/1", "startedAt": ago(minutes=mins + 4), "completedAt": ago(minutes=mins)}
+
+PRS = [
+ dict(repo="acme/portal", number=482, title="Glass panels for the settings page", author="arjun-m", add=412, dele=96, upd=ago(minutes=38),
+      created=ago(hours=26), head="feature/glass-panels", base="main", draft=False, decision="REVIEW_REQUIRED", sections=["review"],
+      labels=["ui", "design"], checks=[run("build"), run("test"), run("lint")],
+      files=[("src/settings/Panel.tsx", 188, 40), ("src/settings/panel.css", 142, 31), ("src/settings/Toggle.tsx", 61, 18), ("src/settings/index.ts", 21, 7)],
+      body="Moves the settings page onto the new glass panels.\n\n- Every card uses the shared `Panel`\n- Toggles are pills now\n- No more hard-coded colours: all from the theme\n\nScreenshots in the thread.",
+      comments=[("priya-k", "Looks great on dark. Can we keep the focus ring on toggles?", 5), ("arjun-m", "Done in the last push.", 2)],
+      reviews=[], requests=[ME]),
+ dict(repo="acme/api", number=219, title="Rate limit the search endpoint", author="priya-k", add=88, dele=12, upd=ago(hours=2),
+      created=ago(days=1, hours=3), head="fix/search-rate-limit", base="main", draft=False, decision="REVIEW_REQUIRED", sections=["review"],
+      labels=["backend"], checks=[run("build"), run("test", ok=False), run("lint")],
+      files=[("api/search/handler.go", 54, 9), ("api/middleware/limit.go", 30, 3), ("api/search/handler_test.go", 4, 0)],
+      body="Search was hammered by one client last week. This adds a token bucket per API key: 20 requests a second, bursts of 40.",
+      comments=[("ci-bot", "1 test failed: TestSearchBurst (timeout).", 90)], reviews=[], requests=[ME]),
+ dict(repo="acme/design-system", number=77, title="Rounded corners everywhere", author="sara-l", add=203, dele=188, upd=ago(hours=5),
+      created=ago(days=2), head="chore/round-corners", base="main", draft=False, decision="APPROVED", sections=["review", "involved"],
+      labels=["design"], checks=[run("build"), run("visual-tests")],
+      files=[("tokens/radius.json", 12, 4), ("components/Card.css", 64, 70), ("components/Button.css", 58, 61), ("components/Dialog.css", 69, 53)],
+      body="Every visible corner gets a radius from the scale. No more `border-radius: 0`.",
+      comments=[], reviews=[("sara-l", "COMMENTED"), ("noah-r", "APPROVED")], requests=[ME]),
+ dict(repo="acme/portal", number=479, title="Keyboard shortcuts for the inbox", author=ME, add=264, dele=31, upd=ago(hours=1),
+      created=ago(days=3), head="feature/inbox-keys", base="main", draft=False, decision="APPROVED", sections=["mine"],
+      labels=["ux"], checks=[run("build"), run("test"), run("lint")],
+      files=[("src/inbox/keys.ts", 140, 0), ("src/inbox/Inbox.tsx", 98, 31), ("docs/keys.md", 26, 0)],
+      body="j and k move, e archives, r replies. A help sheet on ?.", comments=[("noah-r", "Approved, nice one.", 70)],
+      reviews=[("noah-r", "APPROVED")], requests=[]),
+ dict(repo="acme/api", number=214, title="Cache user profiles for an hour", author=ME, add=57, dele=8, upd=ago(hours=20),
+      created=ago(days=4), head="perf/profile-cache", base="main", draft=True, decision="REVIEW_REQUIRED", sections=["mine"],
+      labels=["performance"], checks=[run("build", status="IN_PROGRESS"), run("test", status="QUEUED")],
+      files=[("api/users/cache.go", 49, 2), ("api/users/handler.go", 8, 6)], body="Draft: measuring first.", comments=[], reviews=[], requests=[]),
+ dict(repo="acme/mobile", number=58, title="Dark mode follows the phone", author="noah-r", add=131, dele=44, upd=ago(days=1),
+      created=ago(days=5), head="feature/system-theme", base="main", draft=False, decision="CHANGES_REQUESTED", sections=["involved"],
+      labels=["mobile", "ui"], checks=[run("build"), run("test")],
+      files=[("app/theme.ts", 77, 20), ("app/App.tsx", 54, 24)], body="Light and dark from the phone's setting.",
+      comments=[(ME, "Splash screen still flashes white in dark mode.", 1500)], reviews=[(ME, "CHANGES_REQUESTED")], requests=[]),
+]
+
+def node(p):
+    return {"number": p["number"], "title": p["title"], "url": f"https://github.com/{p['repo']}/pull/{p['number']}", "state": "OPEN",
+            "isDraft": p["draft"], "additions": p["add"], "deletions": p["dele"], "changedFiles": len(p["files"]), "updatedAt": p["upd"],
+            "reviewDecision": p["decision"], "headRefName": p["head"], "baseRefName": p["base"], "isCrossRepository": False,
+            "author": {"login": p["author"]}, "repository": {"nameWithOwner": p["repo"]},
+            "labels": {"nodes": [{"name": l} for l in p["labels"]]},
+            "commits": {"nodes": [{"commit": {"statusCheckRollup": {"state": rollup(p)}}}]}}
+
+def rollup(p):
+    c = [x["conclusion"] for x in p["checks"]]
+    return "FAILURE" if "FAILURE" in c else "PENDING" if None in c else "SUCCESS"
+
+def view(p):
+    v = node(p)
+    v.update({"createdAt": p["created"], "mergedAt": None, "closedAt": None, "labels": [{"name": l, "color": "c9b6f2"} for l in p["labels"]],
+              "statusCheckRollup": p["checks"], "body": p["body"],
+              "comments": [{"author": {"login": a}, "body": b, "createdAt": ago(minutes=m)} for a, b, m in p["comments"]],
+              "files": [{"path": f, "additions": a, "deletions": d} for f, a, d in p["files"]],
+              "latestReviews": [{"author": {"login": a}, "state": s, "body": "", "submittedAt": ago(hours=3)} for a, s in p["reviews"]],
+              "reviews": [{"author": {"login": a}, "state": s, "body": "", "submittedAt": ago(hours=3)} for a, s in p["reviews"]],
+              "reviewRequests": [{"__typename": "User", "login": r} for r in p["requests"]],
+              "mergeable": "MERGEABLE", "mergeStateStatus": "CLEAN" if rollup(p) == "SUCCESS" else "UNSTABLE", "assignees": [],
+              "commits": [{"oid": "4f1c2e9a7b", "messageHeadline": p["title"]}]})
+    return v
+
+def diff(p):
+    out = []
+    for f, a, d in p["files"]:
+        out += [f"diff --git a/{f} b/{f}", f"--- a/{f}", f"+++ b/{f}", f"@@ -1,{min(d, 6) + 2} +1,{min(a, 8) + 2} @@"]
+        out += [" // " + p["title"].lower()]
+        out += [f"-  old line {i + 1}" for i in range(min(d, 4))]
+        out += [f"+  {['const panel = usePanel(theme)', 'return <Panel rounded glass>', 'border-radius: var(--r-card);', 'background: var(--glass);', 'if (!limit.allow(key)) return tooMany()', 'cache.set(id, user, time.Hour)', 'export const keys = { j: next, k: prev }', 'radius: 18'][i % 8]}" for i in range(min(a, 6))]
+        out += [" }"]
+    return "\n".join(out) + "\n"
+
+def jqout(obj, args):
+    if "--jq" in args:
+        expr = args[args.index("--jq") + 1]
+        r = subprocess.run(["jq", "-r", expr], input=json.dumps(obj), capture_output=True, text=True)
+        sys.stdout.write(r.stdout)
+    else:
+        print(json.dumps(obj))
+
+def find(args):
+    n = int(next(a for a in args[2:] if a.isdigit()))
+    r = args[args.index("-R") + 1] if "-R" in args else None
+    return next(p for p in PRS if p["number"] == n and (r is None or p["repo"] == r))
+
+a = sys.argv[1:]
+if a[:2] == ["auth", "status"]:
+    print(f"github.com\n  ✓ Logged in to github.com account {ME} (keyring)\n  - Active account: true", file=sys.stderr); sys.exit(0)
+if a[:2] == ["auth", "token"]:
+    sys.exit(1)
+if a[:2] == ["api", "graphql"]:
+    q = next((x[2:] for x in a if x.startswith("q=")), "")
+    want = "review" if "review-requested" in q else "mine" if "author:@me" in q else "involved" if "involves" in q else None
+    nodes = [node(p) for p in PRS if want is None or want in p["sections"]]
+    if "is:merged" in q or "is:closed" in q: nodes = []
+    jqout({"data": {"search": {"nodes": nodes}}}, a); sys.exit(0)
+if a[:2] == ["pr", "view"]:
+    jqout(view(find(a)), a); sys.exit(0)
+if a[:2] == ["pr", "diff"]:
+    sys.stdout.write(diff(find(a))); sys.exit(0)
+if a[:1] == ["api"] and a[1].endswith("/comments"):
+    print("[]"); sys.exit(0)
+if a[:1] == ["api"] and a[1].startswith("repos/") and a[1].count("/") == 2:
+    jqout({"allow_squash_merge": True, "allow_merge_commit": True, "allow_rebase_merge": True, "allow_auto_merge": False,
+           "delete_branch_on_merge": True, "permissions": {"admin": False}}, a); sys.exit(0)
+if a[:2] == ["pr", "list"]:
+    jqout([], a); sys.exit(0)
+print("gh (tour stand-in): not in the tour: " + " ".join(a), file=sys.stderr); sys.exit(1)

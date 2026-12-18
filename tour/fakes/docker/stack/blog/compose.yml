@@ -1,0 +1,5 @@
+# a made-up blog
+services:
+  site:
+    image: nginxinc/nginx-unprivileged:1.31-alpine
+    ports: ["4000:8080"]

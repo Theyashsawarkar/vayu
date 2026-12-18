@@ -1,0 +1,79 @@
+{
+ "main": 21.4,
+ "chapters": [
+  [
+   9.2,
+   12.0,
+   "Admin rights, asked plainly",
+   "What wants them, and the program it runs.",
+   ""
+  ],
+  [
+   12.4,
+   16.4,
+   "Your password goes to polkit",
+   "Never to anything else.",
+   ""
+  ],
+  [
+   16.8,
+   20.4,
+   "Cancel, and nothing changes",
+   "Esc closes it; the request fails.",
+   "Esc"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/pramana/assets/logo.svg",
+  "name": "pramana",
+  "tag": "Your password prompts, in your desktop's look."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/pramana/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install pramana",
+  "url": "pramana.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   678,
+   413,
+   564,
+   294
+  ],
+  "at": 11.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 7.0,
+    "dur": 1.8,
+    "to": [
+     460,
+     279,
+     1000
+    ]
+   },
+   {
+    "at": 17.0,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    680,
+    415,
+    560,
+    290
+   ],
+   "radius": 28,
+   "strength": 0.85
+  }
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "main": [
+  "out",
+  3.4
+ ],
+ "chapters": [
+  [
+   [
+    "open",
+    0.0
+   ],
+   [
+    "posts",
+    -0.2
+   ],
+   "Every number at a glance",
+   "Reach, engagement and the network, side by side.",
+   "Super,P"
+  ],
+  [
+   [
+    "posts",
+    0
+   ],
+   [
+    "story",
+    -0.2
+   ],
+   "Your posts, as covers",
+   "Each story with its LinkedIn and X versions.",
+   "Tab"
+  ],
+  [
+   [
+    "story",
+    0
+   ],
+   [
+    "story",
+    3.4
+   ],
+   "A story, as LinkedIn shows it",
+   "Approve, move or skip it; the checks run first.",
+   "↵"
+  ],
+  [
+   [
+    "network",
+    -0.3
+   ],
+   [
+    "ideas",
+    -0.2
+   ],
+   "The network, as a board",
+   "Waiting, accepted, said hello.",
+   "Tab"
+  ],
+  [
+   [
+    "ideas",
+    0
+   ],
+   [
+    "out",
+    0
+   ],
+   "Ideas from your work",
+   "Each becomes a blog post and two posts.",
+   "Tab"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/kirti/assets/logo.svg",
+  "name": "kirti",
+  "tag": "Your work, told well, on time."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/kirti/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install kirti",
+  "url": "kirti.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   395,
+   172,
+   1129,
+   777
+  ],
+  "at": [
+   "posts",
+   -0.6
+  ]
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": [
+     "open",
+     -0.6
+    ],
+    "dur": 1.8,
+    "to": [
+     250,
+     161,
+     1420
+    ]
+   },
+   {
+    "at": [
+     "out",
+     0.2
+    ],
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    397,
+    174,
+    1125,
+    773
+   ],
+   "radius": 28,
+   "strength": 0.85
+  }
+ }
+}

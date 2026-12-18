@@ -9,3 +9,8 @@ __pycache__/
 scenes/*/out/
 scenes/*/titles/
 sway.conf
+# demo media for the tours (videos, the M82 PDF and pictures): kept on disk, not in git
+fakes/**/*.mp4
+fakes/**/*.webm
+fakes/darshan/**/*.jpg
+fakes/darshan/**/*.pdf

@@ -1,0 +1,73 @@
+{
+ "main": 21.0,
+ "panel_scale": 2.4,
+ "chapters": [
+  [
+   3.4,
+   10.6,
+   "Battery at a glance",
+   "Charge, time to full, the power going in, its health.",
+   ""
+  ],
+  [
+   11.0,
+   16.4,
+   "Power profile, one key",
+   "p steps through saver, balanced and performance.",
+   "p"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/urja/assets/logo.svg",
+  "name": "urja",
+  "tag": "Battery at a glance: charge, time left, power, health."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/urja/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install urja",
+  "url": "urja.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   336,
+   303,
+   1248,
+   515
+  ],
+  "at": 9.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 4.2,
+    "dur": 1.8,
+    "to": [
+     286,
+     181,
+     1348
+    ]
+   },
+   {
+    "at": 16.8,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    336,
+    303,
+    1248,
+    515
+   ],
+   "radius": 44,
+   "strength": 0.85
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "main": 29.4,
+ "chapters": [
+  [
+   9.8,
+   14.6,
+   "An agent asks first",
+   "Each command, with why it wants it.",
+   ""
+  ],
+  [
+   15.0,
+   19.8,
+   "Tick only what you allow",
+   "j and k move; x unticks one.",
+   "j,x"
+  ],
+  [
+   20.2,
+   24.6,
+   "Root needs your password",
+   "Typed once, and only here.",
+   "i"
+  ],
+  [
+   25.0,
+   28.6,
+   "Deny, and nothing runs",
+   "Esc, and the agent hears no.",
+   "Esc"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/dvarapala/assets/logo.svg",
+  "name": "dvarapala",
+  "tag": "AI agents ask for root. You decide."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/dvarapala/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install dvarapala",
+  "url": "dvarapala.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   516,
+   279,
+   887,
+   562
+  ],
+  "at": 12.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 7.6,
+    "dur": 1.8,
+    "to": [
+     360,
+     222,
+     1200
+    ]
+   },
+   {
+    "at": 25.8,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    518,
+    281,
+    883,
+    558
+   ],
+   "radius": 28,
+   "strength": 0.85
+  }
+ }
+}

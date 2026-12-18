@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Cafe Bloom: book a table</title><link rel="stylesheet" href="style.css"></head>
+<body><form class="card" onsubmit="event.preventDefault();document.querySelector('.ok').style.display='block';document.querySelector('.ok').textContent='Booked: '+guests.value+' at '+time.value+' on the '+where.value.toLowerCase()+'.'">
+<h1>Cafe Bloom</h1><p>Book a table. A made-up cafe for this demo.</p>
+<label for="name">Name</label><input id="name" autocomplete="off">
+<label for="email">Email</label><input id="email" autocomplete="off" placeholder="you@example.com">
+<div class="row"><div><label for="guests">Guests</label><select id="guests"><option>1 person</option><option>2 people</option><option>4 people</option></select></div>
+<div><label for="time">Time</label><select id="time"><option>18:00</option><option>19:30</option><option>21:00</option></select></div></div>
+<label for="where">Where</label><select id="where"><option>Garden</option><option>Rooftop</option><option>Window</option></select>
+<button id="book">Book the table</button><div class="ok"></div></form></body></html>

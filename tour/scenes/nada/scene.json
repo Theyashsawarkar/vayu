@@ -1,0 +1,86 @@
+{
+ "main": 31.0,
+ "chapters": [
+  [
+   6.6,
+   10.6,
+   "Now playing",
+   "The cover, the album and what comes next.",
+   ""
+  ],
+  [
+   11.0,
+   15.6,
+   "The queue, by key",
+   "L for the next tab; j and k move.",
+   "L,j,k"
+  ],
+  [
+   16.0,
+   20.4,
+   "Play, pause, skip",
+   "p plays or pauses; > is the next song.",
+   "p,>"
+  ],
+  [
+   20.8,
+   26.6,
+   "Search everything",
+   "Your library and YouTube, as you type.",
+   "/"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/nada/assets/logo.svg",
+  "name": "nada",
+  "tag": "Your music and YouTube Music, in one queue."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/nada/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install nada",
+  "url": "nada.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   368,
+   198,
+   1184,
+   724
+  ],
+  "at": 8.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 4.6,
+    "dur": 1.8,
+    "to": [
+     310,
+     194,
+     1300
+    ]
+   },
+   {
+    "at": 27.0,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    370,
+    200,
+    1180,
+    720
+   ],
+   "radius": 28,
+   "strength": 0.85
+  }
+ }
+}

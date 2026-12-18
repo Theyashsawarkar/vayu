@@ -1,0 +1,86 @@
+{
+ "main": 49.77,
+ "chapters": [
+  [
+   2.44,
+   13.3,
+   "Vim moves, everywhere",
+   "j and k, counts, gg and G: the same in every tool.",
+   "j,k"
+  ],
+  [
+   13.4,
+   24.39,
+   "Space is the leader",
+   "A box shows what can follow.",
+   "Space"
+  ],
+  [
+   24.49,
+   37.62,
+   "Every key, one sheet",
+   "? lists every key of the view.",
+   "?"
+  ],
+  [
+   37.72,
+   47.09,
+   "The palette",
+   "Every action, searched by name.",
+   "Space,Space"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/vyakarana/assets/logo.svg",
+  "name": "vyakarana",
+  "tag": "One key grammar for every terminal tool."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/vyakarana/assets/logo.svg",
+  "line": "A Go module for Bubble Tea tools.",
+  "cmd": "go get github.com/Theyashsawarkar/vyakarana",
+  "url": "vyakarana.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   238,
+   148,
+   1444,
+   824
+  ],
+  "at": 14.9
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 2.44,
+    "dur": 1.8,
+    "to": [
+     210,
+     138,
+     1500
+    ]
+   },
+   {
+    "at": 47.29,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    240,
+    150,
+    1440,
+    820
+   ],
+   "radius": 22,
+   "strength": 0.85
+  }
+ }
+}

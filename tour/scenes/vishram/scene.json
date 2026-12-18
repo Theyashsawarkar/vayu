@@ -1,0 +1,80 @@
+{
+ "main": 22.2,
+ "panel_scale": 2.4,
+ "chapters": [
+  [
+   3.4,
+   8.0,
+   "Every way out, one key",
+   "Lock, suspend, log out, reboot, power off.",
+   "Super,Shift,P"
+  ],
+  [
+   8.2,
+   11.8,
+   "h and l to choose",
+   "Or one letter each: s, e, b, p.",
+   "h,l"
+  ],
+  [
+   12.2,
+   17.6,
+   "A countdown you can cancel",
+   "Reboot waits five seconds; any key stops it.",
+   "b,Esc"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/vishram/assets/logo.svg",
+  "name": "vishram",
+  "tag": "The power menu: one letter each, a countdown to cancel."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/vishram/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install vishram",
+  "url": "vishram.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   240,
+   414,
+   1440,
+   293
+  ],
+  "at": 14.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 4.2,
+    "dur": 1.8,
+    "to": [
+     200,
+     133,
+     1520
+    ]
+   },
+   {
+    "at": 18.0,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    240,
+    414,
+    1440,
+    293
+   ],
+   "radius": 44,
+   "strength": 0.85
+  }
+ }
+}

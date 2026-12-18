@@ -28,7 +28,7 @@ def rep(sec):
 
 # the desktop as a floating screen: inset 2.5% with its own rounded corners and a hairline, over the same blurred
 # desktop the cards sit on, so the page's rounded frame never cuts into the bar or a window
-f = [f"[0]fps=60,trim=0:{MAIN},setpts=PTS-STARTPTS,{CROP}scale=1824:1026:flags=lanczos,format=rgba[scr]",
+f = [f"[0]fps=60,tpad=stop_mode=clone:stop_duration=4,trim=0:{MAIN},setpts=PTS-STARTPTS,{CROP}scale=1824:1026:flags=lanczos,format=rgba[scr]",
      f"[{k+7}]format=gray,{rep(MAIN)}[smask]", "[scr][smask]alphamerge[scrm]",
      f"[{k+6}]{CROP}scale=1920:1080,gblur=sigma=14,eq=brightness=-0.16:saturation=0.9,format=rgba,{rep(MAIN)}[sbg]",
      "[sbg][scrm]overlay=48:27:shortest=1[s1]", f"[{k+8}]format=rgba,{rep(MAIN)}[sfr]",

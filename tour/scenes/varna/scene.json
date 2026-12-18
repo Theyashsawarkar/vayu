@@ -1,0 +1,79 @@
+{
+ "main": 26.31,
+ "chapters": [
+  [
+   3.58,
+   9.87,
+   "A theme, as roles",
+   "Its palette, and what each colour means.",
+   "varna show"
+  ],
+  [
+   9.97,
+   16.01,
+   "Every theme",
+   "Dark and light twins, side by side.",
+   "varna list"
+  ],
+  [
+   16.11,
+   23.62,
+   "One command, every tool",
+   "sway, waybar, kitty, Neovim and more, live.",
+   "varna apply"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/varna/assets/logo.svg",
+  "name": "varna",
+  "tag": "One theme, every tool, live."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/varna/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install varna",
+  "url": "varna.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   238,
+   148,
+   1444,
+   824
+  ],
+  "at": 6.58
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 2.57,
+    "dur": 1.8,
+    "to": [
+     210,
+     138,
+     1500
+    ]
+   },
+   {
+    "at": 23.82,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    240,
+    150,
+    1440,
+    820
+   ],
+   "radius": 22,
+   "strength": 0.85
+  }
+ }
+}

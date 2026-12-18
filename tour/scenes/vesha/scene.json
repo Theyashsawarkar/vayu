@@ -1,0 +1,86 @@
+{
+ "main": 27.34,
+ "chapters": [
+  [
+   2.53,
+   9.6,
+   "Every account, both limits",
+   "The 5-hour and weekly limits, with when they reset.",
+   "j,k"
+  ],
+  [
+   9.8,
+   12.74,
+   "Switch with Enter",
+   "New claude sessions use it from now on.",
+   "↵"
+  ],
+  [
+   12.94,
+   17.04,
+   "Folders pick their account",
+   "A rule per folder: work stays on work.",
+   "L"
+  ],
+  [
+   17.24,
+   24.64,
+   "Every key, one press away",
+   "Space shows what can follow; ? shows them all.",
+   "Space,?"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/vesha/assets/logo.svg",
+  "name": "vesha",
+  "tag": "Every Claude Code account, one key away."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/vesha/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install vesha",
+  "url": "vesha.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   238,
+   148,
+   1444,
+   824
+  ],
+  "at": 9.3
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 2.53,
+    "dur": 1.8,
+    "to": [
+     210,
+     138,
+     1500
+    ]
+   },
+   {
+    "at": 24.84,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    240,
+    150,
+    1440,
+    820
+   ],
+   "radius": 22,
+   "strength": 0.85
+  }
+ }
+}

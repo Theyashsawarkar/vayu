@@ -1,0 +1,87 @@
+{
+ "main": 28.0,
+ "panel_scale": 1.6,
+ "chapters": [
+  [
+   3.4,
+   8.0,
+   "Containers, trouble first",
+   "What needs you sits on top, and says why.",
+   "Super,Shift,D"
+  ],
+  [
+   8.2,
+   14.2,
+   "Why it needs you",
+   "A failing health check, an exit code, the last logs.",
+   "j,k"
+  ],
+  [
+   14.6,
+   18.2,
+   "Restart with one key",
+   "R, and it's healthy again.",
+   "R"
+  ],
+  [
+   18.4,
+   23.4,
+   "Stacks that fold",
+   "z M folds every stack into a pill; z R opens them.",
+   "z,M"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/patra/assets/logo.svg",
+  "name": "patra",
+  "tag": "Docker containers, triage first."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/patra/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install patra",
+  "url": "patra.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   240,
+   152,
+   1440,
+   816
+  ],
+  "at": 12.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 4.2,
+    "dur": 1.8,
+    "to": [
+     200,
+     132,
+     1520
+    ]
+   },
+   {
+    "at": 23.8,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    240,
+    152,
+    1440,
+    816
+   ],
+   "radius": 44,
+   "strength": 0.85
+  }
+ }
+}

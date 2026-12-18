@@ -1,0 +1,86 @@
+{
+ "main": 35.2,
+ "chapters": [
+  [
+   7.0,
+   11.6,
+   "Find a tool",
+   "By its name, its kind or what it does.",
+   "kosha search"
+  ],
+  [
+   12.0,
+   16.8,
+   "Everything about one",
+   "Its version, where it lives, what it needs.",
+   "kosha info"
+  ],
+  [
+   17.2,
+   25.6,
+   "Install, dependencies first",
+   "One line; what it needs comes with it.",
+   "kosha install"
+  ],
+  [
+   26.0,
+   31.4,
+   "Check what you have",
+   "Programs, links and local changes, at a glance.",
+   "kosha doctor"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/kosha/assets/logo.svg",
+  "name": "kosha",
+  "tag": "Every tool, one command."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/kosha/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it, then every tool.",
+  "cmd": "curl -fsSL https://raw.githubusercontent.com/Theyashsawarkar/kosha/main/install.sh | bash",
+  "url": "kosha.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   318,
+   178,
+   1284,
+   764
+  ],
+  "at": 25.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 4.6,
+    "dur": 1.8,
+    "to": [
+     260,
+     166,
+     1400
+    ]
+   },
+   {
+    "at": 31.8,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    320,
+    180,
+    1280,
+    760
+   ],
+   "radius": 20,
+   "strength": 0.85
+  }
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "main": [
+  "out",
+  3.6
+ ],
+ "chapters": [
+  [
+   [
+    "open",
+    0.2
+   ],
+   [
+    "theme",
+    -0.3
+   ],
+   "Every setting, one place",
+   "Themes, fonts, wallpaper, windows.",
+   ""
+  ],
+  [
+   [
+    "theme",
+    -0.2
+   ],
+   [
+    "fonts",
+    -0.4
+   ],
+   "Themes as cards",
+   "Each drawn in its own colours; it applies as you move.",
+   "h,l"
+  ],
+  [
+   [
+    "fonts",
+    -0.3
+   ],
+   [
+    "windows",
+    -0.4
+   ],
+   "Fonts and the wallpaper",
+   "For GTK apps and the terminal.",
+   "L"
+  ],
+  [
+   [
+    "windows",
+    -0.3
+   ],
+   [
+    "out",
+    0.0
+   ],
+   "Windows and gaps",
+   "Gaps, borders and corners, live.",
+   "L"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/vinyasa/assets/logo.svg",
+  "name": "vinyasa",
+  "tag": "Every setting of the desktop, in one place."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/vinyasa/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install vinyasa",
+  "url": "vinyasa.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   238,
+   148,
+   1444,
+   824
+  ],
+  "at": [
+   "theme",
+   3.0
+  ]
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": [
+     "open",
+     0.2
+    ],
+    "dur": 1.8,
+    "to": [
+     210,
+     138,
+     1500
+    ]
+   },
+   {
+    "at": [
+     "out",
+     0.2
+    ],
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    240,
+    150,
+    1440,
+    820
+   ],
+   "radius": 22,
+   "strength": 0.85
+  }
+ }
+}

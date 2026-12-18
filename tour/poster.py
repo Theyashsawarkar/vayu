@@ -10,6 +10,6 @@ if p:
     it = S.get("intro", {})
     url = "file://" + str(R / "poster.html") + "?" + urllib.parse.urlencode(
         {"logo": "file://" + it.get("logo", ""), "name": it.get("name", ""), "tag": it.get("tag", ""), "cut": "file://" + str(O / "poster-cut.png")})
-    subprocess.run(["timeout", "60", "chromium", "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
+    subprocess.run(["timeout", "120", "chromium", "--headless=new", "--user-data-dir=" + str(O / "chromium"), "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
                     "--window-size=1920,1080", "--virtual-time-budget=3000", f"--screenshot={O / 'poster.png'}", url], stderr=subprocess.DEVNULL, check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(O / "poster.png"), "-q:v", "84", str(O / "poster.webp")], check=True)

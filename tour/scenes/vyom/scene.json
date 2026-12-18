@@ -1,0 +1,93 @@
+{
+ "main": 31.6,
+ "chapters": [
+  [
+   4.4,
+   9.2,
+   "Apps, a key away",
+   "Type a few letters; Enter opens it.",
+   "Super,D"
+  ],
+  [
+   10.0,
+   14.6,
+   "Sums as you type",
+   "Math, units and currency, answered live.",
+   "Super,C"
+  ],
+  [
+   15.4,
+   19.4,
+   "Everything you copied",
+   "Your clipboard's history, grouped by time.",
+   "Super,M"
+  ],
+  [
+   20.2,
+   23.8,
+   "Emoji, by name",
+   "Search, pick, and it's typed for you.",
+   "Super,."
+  ],
+  [
+   24.6,
+   29.0,
+   "Every key, findable",
+   "Search every keybinding by what it does.",
+   "Super,Shift,/"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/vyom/assets/logo.svg",
+  "name": "vyom",
+  "tag": "Panels that open instantly, and look the part."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/vyom/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install vyom",
+  "url": "vyom.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   395,
+   234,
+   1129,
+   652
+  ],
+  "at": 23.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 4.0,
+    "dur": 1.8,
+    "to": [
+     330,
+     205,
+     1260
+    ]
+   },
+   {
+    "at": 29.3,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    397,
+    236,
+    1125,
+    648
+   ],
+   "radius": 28,
+   "strength": 0.85
+  }
+ }
+}

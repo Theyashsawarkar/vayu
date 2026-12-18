@@ -1,0 +1,109 @@
+{
+ "main": [
+  "end",
+  0.2
+ ],
+ "chapters": [
+  [
+   [
+    "open",
+    0.6
+   ],
+   [
+    "money",
+    -0.2
+   ],
+   "The day, as Kurukṣetra",
+   "Today's karma, its puṇya, and the money left.",
+   ""
+  ],
+  [
+   [
+    "money",
+    2.8
+   ],
+   [
+    "gym",
+    -0.2
+   ],
+   "Money, as Artha",
+   "The month's budget and what went where.",
+   ""
+  ],
+  [
+   [
+    "gym",
+    2.8
+   ],
+   [
+    "out",
+    0.0
+   ],
+   "The gym library",
+   "Every exercise, with how to do it.",
+   ""
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/sarathi/assets/logo.svg",
+  "name": "sarathi",
+  "tag": "A charioteer for your days."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/sarathi/assets/logo.svg",
+  "line": "Part of Vayu. Early in development.",
+  "cmd": "kosha install sarathi",
+  "url": "sarathi.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "camera": {
+  "moves": [
+   {
+    "at": [
+     "open",
+     0.8
+    ],
+    "dur": 1.8,
+    "to": [
+     150,
+     120,
+     1620
+    ]
+   },
+   {
+    "at": [
+     "out",
+     0.2
+    ],
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    180,
+    150,
+    1560,
+    900
+   ],
+   "radius": 24,
+   "strength": 0.8
+  }
+ },
+ "poster": {
+  "cut": [
+   180,
+   150,
+   1560,
+   900
+  ],
+  "at": [
+   "money",
+   4.0
+  ]
+ }
+}

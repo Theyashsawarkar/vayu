@@ -1,0 +1,86 @@
+{
+ "main": 33.6,
+ "chapters": [
+  [
+   9.6,
+   14.0,
+   "Every PR waiting on you",
+   "Across every repo, newest first.",
+   "j,k"
+  ],
+  [
+   14.4,
+   19.6,
+   "Read it before you merge",
+   "The overview, then the whole diff.",
+   "1,2"
+  ],
+  [
+   20.0,
+   24.6,
+   "Checks at a glance",
+   "What passed, and what failed.",
+   "3"
+  ],
+  [
+   25.0,
+   30.4,
+   "Your sections",
+   "Review requested, yours, involved.",
+   "L"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/sangam/assets/logo.svg",
+  "name": "sangam",
+  "tag": "Pull requests, without leaving the terminal."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/sangam/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install sangam",
+  "url": "sangam.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   318,
+   178,
+   1284,
+   764
+  ],
+  "at": 15.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 7.6,
+    "dur": 1.8,
+    "to": [
+     260,
+     166,
+     1400
+    ]
+   },
+   {
+    "at": 30.8,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    320,
+    180,
+    1280,
+    760
+   ],
+   "radius": 20,
+   "strength": 0.85
+  }
+ }
+}

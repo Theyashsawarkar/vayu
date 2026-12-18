@@ -1,0 +1,79 @@
+{
+ "main": 32.09,
+ "chapters": [
+  [
+   3.05,
+   8.9,
+   "A tool's daemon",
+   "Its MCP socket, private to you.",
+   ""
+  ],
+  [
+   9.1,
+   18.05,
+   "One pipe for any agent",
+   "The agent runs pranali clock; the calls go straight through.",
+   ""
+  ],
+  [
+   18.25,
+   28.49,
+   "It outlives restarts",
+   "The daemon restarts; the agent never notices.",
+   ""
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/pranali/assets/logo.svg",
+  "name": "pranali",
+  "tag": "One pipe from any AI agent to a tool's daemon."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/pranali/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install pranali",
+  "url": "pranali.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   198,
+   301,
+   1540,
+   580
+  ],
+  "at": 27.49
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 2.95,
+    "dur": 1.8,
+    "to": [
+     178,
+     147,
+     1580
+    ]
+   },
+   {
+    "at": 28.69,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    208,
+    311,
+    1520,
+    560
+   ],
+   "radius": 22,
+   "strength": 0.85
+  }
+ }
+}

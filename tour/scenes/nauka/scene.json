@@ -1,0 +1,86 @@
+{
+ "main": 31.0,
+ "chapters": [
+  [
+   9.6,
+   13.6,
+   "Every container, at a glance",
+   "What runs, its image, its ports.",
+   "j,k"
+  ],
+  [
+   14.0,
+   17.6,
+   "Logs and stats, live",
+   "2 for the logs, 3 for the numbers.",
+   "2,3"
+  ],
+  [
+   18.0,
+   21.4,
+   "Compose stacks",
+   "Each project and what it runs.",
+   "Tab"
+  ],
+  [
+   21.8,
+   27.0,
+   "Images, volumes, networks",
+   "And what is attached to what.",
+   "Tab"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/nauka/assets/logo.svg",
+  "name": "nauka",
+  "tag": "Docker, in the terminal."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/nauka/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install nauka",
+  "url": "nauka.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   318,
+   178,
+   1284,
+   764
+  ],
+  "at": 13.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 7.6,
+    "dur": 1.8,
+    "to": [
+     260,
+     166,
+     1400
+    ]
+   },
+   {
+    "at": 27.4,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    320,
+    180,
+    1280,
+    760
+   ],
+   "radius": 20,
+   "strength": 0.85
+  }
+ }
+}

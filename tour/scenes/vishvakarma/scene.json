@@ -1,0 +1,86 @@
+{
+ "main": 34.69,
+ "chapters": [
+  [
+   2.4,
+   11.94,
+   "Every skill, in one list",
+   "Vayu's skills and your own, each with what it's for.",
+   "j,k"
+  ],
+  [
+   12.04,
+   19.6,
+   "The tools agents get",
+   "MCP servers, from one file.",
+   "L"
+  ],
+  [
+   19.7,
+   27.99,
+   "Every agent on the machine",
+   "Claude Code, Codex, opencode, Gemini CLI.",
+   "L"
+  ],
+  [
+   28.09,
+   32.0,
+   "One sync gives them all of it",
+   "Every skill and tool, in every agent.",
+   "Space,r,s"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/vishvakarma/assets/logo.svg",
+  "name": "vishvakarma",
+  "tag": "Every skill and tool, in every AI agent."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/vishvakarma/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install vishvakarma",
+  "url": "vishvakarma.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   238,
+   148,
+   1444,
+   824
+  ],
+  "at": 21.0
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 2.4,
+    "dur": 1.8,
+    "to": [
+     210,
+     138,
+     1500
+    ]
+   },
+   {
+    "at": 32.2,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    240,
+    150,
+    1440,
+    820
+   ],
+   "radius": 22,
+   "strength": 0.85
+  }
+ }
+}

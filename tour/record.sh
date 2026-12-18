@@ -3,6 +3,7 @@
 # matches the scene's timeline (its last `at`), a starved one comes out short.
 cd "$(dirname "$(readlink -f "$0")")"; SCENE=${1:?scene}
 want=$(grep -oE '^at [0-9.]+' "scenes/$SCENE/scene.sh" | tail -1 | awk '{print $2 + 1.5}')
+mkdir -p "scenes/$SCENE/out"                 # a new scene has no out/ yet (its log goes there)
 for try in 1 2 3; do
   SCENE=$SCENE bash run.sh record > "scenes/$SCENE/out/rec.log" 2>&1
   got=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "scenes/$SCENE/out/raw.mkv" 2>/dev/null || echo 0)

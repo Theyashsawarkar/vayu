@@ -1,0 +1,87 @@
+{
+ "main": 29.8,
+ "panel_scale": 1.6,
+ "chapters": [
+  [
+   3.4,
+   9.4,
+   "Emoji by meaning",
+   "Type what you mean: party, wave, thanks.",
+   "Super,."
+  ],
+  [
+   9.8,
+   13.2,
+   "Vim keys on the grid",
+   "h, j, k and l walk it; the preview follows.",
+   "h,j,k,l"
+  ],
+  [
+   16.4,
+   20.2,
+   "Skin tones, remembered",
+   "t cycles them, once per emoji.",
+   "t"
+  ],
+  [
+   20.6,
+   25.0,
+   "Every category, one key",
+   "H and L flip through them.",
+   "H,L"
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/bhava/assets/logo.svg",
+  "name": "bhava",
+  "tag": "Every emoji, a keystroke away."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/bhava/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install bhava",
+  "url": "bhava.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   240,
+   152,
+   1440,
+   816
+  ],
+  "at": 19.8
+ },
+ "camera": {
+  "moves": [
+   {
+    "at": 4.2,
+    "dur": 1.8,
+    "to": [
+     200,
+     132,
+     1520
+    ]
+   },
+   {
+    "at": 25.6,
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    240,
+    152,
+    1440,
+    816
+   ],
+   "radius": 44,
+   "strength": 0.85
+  }
+ }
+}

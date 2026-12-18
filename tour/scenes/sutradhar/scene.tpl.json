@@ -1,0 +1,122 @@
+{
+ "main": [
+  "end",
+  0.4
+ ],
+ "chapters": [
+  [
+   [
+    "open",
+    0.4
+   ],
+   [
+    "look",
+    -0.2
+   ],
+   "An agent, in your browser",
+   "It uses your real browser, the way you do.",
+   ""
+  ],
+  [
+   [
+    "look",
+    0.0
+   ],
+   [
+    "act",
+    -0.2
+   ],
+   "It reads the page",
+   "A snapshot: every field and button, by name.",
+   ""
+  ],
+  [
+   [
+    "act",
+    0.0
+   ],
+   [
+    "pay",
+    -0.2
+   ],
+   "It types and picks",
+   "Your name, two people, the rooftop; book.",
+   ""
+  ],
+  [
+   [
+    "pay",
+    0.0
+   ],
+   [
+    "out",
+    0.0
+   ],
+   "Payments stay yours",
+   "Card numbers and Pay are handed to you.",
+   ""
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/sutradhar/assets/logo.svg",
+  "name": "sutradhar",
+  "tag": "Let any AI agent use your real browser, the way you do."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/sutradhar/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install sutradhar",
+  "url": "sutradhar.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "camera": {
+  "moves": [
+   {
+    "at": [
+     "open",
+     0.6
+    ],
+    "dur": 1.8,
+    "to": [
+     70,
+     110,
+     1780
+    ]
+   },
+   {
+    "at": [
+     "out",
+     0.2
+    ],
+    "dur": 1.6,
+    "to": [
+     0,
+     0,
+     1920
+    ]
+   }
+  ],
+  "spot": {
+   "rect": [
+    100,
+    140,
+    1740,
+    800
+   ],
+   "radius": 28,
+   "strength": 0.8
+  }
+ },
+ "poster": {
+  "cut": [
+   110,
+   150,
+   1720,
+   790
+  ],
+  "at": [
+   "act",
+   6.0
+  ]
+ }
+}
