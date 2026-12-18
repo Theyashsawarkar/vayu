@@ -17,6 +17,7 @@ echo "saved: ws=$back_ws vol=$vol notifications=$nmode jyoti=$jyoti wall=$wall"
 
 restore() {
   set +e
+  [ -n "${guard:-}" ] && kill "$guard" 2>/dev/null
   [ -n "${rec:-}" ] && kill -INT "$rec" 2>/dev/null && wait "$rec" 2>/dev/null
   gdbus call --session --dest dev.vayu.Vyom --object-path /dev/vayu/Vyom --method org.gtk.Actions.Activate close '[]' '{}' >/dev/null 2>&1
   swaymsg -q '[app_id="tour-window"] kill'
@@ -25,7 +26,7 @@ restore() {
   [ -n "$nmode" ] && akashvani mode -s "$nmode" >/dev/null 2>&1
   [ -n "$wall" ] && swaymsg -q "output * bg $wall fill"
   swaymsg -q "seat * hide_cursor 0"
-  systemctl --user unset-environment PYTHONPATH TOUR_REAL TOUR_SNAPS TOUR_VYOM_CONFIG TOUR_STATE
+  rm -f "$DROP"; systemctl --user daemon-reload
   # a lock started from Vyom used to die with it (the red screen); vayu-lock now runs in its own scope, and if the
   # screen is locked anyway, lock it again after the restart rather than leave it without a lock
   was_locked=; pgrep -x swaylock >/dev/null && was_locked=1
@@ -36,14 +37,32 @@ restore() {
 }
 trap restore EXIT
 
+# never while someone is at the laptop: wait for 90 quiet seconds (up to 15 minutes), and stop the moment a real key,
+# click or touch comes during the run (idle.py watch; the trap puts everything back)
+trap 'exit 130' TERM INT
+if [ "${TOUR_SHOTS:-}" != 1 ] && ! python3 "$R/idle.py" wait "${TOUR_IDLE:-90}" 900; then
+  echo "someone is using the laptop: not recording" >&2; trap - EXIT; exit 1
+fi
+python3 "$R/idle.py" watch $$ & guard=$!
 # never while the screen is locked: the keys would go to the lock screen (and nothing could be recorded)
 if pgrep -x swaylock >/dev/null; then echo "the screen is locked: unlock it first" >&2; trap - EXIT; exit 1; fi
 # off camera: demo Wi-Fi in Vyom, M82, nothing pops up, no pointer, an empty workspace (nothing else is opened)
 akashvani mode -s dnd >/dev/null 2>&1
 python3 "$R/setup.py" >/dev/null                         # the tour's config: lock, power, Jyoti, notifications as stand-ins
+PS=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('panel_scale', 1.25))" "$SD/scene.json" 2>/dev/null || echo 1.25)
+sed -i "0,/^scale = .*/s//scale = $PS/" "$R/cfg/vyom/config.toml"   # the scene's panel size, as in the headless session
 mkdir -p "$R/state/home/notification-mode" "$R/state/home/ekatva"
 echo normal > "$R/state/home/notification-mode/current"; echo '{"level":"off"}' > "$R/state/home/ekatva/jyoti.json"
-systemctl --user set-environment PYTHONPATH="$R/hook" TOUR_REAL=1 TOUR_SNAPS="$R/state/none" TOUR_VYOM_CONFIG="$R/cfg/vyom/config.toml" TOUR_STATE="$R/state"
+# only Vyom gets the tour's environment (a runtime drop-in, gone on exit or reboot), never the whole user manager: a timer
+# firing mid-take must not inherit the hook. Its tool state (ganit's tape, bhava's recents, dvara's dock) is a private
+# copy for the take, so nothing of yours shows and nothing it does stays.
+TS=$R/state/real-xdg; rm -rf "$TS"; mkdir -p "$TS/vyom"
+for f in dvara-usage vyom-uses ganit-rates; do cp "$HOME/.local/state/vyom/$f.json" "$TS/vyom/" 2>/dev/null; done
+[ -f "$SD/state.sh" ] && . "$SD/state.sh"              # a scene's own demo state (e.g. a tape of made-up sums)
+DROP=/run/user/$(id -u)/systemd/user/vyom.service.d/tour.conf; mkdir -p "$(dirname "$DROP")"
+printf '[Service]\nEnvironment=PYTHONPATH=%s TOUR_REAL=1 TOUR_SNAPS=%s TOUR_VYOM_CONFIG=%s TOUR_STATE=%s XDG_STATE_HOME=%s\n' \
+  "$R/hook" "$R/state/none" "$R/cfg/vyom/config.toml" "$R/state" "$TS" > "$DROP"
+systemctl --user daemon-reload
 systemctl --user restart vyom
 swaymsg -q "output * bg $R/M82_Galactic_Wind.jpg fill"
 swaymsg -q "workspace $WS"
@@ -55,7 +74,7 @@ key() { locked && { echo "the screen locked during the run: stopped" >&2; exit 1
 type_slow() { wtype -d 95 "$1"; }
 panel() { vyom "$1" >/dev/null 2>&1; }
 close() { gdbus call --session --dest dev.vayu.Vyom --object-path /dev/vayu/Vyom --method org.gtk.Actions.Activate close '[]' '{}' >/dev/null 2>&1; }
-shot() { [ "${TOUR_SHOTS:-}" = 1 ] && grim -g "1100,0 820x720" "$O/real-$1.png"; return 0; }
+shot() { [ "${TOUR_SHOTS:-}" = 1 ] && grim -o "$out" "$O/real-$1.png"; return 0; }
 panel "${PANEL:-$SCENE}"; sleep 3; close; sleep 2                  # opened once, so it opens instantly on camera
 
 [ "${TOUR_SHOTS:-}" = 1 ] || { wf-recorder -o "$out" --no-damage -c libx264rgb -p crf=8 -p preset=ultrafast -f "$O/raw.mkv" >"$O/rec.log" 2>&1 & rec=$!; }

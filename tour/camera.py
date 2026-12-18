@@ -45,6 +45,7 @@ dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(O / "raw.mkv"), "-vf"
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "60", "-i", "-",
                         "-c:v", "libx264rgb", "-crf", "8", "-preset", "fast", str(O / "cam.mkv")], stdin=subprocess.PIPE)
 prev, prev_view, n = None, None, 0
+mask, mask_key = None, None
 size = SW * SH * 3
 while True:
     buf = dec.stdout.read(size)
@@ -53,16 +54,24 @@ while True:
     t = n / 60
     (x, y, w), close = view(t)
     s = w / W                                                           # desktop pixels per screen pixel
-    img = Image.frombuffer("RGB", (SW, SH), buf).transform((W, H), Image.AFFINE, (s, 0, x, 0, s, y), Image.BICUBIC,
-                                                               fillcolor=(4, 4, 6))
+    src = Image.frombuffer("RGB", (SW, SH), buf)
+    h = w * SH / SW
+    if x >= 0 and y >= 0 and x + w <= SW + 1e-6 and y + h <= SH + 1e-6:   # the usual case: a float box, same sub-pixel
+        img = src.resize((W, H), Image.BICUBIC, box=(x, y, min(SW, x + w), min(SH, y + h)))     # view, ~4x faster
+    else:                                                               # a view past the edge: the old way, padded
+        img = src.transform((W, H), Image.AFFINE, (s, 0, x, 0, s, y), Image.BICUBIC, fillcolor=(4, 4, 6))
     if spot and close > 0.001:
         k = close * spot.get("strength", 0.85)
-        rx, ry, rw, rh = spot["rect"]
-        box = [(rx - x) / s, (ry - y) / s, (rx + rw - x) / s, (ry + rh - y) / s]
-        mask = Image.new("L", (W, H), 0)
-        ImageDraw.Draw(mask).rounded_rectangle(box, radius=spot.get("radius", 26) / s, fill=255)
-        mask = mask.filter(ImageFilter.GaussianBlur(1.2))
-        around = img.filter(ImageFilter.GaussianBlur(4 + 14 * k)).point(lambda v: int(v * (1 - 0.78 * k)))
+        key = (round(x, 3), round(y, 3), round(w, 3))
+        if key != mask_key:                                             # the mask only changes while the camera moves
+            rx, ry, rw, rh = spot["rect"]
+            box = [(rx - x) / s, (ry - y) / s, (rx + rw - x) / s, (ry + rh - y) / s]
+            mask = Image.new("L", (W, H), 0)
+            ImageDraw.Draw(mask).rounded_rectangle(box, radius=spot.get("radius", 26) / s, fill=255)
+            mask, mask_key = mask.filter(ImageFilter.GaussianBlur(1.2)), key
+        # the blurred, dimmed surroundings at a quarter size (a heavy blur hides the difference), scaled back up
+        q = img.resize((W // 4, H // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur((4 + 14 * k) / 4))
+        around = q.point(lambda v: int(v * (1 - 0.78 * k))).resize((W, H), Image.BILINEAR)
         img = Image.composite(img, around, mask)
     if prev is not None and prev_view is not None:                    # motion blur, only while the camera moves
         speed = abs(w - prev_view[2]) + abs(x - prev_view[0]) + abs(y - prev_view[1])
