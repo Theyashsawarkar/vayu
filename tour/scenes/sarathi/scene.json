@@ -1,23 +1,23 @@
 {
- "main": 31.03,
+ "main": 30.92,
  "chapters": [
   [
-   3.1,
-   9.31,
+   3.59,
+   9.79,
    "The day, as Kurukṣetra",
    "Today's karma, its puṇya, and the money left.",
    ""
   ],
   [
-   12.31,
-   18.11,
+   12.79,
+   18.46,
    "Money, as Artha",
    "The month's budget and what went where.",
    ""
   ],
   [
-   21.11,
-   27.04,
+   21.46,
+   27.34,
    "The gym library",
    "Every exercise, with how to do it.",
    ""
@@ -38,7 +38,7 @@
  "camera": {
   "moves": [
    {
-    "at": 3.3,
+    "at": 3.79,
     "dur": 1.8,
     "to": [
      150,
@@ -47,7 +47,7 @@
     ]
    },
    {
-    "at": 27.24,
+    "at": 27.54,
     "dur": 1.6,
     "to": [
      0,
@@ -66,5 +66,14 @@
    "radius": 24,
    "strength": 0.8
   }
+ },
+ "poster": {
+  "cut": [
+   180,
+   150,
+   1560,
+   900
+  ],
+  "at": 13.99
  }
 }

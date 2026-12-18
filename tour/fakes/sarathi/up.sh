@@ -7,12 +7,18 @@ set -u
 R=$1; H=$R/state/sarathi-home; PORT=4399
 mkdir -p "$H/.config/sarathi" "$H/.local/share" "$H/.local/state" "$H/.cache"
 env -u DOCKER_HOST docker rm -f vayu-tour-sarathi-pg >/dev/null 2>&1
+# a host port Docker picks (a fixed one was once taken by another project's test database): the demo only ever talks to
+# this container, and stops if it isn't up
 env -u DOCKER_HOST docker run -d --rm --name vayu-tour-sarathi-pg -e POSTGRES_USER=sarathi -e POSTGRES_PASSWORD=tour -e POSTGRES_DB=sarathi \
-  -p 127.0.0.1:5499:5432 --tmpfs /var/lib/postgresql/data postgres:17-alpine >/dev/null
+  -p 127.0.0.1::5432 --tmpfs /var/lib/postgresql/data postgres:17-alpine >/dev/null || { echo "no tour database" >&2; exit 1; }
+PG=$(env -u DOCKER_HOST docker port vayu-tour-sarathi-pg 5432/tcp | head -1 | sed 's/.*://')
+[ -n "$PG" ] || { echo "no tour database port" >&2; exit 1; }
 for _ in $(seq 60); do env -u DOCKER_HOST docker exec vayu-tour-sarathi-pg pg_isready -U sarathi >/dev/null 2>&1 && break; sleep 0.5; done
-echo "DATABASE_URL=postgres://sarathi:tour@127.0.0.1:5499/sarathi" > "$H/.config/sarathi/db.env"
+if ss -ltn | grep -q "127.0.0.1:$PORT "; then echo "port $PORT is taken" >&2; exit 1; fi
+DB=postgres://sarathi:tour@127.0.0.1:$PG/sarathi
+echo "DATABASE_URL=$DB" > "$H/.config/sarathi/db.env"
 export HOME=$H XDG_CONFIG_HOME=$H/.config XDG_DATA_HOME=$H/.local/share XDG_STATE_HOME=$H/.local/state XDG_CACHE_HOME=$H/.cache
-export SARATHI_PORT=$PORT SARATHI_WATCH=off SARATHI_PG_CONTAINER=vayu-tour-sarathi-pg DATABASE_URL=postgres://sarathi:tour@127.0.0.1:5499/sarathi
+export SARATHI_PORT=$PORT SARATHI_WATCH=off SARATHI_PG_CONTAINER=vayu-tour-sarathi-pg DATABASE_URL=$DB
 unset GEMINI_API_KEY OPENROUTER_API_KEY ANTHROPIC_API_KEY OPENAI_API_KEY GOOGLE_API_KEY
 sarathi daemon > "$R/state/sarathi-daemon.log" 2>&1 & echo $! > "$R/state/sarathi.pid"
 for _ in $(seq 60); do curl -s -o /dev/null "http://127.0.0.1:$PORT/" && break; sleep 0.5; done

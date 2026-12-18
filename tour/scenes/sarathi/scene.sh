@@ -13,7 +13,7 @@ swap() { local old; old=$(cid); page "$1"; pause 2.6; swaymsg -q "[con_id=$old] 
 pause 1.6; mark start
 swaymsg -q '[app_id="(?i)chrom"] scratchpad show'; mark open
 pause 7.0; mark money; swap artha
-pause 6.0; mark gym; swap 'vyayama#exercises'
+pause 6.0; mark gym; swap 'vyayama#library'                 # the Exercises tab (its id is library)
 pause 6.0; mark out; pause 2.2
 swaymsg -q '[app_id="(?i)chrom"] kill'; pause 0.6
 bash "$R/fakes/sarathi/down.sh" "$R" >/dev/null 2>&1; mark end

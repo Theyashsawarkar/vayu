@@ -7,9 +7,10 @@ pause 1.6; mark start
 reveal dev.vayu.Vinyasa; mark open; swaymsg -t get_tree > "$O/tree.json"
 pause 2.6
 L() { wtype -M shift -k l -m shift; }   # a capital L with Shift held (a bare -k L reads as l)
-key h; mark theme; pause 1.4
-key h; pause 1.4; key h; pause 1.8
-key l; pause 0.7; key l; pause 0.7; key l; pause 1.2      # back to Vayu's own look
+key l; mark theme; pause 1.2                                # into the cards: the one under the keyboard lights up
+key h; pause 0.9; key Return; pause 1.8                     # Tokyo Night: Enter picks it, the app restyles
+key h; pause 0.9; key Return; pause 1.8                     # Rosé Pine
+key l; pause 0.7; key l; pause 0.9; key Return; pause 1.4   # back to Vayu's own look
 L; pause 0.9; L; mark fonts; pause 2.8                      # Theme editor, then Fonts
 L; pause 0.9; L; mark windows; pause 3.0                    # Wallpaper, then Windows & gaps
 mark out; pause 2.2

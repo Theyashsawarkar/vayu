@@ -1,0 +1,84 @@
+{
+ "main": [
+  "end",
+  0.3
+ ],
+ "chapters": [
+  [
+   [
+    "discover",
+    0.3
+   ],
+   [
+    "search",
+    -0.2
+   ],
+   "Every free book",
+   "Today's pick, beautifully made editions, the most read.",
+   ""
+  ],
+  [
+   [
+    "search",
+    0.0
+   ],
+   [
+    "reader",
+    -0.2
+   ],
+   "Find one, keep it",
+   "Search the public libraries; it downloads once, reads offline.",
+   ""
+  ],
+  [
+   [
+    "reader",
+    0.0
+   ],
+   [
+    "word",
+    -0.2
+   ],
+   "Pages that turn like paper",
+   "Swipe, or tap the edges.",
+   ""
+  ],
+  [
+   [
+    "word",
+    0.0
+   ],
+   [
+    "end",
+    0.1
+   ],
+   "A word's meaning",
+   "Press and hold it: the dictionary is on the phone.",
+   ""
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/vagdevi/assets/logo.svg",
+  "name": "vagdevi",
+  "tag": "Every free book, in your pocket."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/vagdevi/assets/logo.svg",
+  "line": "A book reader for Android. Offline, no account.",
+  "cmd": "github.com/Theyashsawarkar/vagdevi/releases",
+  "url": "vagdevi.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   640,
+   20,
+   640,
+   1040
+  ],
+  "at": [
+   "discover",
+   4.0
+  ]
+ }
+}

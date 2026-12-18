@@ -3,7 +3,7 @@
 . "$R/scenes/lib.sh"
 pause 1.6; mark start
 reveal tour-s 110 200; reveal chromium 890 150; mark open
-pause 3.0; go s
+pause 1.6; go s
 waitfor "[ -e $XDG_RUNTIME_DIR/mark-look ]" 30; mark look
 waitfor "[ -e $XDG_RUNTIME_DIR/mark-act ]" 30; mark act
 waitfor "[ -e $XDG_RUNTIME_DIR/mark-pay ]" 40; mark pay

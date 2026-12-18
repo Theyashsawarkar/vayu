@@ -27,7 +27,9 @@ const url = `http://127.0.0.1:${server.address().port}`;
 
 // sandbox: its notifier also shows the "sutradhar needs you" card on this desktop (akashvani), then answers as set
 const sb = sandbox();
-writeFileSync(sb.env.SUTRADHAR_NOTIFY_CMD, `#!/bin/sh\nnotify-send -a sutradhar "$@" >/dev/null 2>&1\necho 7\nif [ -f "${sb.dir}/answer" ]; then sleep 2.2; cat "${sb.dir}/answer"; fi\n`, { mode: 0o755 });
+// (only the card's title and body go to the desktop, in the background: sutradhar asks with action buttons and --wait,
+// and a real notify-send would wait for a click that never comes, stalling the take at the card number)
+writeFileSync(sb.env.SUTRADHAR_NOTIFY_CMD, `#!/bin/sh\nfor a; do t=$b; b=$a; done\nnotify-send -a Sutradhar -t 6000 "$t" "$b" >/dev/null 2>&1 &\necho 7\nif [ -f "${sb.dir}/answer" ]; then sleep 2.2; cat "${sb.dir}/answer"; fi\n`, { mode: 0o755 });
 const id = readFileSync(join(ROOT, 'extension', 'chrome-id.txt'), 'utf8').trim();
 const m = { name: 'sutradhar', description: 'tour', path: join(ROOT, 'bin', 'sutradhar-host'), type: 'stdio', allowed_origins: [`chrome-extension://${id}/`] };
 for (const d of ['.config/chromium/NativeMessagingHosts', 'chrome-profile/NativeMessagingHosts']) {
@@ -38,24 +40,26 @@ await until(() => existsSync(sb.env.SUTRADHAR_SOCKET), 8000, 'daemon socket');
 const ext = join(ROOT, 'dist', 'chrome');
 const browser = spawn('chromium', ['--ozone-platform=wayland', `--user-data-dir=${join(sb.home, 'chrome-profile')}`, `--load-extension=${ext}`,
   `--disable-extensions-except=${ext}`, '--disable-features=DisableLoadExtensionCommandLineSwitch', '--no-first-run',
-  '--no-default-browser-check', '--disable-gpu', '--password-store=basic', '--hide-crash-restore-bubble', 'about:blank'], { env: sb.env, stdio: 'ignore' });
+  '--no-default-browser-check', '--disable-gpu', '--password-store=basic', '--hide-crash-restore-bubble', `${url}/plans.html`], { env: sb.env, stdio: 'ignore' });
 const a = await agent(sb, 'claude');
 const c = a.client;
 await until(async () => { const r = await c.browsers.mutate({}); return r.includes('*') ? r : null; }, 60000, 'browser');
 const done = () => { try { a.socket.destroy(); } catch {} browser.kill('SIGKILL'); daemon.kill(); server.close(); sb.cleanup(); process.exit(0); };
 process.on('SIGTERM', done); process.on('SIGHUP', done);
+const say = (s) => process.stdout.write(s + '\n');
+say(`${C.b}claude${C.r} ${C.dim}· an agent, using your browser through sutradhar${C.r}`);
 writeFileSync(join(process.env.XDG_RUNTIME_DIR, 'sutradhar-ready'), '');
 
 // on camera
 while (!existsSync(join(process.env.XDG_RUNTIME_DIR, 'go-s'))) await sleep(50);
-const say = (s) => process.stdout.write(s + '\n');
 const call = (name, arg) => say(`\n${C.peach}${C.b}› ${name}${C.r} ${C.dim}${arg}${C.r}`);
 const mark = (n) => writeFileSync(join(process.env.XDG_RUNTIME_DIR, 'mark-' + n), '');
-say(`${C.b}claude${C.r} ${C.dim}· an agent, using your browser through sutradhar${C.r}`);
-
-await sleep(600);
+await sleep(300);
 call('navigate', 'Cafe Bloom, to book a table');
 await c.navigate.mutate({ url: `${url}/` });
+// sutradhar works in a background tab of its own group; bring it to the front so the camera sees what it does
+const tabId = Number(/current tab: (\d+)/.exec(await c.tabs.query({}))?.[1]);
+if (tabId) await c.tab_focus.mutate({ tab: tabId });
 await sleep(1400); mark('look');
 call('snapshot', 'what is on the page');
 const snap = await c.snapshot.query({});

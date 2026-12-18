@@ -6,8 +6,10 @@ Y='^tour-y$'
 pause 1.6; mark start
 reveal tour-y; mark open
 pause 2.8; key j; pause 0.5; key j; pause 0.5; key j; pause 0.6; key k; pause 1.0
-step "$Y" space; mark leader; pause 2.6; step "$Y" Escape; pause 0.6
-step "$Y" question; mark help; pause 3.0; step "$Y" Escape; pause 0.6
-step "$Y" space space; mark palette; pause 0.6; wtype -k Shift_L -s 80 -d 110 "reply"; pause 2.8; step "$Y" Escape Escape
+# closing a popup is a bare key, not a step: waiting for the closed screen to settle left the plain list still for
+# 2-3 s after the which-key box and the help sheet (the quiet gaps of the first take); the next popup follows at once
+step "$Y" space; mark leader; pause 2.2; key Escape; pause 0.35
+step "$Y" question; mark help; pause 2.6; key Escape; pause 0.35
+step "$Y" space space; mark palette; pause 0.5; wtype -k Shift_L -s 80 -d 110 "reply"; pause 2.2; key Escape; key Escape
 mark out; pause 2.2
 swaymsg -q '[app_id="^tour-y$"] kill'; pause 0.6; mark end

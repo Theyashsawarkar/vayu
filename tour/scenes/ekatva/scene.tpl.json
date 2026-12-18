@@ -1,0 +1,71 @@
+{
+ "main": [
+  "files",
+  6.5
+ ],
+ "chapters": [
+  [
+   [
+    "home",
+    0.3
+   ],
+   [
+    "agents",
+    -0.3
+   ],
+   "Your laptop, on your phone",
+   "Its battery, music, Jyoti, light or dark: in reach.",
+   ""
+  ],
+  [
+   [
+    "agents",
+    0.0
+   ],
+   [
+    "files",
+    -0.3
+   ],
+   "Your agents, from anywhere",
+   "Each Claude Code session, and what it's doing.",
+   ""
+  ],
+  [
+   [
+    "files",
+    0.0
+   ],
+   [
+    "files",
+    6.3
+   ],
+   "The laptop's files",
+   "Browse and open them from the phone.",
+   ""
+  ]
+ ],
+ "intro": {
+  "logo": "/home/yash/personal/ekatva/assets/logo.svg",
+  "name": "ekatva",
+  "tag": "Your phone and your laptop, as one device."
+ },
+ "outro": {
+  "logo": "/home/yash/personal/ekatva/assets/logo.svg",
+  "line": "Part of Vayu. One line installs it.",
+  "cmd": "kosha install ekatva",
+  "url": "ekatva.theyashsawarkar.dev"
+ },
+ "cards_on": "wallpaper",
+ "poster": {
+  "cut": [
+   640,
+   20,
+   640,
+   1040
+  ],
+  "at": [
+   "home",
+   4.0
+  ]
+ }
+}

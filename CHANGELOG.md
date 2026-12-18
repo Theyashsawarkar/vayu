@@ -5,6 +5,27 @@ along the way. Newest first. Version markers (`## vX.Y.Z`) mark release
 boundaries on top of the dated entries -- see `docs/VERSIONING.md` for the
 full branch/release process.
 
+## 2026-12-18 (the last tours: Sārathi, sutradhar, ekatva and Vāgdevī)
+
+- **Every Vayu site now has its tour**: Sārathi (a made-up day, the money page, the gym's
+  exercise library), sutradhar (an agent books a table in a made-up cafe and hands you the
+  card number), and the phone apps, ekatva and Vāgdevī, filmed in a headless Android
+  emulator on the host GPU (software GL had been too slow) and shown as a phone standing
+  on the wallpaper (`fakes/phone-scene.py`). vyakarana's tour lost its quiet gaps (56 s →
+  34 s), and vinyasa's now shows h / l moving through the theme cards.
+- **Sārathi's demo can't reach anything else**: its throwaway Postgres takes a port Docker
+  picks (a fixed one was once taken by another project's test database) and the scene
+  stops if the demo didn't start. The gym chapter opens the Exercises tab (`#library`).
+- **sutradhar's demo no longer stalls**: the card-number handoff showed the notification
+  through a real `notify-send --wait` that waited for a click forever; now only its text
+  is shown. The agent's tab is brought to the front, and the user's own tab is a made-up
+  note instead of a blank page.
+- **ekatva's phone recorder** taps by label (the app's layout had moved since the
+  screenshots), confirms the pairing on the phone and answers its PIN prompt, unlocks the
+  lock screen when it stays, and waits for screenrecord to finish its file. Its made-up
+  laptop gets stand-in `loginctl` and `journalctl` and an answering compositor socket:
+  without them the phone's desktop card showed this machine's real sway log lines.
+
 ## 2026-12-18 (a tour video on every tool's site)
 
 - **Thirty more tools have their tour**: every panel (dvara, ganit, smriti, bhava, tarang,

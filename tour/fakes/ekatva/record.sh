@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# The phone app's screenshots, with made-up data only: the real app in a
-# headless Android emulator, paired with a made-up laptop ("studio").
+# ekatva's phone side for its tour (a copy of the repo's apps/mobile/scripts/demo/shoot.sh that records the screens
+# instead of shooting them), with made-up data only: the real app in a headless Android emulator, paired with a
+# made-up laptop ("studio").   record.sh [avd] <out dir>  ->  <out>/phone.mp4 and <out>/marks
 #
 # The laptop is a second ekatva service in a throwaway folder: its own home
 # (a few made-up files), config (port 47190, no tunnel), tmux server (three
@@ -27,10 +28,16 @@ out=${2:?out dir}
 apk=${EKATVA_APK:-$repo/apps/mobile/dist/ekatva.apk}
 pkg=io.github.theyashsawarkar.ekatva
 port=5584
-D=$(mktemp -d /tmp/ekd.XXXX) # short: the sockets' paths must fit
+mkdir -p "$HOME/.cache/vayu-tours"; D=$(mktemp -d "$HOME/.cache/vayu-tours/ekd.XXXX") # short enough for the sockets' paths; not /tmp (RAM)
 A() { "$sdk/platform-tools/adb" -s emulator-$port "$@"; }
 shot() { sleep "${2:-4}"; A exec-out screencap -p > "$out/phone-$1.png"; echo "phone-$1.png"; }
 tap() { A shell input tap "$1" "$2"; }
+# tap what shows this text or accessibility label (the layout moves between versions: fixed points missed)
+tap_ui() { local xy; for _ in $(seq 15); do
+    xy=$(A exec-out uiautomator dump /dev/tty 2>/dev/null | python3 "$(dirname "$0")/ui.py" "$1")
+    # shellcheck disable=SC2086
+    [ -n "$xy" ] && { A shell input tap $xy; return 0; }; sleep 1; done
+  echo "no '$1' on screen" >&2; A exec-out uiautomator dump /dev/tty > "$out/dbg-ui-missing.xml" 2>/dev/null; return 1; }
 
 cleanup() {
   A emu kill >/dev/null 2>&1 || true
@@ -79,6 +86,15 @@ exit 0
 EOF
 printf '#!/usr/bin/env bash\n[ "$1" = get-volume ] && echo "Volume: 0.45"\nexit 0\n' > "$D/bin/wpctl"
 printf '#!/usr/bin/env bash\ncase "$*" in *info*) echo "intel_backlight,backlight,840,70%%,1200";; esac\nexit 0\n' > "$D/bin/brightnessctl"
+# The desktop card: a made-up seat session and a compositor that answers, and no journal. Without them the card read
+# this machine's real loginctl and journalctl: its own sway log lines showed on the phone.
+printf '#!/bin/sh\nexit 0\n' > "$D/bin/journalctl"
+{ echo '#!/bin/sh'
+  echo 'case "$1" in'
+  echo "  list-sessions) echo '[{\"session\":\"2\",\"uid\":$(id -u),\"user\":\"demo\",\"seat\":\"seat0\",\"class\":\"user\",\"tty\":\"tty1\"}]' ;;"
+  echo "  show-session) awk '{print int((\$1 - 3600) * 1000000)}' /proc/uptime ;;"
+  echo 'esac'
+  echo 'exit 0'; } > "$D/bin/loginctl"
 # tmux names a pane by its process's argv[0]: "claude", as the real one.
 printf '#!/bin/bash\nclear; cat "$1"; exec -a claude sleep infinity\n' > "$D/bin/claude"
 printf '#!/bin/sh\nexit 0\n' > "$H/.local/bin/theme-toggle.sh"
@@ -92,17 +108,19 @@ unset TMUX TMUX_PANE WAYLAND_DISPLAY SWAYSOCK I3SOCK DISPLAY DBUS_SESSION_BUS_AD
 EOF
 (
   source "$D/env.sh"
-  tmux new-session -d -x 100 -y 30 -s shop-api -c ~/projects/shop-api "claude $here/screens/permission.txt"
+  tmux new-session -d -x 100 -y 30 -s shop-api -c ~/projects/shop-api "claude $here/screens/working.txt"   # (a question's sheet covered the tour's screens)
   tmux new-session -d -x 100 -y 30 -s blog -c ~/projects/blog "claude $here/screens/done.txt"
   tmux set -p -t blog @claude_wait 1
   tmux new-session -d -x 100 -y 30 -s mobile-app -c ~/projects/mobile-app "claude $here/screens/working.txt"
+  nohup python3 -c "import socket,sys; s=socket.socket(socket.AF_UNIX); s.bind(sys.argv[1]); s.listen()
+while True: s.accept()[0].close()" "$D/run/wayland-1" >/dev/null 2>&1 &
   nohup dbus-run-session -- node "$repo/apps/daemon/bin/ekatva.js" daemon > "$D/daemon.log" 2>&1 &
 )
 for _ in $(seq 30); do [ -S "$D/run/ekatva.sock" ] && break; sleep 0.5; done
 
 # ---- the phone
 nohup "$sdk/emulator/emulator" -avd "$avd" -port $port -no-window -no-audio -no-boot-anim \
-  -read-only -no-snapshot -gpu swiftshader_indirect > "$D/emulator.log" 2>&1 &
+  -read-only -no-snapshot -gpu "${TOUR_GPU:-host}" > "$D/emulator.log" 2>&1 &
 A wait-for-device
 until [ "$(A shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 2; done
 # Booted isn't ready: the package manager comes up a little later (and adb can drop once).
@@ -113,11 +131,21 @@ for try in 1 2 3 4 5 6; do
 done
 A shell locksettings set-pin 1111 >/dev/null
 A shell settings put system screen_off_timeout 1800000
+A shell cmd uimode night yes >/dev/null   # the app's own default: true dark
 A shell input keyevent KEYCODE_WAKEUP
 A shell wm dismiss-keyguard
+# with a PIN set, the lock screen may stay (it did, now and then): swipe it up and type the PIN until it's gone
+locked() { A shell dumpsys window 2>/dev/null | grep -Eq 'mDreamingLockscreen=true|isKeyguardShowing=true|mShowingLockscreen=true' ||
+  A shell dumpsys activity activities 2>/dev/null | grep -q 'KeyguardController.*mKeyguardShowing=true'; }
+for _ in 1 2 3 4 5; do
+  locked || break
+  A shell input keyevent KEYCODE_WAKEUP; A shell input swipe 540 1900 540 600 250; sleep 1.5
+  A shell input text 1111; A shell input keyevent KEYCODE_ENTER; sleep 2
+done
 for p in $(A shell dumpsys package $pkg | grep -o 'android.permission.[A-Z_]*: granted=false' | cut -d: -f1 | sort -u); do
   A shell pm grant $pkg "$p" 2>/dev/null || true
 done
+A shell pm grant $pkg android.permission.POST_NOTIFICATIONS 2>/dev/null || true   # (else home asks for it in a banner)
 A shell cmd notification allow_listener $pkg/$pkg.phone.Notifications
 A shell dumpsys deviceidle whitelist +$pkg >/dev/null
 A shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'
@@ -131,7 +159,7 @@ pin() {
 }
 open_app
 shot welcome 8
-tap 540 1488 && pin # set up: keys behind the screen lock
+tap_ui 'Set up with your fingerprint|Touch to set up' && pin # set up: keys behind the screen lock
 
 # ---- pair: an offer from the laptop, its link on the phone's clipboard, pasted
 (source "$D/env.sh"; node "$here/pair.mjs" "$D/uri.txt" > "$D/pair.log" 2>&1 &)
@@ -141,23 +169,31 @@ html="<meta name=viewport content='width=device-width'><textarea id=t autofocus>
 A shell am start -a android.intent.action.VIEW -n com.android.chrome/com.google.android.apps.chrome.Main \
   -d "data:text/html\;base64,$(printf '%s' "$html" | base64 -w0)" >/dev/null
 sleep 6
-# Chrome's first notification prompt, if it shows: "No thanks", then select the link again.
-no=$(A exec-out uiautomator dump /dev/tty 2>/dev/null | grep -o 'text="No thanks"[^>]*bounds="\[[0-9]*,[0-9]*\]' | grep -o '\[[0-9]*,[0-9]*\]' | tr -d '[]' | tr , ' ' || true)
-if [ -n "$no" ]; then
+# Chrome's first notification prompt comes when it likes (it once came after a single look): watch for it a while
+for _ in $(seq 10); do
+  no=$(A exec-out uiautomator dump /dev/tty 2>/dev/null | python3 "$(dirname "$0")/ui.py" '^No thanks$' || true)
   # shellcheck disable=SC2086
-  A shell input tap $no
+  [ -n "$no" ] && { A shell input tap $no; sleep 1; break; }
   sleep 1
-fi
+done
+A exec-out screencap -p > "$out/dbg-0-chrome.png"
 A shell input keycombination 113 29 && A shell input keycombination 113 31
+sleep 1; A exec-out screencap -p > "$out/dbg-0-copied.png"
 A shell am force-stop com.android.chrome
 open_app
 sleep 8; A exec-out screencap -p > "$out/dbg-1-app.png"
-tap 540 868   # "Scan the code" opens the pairing screen (the scan itself is refused: no camera)
+tap_ui '^Scan the code$'   # opens the pairing screen (the scan itself is refused: no camera)
 sleep 6; A exec-out screencap -p > "$out/dbg-2-pair.png"
-tap 574 1311  # "Paste the link"
+A exec-out uiautomator dump /dev/tty > "$out/dbg-2-pair.xml" 2>/dev/null || true
+tap_ui 'paste'             # "Paste the link"
+sleep 2; tap_ui '^Pair$'   # "Pair with studio?": the phone asks first (the four emoji match the laptop's)
+pin                        # and its key is made behind the screen lock: the PIN prompt
 for _ in $(seq 30); do grep -q accepted "$D/pair.log" && break; sleep 1; done
 A exec-out screencap -p > "$out/dbg-3-after.png"
 grep -q accepted "$D/pair.log" || { echo "pairing failed:"; cat "$D/pair.log"; exit 1; }
+# the phone finishes its side after the laptop accepts: let it save the pairing before the app is restarted
+sleep 10; A exec-out screencap -p > "$out/dbg-4-paired.png"
+A exec-out uiautomator dump /dev/tty > "$out/dbg-4-paired.xml" 2>/dev/null || true
 (source "$D/env.sh"; node "$repo/apps/daemon/bin/ekatva.js" jyoti akhanda >/dev/null)
 
 # ---- the screens, recorded (the tab bar: home, agents, files, settings); marks: seconds into the recording
@@ -167,11 +203,12 @@ A shell screenrecord --bit-rate 12000000 --time-limit 90 /sdcard/tour.mp4 & rec=
 t0=$(date +%s.%N); mark() { echo "$1 $(echo "$(date +%s.%N) - $t0" | python3 -c 'import sys; print(round(eval(sys.stdin.read()),2))')" >> "$out/marks"; }
 : > "$out/marks"; sleep 1.5
 mark open; open_app && pin
-sleep 9; mark home
-sleep 6; tap 462 2220; mark agents
-sleep 6; tap 540 1256; mark agent
-sleep 6; A shell input keyevent KEYCODE_BACK; sleep 1; tap 618 2220; mark files
-sleep 7; mark end
-A shell pkill -INT screenrecord; wait $rec 2>/dev/null; sleep 3
+sleep 3; mark home                          # the laptop: battery, music, Jyoti, light or dark, the agents
+sleep 8; tap 382 2219; mark agents          # the tab bar's Agents (uiautomator can't read a moving screen)
+sleep 7; tap 540 2219; mark files           # Files: the laptop's (they take a few seconds to list)
+sleep 11; mark end
+A shell pkill -INT screenrecord; wait $rec 2>/dev/null
+# the file is whole only once screenrecord has gone (a pull before that lost the take's last seconds)
+for _ in $(seq 20); do A shell pidof screenrecord >/dev/null 2>&1 || break; sleep 0.5; done; sleep 2
 A pull /sdcard/tour.mp4 "$out/phone.mp4" >/dev/null
 echo "recorded $out/phone.mp4"
