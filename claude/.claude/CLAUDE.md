@@ -48,6 +48,11 @@ in `~/.config/vishvakarma/stack.toml` (private repo) or a fragment, then
   - **a caret only where you can type**, in recordings too;
   - **phone apps are true dark** (`#000`) with a soft light mode;
   - **every list gets search + sort** (server-side when paginated);
+  - **ten interaction rules on every screen:** the main button in the same
+    spot, labels above inputs, errors that explain the fix, scroll position
+    kept, progress shown, unmistakable selected states, destructive actions
+    apart, empty states that teach, disabled buttons that say why, readable
+    line length (≈65ch);
   - open creative choices go through `antialgorithm`.
 - **Fast, and proven fast:** the `vega` skill for every launch and every
   "it's slow": baseline first, one change at a time, before → after.
