@@ -48,6 +48,7 @@ SYSTEM_UNITS_MASKED=(
 USER_UNITS_NOW=(
   wallpaper.timer
   tmux-autosave.timer
+  vishvakarma-snapshot.timer  # the agent stack's daily trail (vishvakarma stats)
   batsignal.service
   battery-warning-dismiss.service
   battery-limit-watch.service
