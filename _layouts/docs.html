@@ -10,7 +10,9 @@
 <link rel="preload" href="{{ '/assets/fonts/inter.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <script>/* the page waits, hidden, for its fonts (home.js then adds "ready"); if that never comes, show it anyway */
 document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("ready")},2500)</script>
+<link rel="stylesheet" href="{{ '/assets/alankara/dock.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}">
+<script src="{{ '/assets/alankara/dock.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/home.js' | relative_url }}" defer></script>
 </head>
 <!-- A reading page in the home page's design (the same as every Vayu tool's guide): the name, a contents list in glass,

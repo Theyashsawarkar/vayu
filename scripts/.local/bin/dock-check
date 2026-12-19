@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# dock-check: moved into Alaṅkāra (tests/dock-check.cjs), the dock's own library. This runs that copy.
+#   dock-check URL [URL...] [--browser chromium|firefox] [--wait MS] [--shots DIR]
+set -euo pipefail
+dir="${ALANKARA_DIR:-$HOME/personal/alankara}"
+if [[ ! -f "$dir/tests/dock-check.cjs" ]]; then
+  echo "dock-check: Alaṅkāra isn't at $dir (git clone https://github.com/Theyashsawarkar/alankara, or set ALANKARA_DIR)" >&2
+  exit 2
+fi
+exec node "$dir/tests/dock-check.cjs" "$@"

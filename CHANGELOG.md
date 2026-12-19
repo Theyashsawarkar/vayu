@@ -5,6 +5,12 @@ along the way. Newest first. Version markers (`## vX.Y.Z`) mark release
 boundaries on top of the dated entries -- see `docs/VERSIONING.md` for the
 full branch/release process.
 
+## 2026-12-19 (the dock comes from Alaṅkāra)
+
+- **Vayu's dock is Alaṅkāra's** (github.com/Theyashsawarkar/alankara, our UI/UX component library): `assets/alankara/` holds a pinned v0.1.1 (`alankara sync . --to assets/alankara --check`), and `home.js`/`home.css` keep only the page's own parts. Same motion as the portfolio: the white capsule always travels from where it was (Home is a place too), the logo is round, Home looks the same current or hovered, a tab click glides the page. Every tool site's builder copies these files.
+- **`dock-check URL`** checks a site's dock in a real browser (the parts, the capsule travelling, Home's look, click glides, reduced motion, no script); it runs Alaṅkāra's `tests/dock-check.cjs`.
+- `xdg/.config/mimeapps.list` back to the repo's rule (Zen for every link): a browser had rewritten it (Chrome for `about:` and unknown links).
+
 ## 2026-12-19 (Dhanvantari, the health tracker; user services get the full PATH)
 
 - **Dhanvantari** (धन्वन्तरि, github.com/Theyashsawarkar/dhanvantari, a Vyom tool via
