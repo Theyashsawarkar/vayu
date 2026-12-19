@@ -178,7 +178,9 @@ they want without the rest of vayu.
   repo: dvara (apps), ganit (calculator), smriti (clipboard), bhava (emoji),
   tarang (Wi-Fi + hotspot), setu (Bluetooth), patra (Docker),
   akashvani (notifications), mudra (keybindings), urja
-  (battery), vishram (power menu), kendra (quick settings). `install.sh`
+  (battery), vishram (power menu), kendra (quick settings), dhanvantari
+  (health: crash loops, every tool's errors, disk/Docker/cache/memory waste;
+  fixes only after you approve them in dvarapala). `install.sh`
   clones Vyom to `~/.local/share/vyom/core` and the tools
   (`VYOM_TOOLS`, packages/manifest.sh) to `.../plugins/`; Vayu's settings
   for them are the `vyom/` stow package. A script that needs a picker uses

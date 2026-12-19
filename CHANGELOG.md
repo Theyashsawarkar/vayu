@@ -5,6 +5,26 @@ along the way. Newest first. Version markers (`## vX.Y.Z`) mark release
 boundaries on top of the dated entries -- see `docs/VERSIONING.md` for the
 full branch/release process.
 
+## 2026-12-19 (Dhanvantari, the health tracker; user services get the full PATH)
+
+- **Dhanvantari** (धन्वन्तरि, github.com/Theyashsawarkar/dhanvantari, a Vyom tool via
+  kosha): follows the journal (no polling) for failed units, crash loops, coredumps and
+  new errors in any tool's log; sweeps 10 min after login and every 6 h (vayu-verify,
+  kosha doctor, disk, Docker, caches, idle memory, each tool's error trend). It tells
+  you only about what's new or worse, with Fix / Ignore / Details; a fix runs only after
+  you approve its commands in dvarapala. Bar: `custom/dhanvantari`, a dot only while
+  something is out of place (signal 18; 9 is Caps Lock's, set in the new `dhanvantari`
+  stow package); `dhanvantari-watch.service` is in sway-session's UNITS; agents get
+  `dhanvantari mcp` through vishvakarma.
+- **User services had a bare PATH**: sway-session.sh's `dbus-update-activation-environment
+  --all` pushed sway's PATH (greetd's bare one) over environment.d's, so services couldn't
+  find `~/.local/bin` or Homebrew's `gh`. It now takes environment.d's PATH first, which
+  also has Homebrew's prefix now (docs/TROUBLESHOOTING.md, "Services: ...").
+- **Sārathi is off** for now (your call): its units are disabled, `sarathi-pg` no longer
+  restarts with Docker, and `vishvakarma off sarathi` took it from every agent.
+- **Disk:** 97.4 GB of untagged Docker images, the yay build cache (5.8 GB) and pacman's
+  cache down to two versions (1.9 GB) removed: 84% → 62% full.
+
 ## 2026-12-19 (the new logo on the boot splash; a health check's fixes)
 
 - **The boot and reboot splash shows the new Vayu logo**: the two glass triangles

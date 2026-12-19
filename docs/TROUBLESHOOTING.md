@@ -44,6 +44,29 @@ installed by `system/apply.sh`). Check with `sysctl kernel.sysrq`. Press the
 letters about a second apart, holding `Alt+PrtSc` the whole time. On keyboards
 where PrtSc needs `Fn`, hold `Fn` too.
 
+## Services: a user service can't find a command that works in your terminal
+
+The command lives in `~/.local/bin` (Vayu's scripts and tools) or Homebrew
+(`gh`), and the user manager's PATH doesn't have them:
+
+```sh
+systemctl --user show-environment | grep ^PATH   # should start with ~/.local/bin
+```
+
+`environment.d/50-local-bin.conf` adds both, but greetd starts sway with a
+bare PATH and `sway-session.sh` imports sway's environment into the user
+manager at login; before 2026-12-19 that import overwrote the good PATH, so
+Dhanvantari's sweep skipped kosha and vayu-verify, and kosha reported gh
+missing. sway-session.sh now takes environment.d's PATH first. To fix a
+running session without logging out:
+
+```sh
+P=$(/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator | sed -n 's/^PATH=//p')
+systemctl --user set-environment PATH="$P"; dbus-update-activation-environment PATH="$P"
+```
+
+Then restart the service that couldn't find the command.
+
 ## Wi-Fi: it drops for a moment, with iwlwifi errors in the journal
 
 The Wi-Fi card's firmware crashes and the driver resets it, usually within a few
@@ -318,6 +341,14 @@ tail -20 ~/.local/state/vyom/daemon.log    # errors from the panels
 - **The panel shows but looks like a flat box:** SwayFX's blur behind it
   comes from `layer_effects "vyom"` in sway's config; reload sway.
 
+## Focus: the window under the mouse doesn't take the keys
+
+That's on purpose (since 2026-12-10): a window gets the focus when you
+click it, or with `Super+arrows`, not when the pointer passes over it
+(`focus_follows_mouse no` in `sway/.config/sway/config`). Scrolling still
+scrolls whatever is under the pointer. For the old hover focus, change that
+line to `focus_follows_mouse yes` and `swaymsg reload`.
+
 ## Notifications: none show, or they look like the old mako ones
 
 Notifications are akashvani's (inside Vyom; it replaced mako on 2026-11-17).
@@ -548,6 +579,17 @@ kills whole cgroups, and the whole desktop is one (`session-N.scope`).
 
 If it's frozen right now: hold Alt+PrtSc and press S, U, B a second apart
 (sync, read-only, reboot); safer than the power button.
+
+## Builds: Gradle fails with Java heap space (or Metaspace)
+
+On purpose, mostly: `~/.gradle/gradle.properties` (the `gradle` package)
+caps every Gradle build at a 3 GB heap, 1 GB metaspace and 2 workers, and
+it overrides the project's own `org.gradle.jvmargs`. That keeps a Flutter
+APK build (whose template asks for 8 GB + 4 GB) from pushing a 16 GB laptop
+into swap. If a big project really needs more, raise `-Xmx` in
+`gradle/.gradle/gradle.properties` (a step at a time, e.g. 4G), then
+`./gradlew --stop` so the next build starts a daemon with the new heap. On a
+machine with 32 GB or more you can drop the lines entirely.
 
 ## Docker: containers are slow while I work
 

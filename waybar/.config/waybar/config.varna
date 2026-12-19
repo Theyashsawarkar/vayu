@@ -16,6 +16,7 @@
 	"modules-center": ["custom/call", "group/clockbox"],
 	"modules-right": [
 		"custom/recording",
+		"custom/dhanvantari",
 		"custom/capslock",
 		"custom/hotspot",
 		"custom/docker",
@@ -280,6 +281,17 @@
 
 	// Shown only while recording (wf-recorder-toggle.sh); a click stops it.
 	// Not polled: the toggle signals it every second while it records.
+	// Dhanvantari (the health tracker): a dot only while something is out of
+	// place, yellow for warnings, red for errors; hidden when all is well.
+	// No interval: Dhanvantari signals waybar when its findings change.
+	"custom/dhanvantari": {
+		"exec": "$HOME/.local/bin/dhanvantari bar",
+		"interval": "once",
+		"signal": 18,
+		"return-type": "json",
+		"on-click": "vyom dhanvantari"
+	},
+
 	"custom/recording": {
 		"exec": "~/.local/bin/wf-recorder-status.sh",
 		"on-click": "~/.local/bin/wf-recorder-toggle.sh",

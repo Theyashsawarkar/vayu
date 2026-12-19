@@ -1,0 +1,5 @@
+# Dhanvantari's settings in Vayu (every option: the README's "Config").
+# Only what differs from the defaults.
+
+[bar]
+signal = 18                 # waybar's custom/dhanvantari; 9 is the Caps Lock module

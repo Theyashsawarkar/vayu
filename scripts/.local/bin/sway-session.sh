@@ -18,6 +18,15 @@ log() { logger -t sway-session -- "$*"; }
 # A unit that failed in the last session (a crash, a start limit hit) would
 # stay failed, and some won't start again until reset.
 systemctl --user reset-failed
+# sway's PATH is the bare one greetd gave it, and the import below pushes it
+# into the user manager over environment.d's (~/.local/bin, Homebrew): every
+# user unit then ran without Vayu's commands (Dhanvantari's sweep skipped
+# kosha and vayu-verify, kosha thought gh was missing). Take environment.d's
+# PATH first, as systemd itself computes it.
+envgen=/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator
+if [ -x "$envgen" ] && envpath=$("$envgen" | sed -n 's/^PATH=//p') && [ -n "$envpath" ]; then
+  export PATH="$envpath"
+fi
 dbus-update-activation-environment --all
 systemctl --user start sway-session.target || log "couldn't start sway-session.target"
 # The session's services, all here and only after the import above: when
@@ -29,7 +38,7 @@ UNITS="waybar.service vyom.service nada.service bar-events.service
   sway-audio-idle-inhibit.service
   swaylock-on-sleep.service batsignal.service cliphist@text.service cliphist@image.service
   pramana.service drishya.service vishvakarma.service sutradhar.service
-  earlyoom-notify.service"
+  earlyoom-notify.service dhanvantari-watch.service"
 # shellcheck disable=SC2086 # a list of unit names
 for u in $UNITS; do
   systemctl --user restart "$u" || log "couldn't start $u (journalctl --user -u $u)"

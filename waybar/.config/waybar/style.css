@@ -52,6 +52,7 @@ window#waybar {
 #custom-ekatva,
 #custom-call,
 #custom-recording,
+#custom-dhanvantari,
 #pulseaudio,
 #battery,
 #cpu,
@@ -560,6 +561,11 @@ window#waybar {
     color: @overlay0;
 }
 
+/* Dhanvantari: a dot only while something is out of place; colour is the
+   severity (yellow: worth a look, red: needs you). Hidden when all is well. */
+#custom-dhanvantari.warn { color: @yellow; }
+#custom-dhanvantari.error { color: @red; }
+
 /* Recording: red so a running recording can't be forgotten. */
 #custom-recording.active {
     color: @red;
@@ -807,7 +813,7 @@ tooltip label {
    =================================================================== */
 #workspaces, #clockbox, #connectivity, #system, #cpu, #memory, #custom-nada, #custom-quick,
 #custom-docker, #custom-jyoti, #custom-ekatva, #bluetooth, #custom-hotspot, #custom-call,
-#custom-recording, #custom-capslock, #custom-numlock, #custom-notifications, #custom-power {
+#custom-recording, #custom-dhanvantari, #custom-capslock, #custom-numlock, #custom-notifications, #custom-power {
     background-color: alpha(@surface0, 0.62);
     border: 1px solid alpha(white, 0.12);
     border-radius: 17px;
