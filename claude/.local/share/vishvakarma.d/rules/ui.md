@@ -1,6 +1,6 @@
 ---
 paths:
-  - "**/*.{tsx,jsx,ts,js,mjs,vue,svelte,astro,html,htm,css,scss,sass,less}"
+  - "**/*.{tsx,jsx,vue,svelte,astro,html,htm,css,scss,sass,less}"
   - "**/*.{ejs,hbs,njk,liquid,mjml}"
   - "**/app.json"
   - "**/DESIGN.md"
