@@ -30,30 +30,23 @@ in `~/.config/vishvakarma/stack.toml` (private repo) or a fragment, then
   before anything that changes state; an expired token: `aws sso login
   --profile <p>`. Never create IAM users or access keys to get around a login.
 - **Opening a link or file you made:** `xdg-open`, never a named browser.
+- **Cost is mostly re-reading:** every turn re-reads the whole session
+  (98.7% of tokens, measured with `ccusage`, 2026-12-19). Keep sessions lean:
+  hand big reads and searches to a subagent and keep its summary; when one
+  task is done and the next is unrelated, tell the user `/clear` (or a new
+  session) is cheaper than carrying on. `ccusage daily` / `/usage` show where
+  it goes.
 
 ## What we build
 
 - **Every tool we make has a Sanskrit name, a logo and a real, verified
   shloka** (never written or adapted): the `tool-identity` skill.
 - **Design work goes through `shilpa`** (every site, app, dashboard,
-  component, illustration): it picks the lane and the plugin, gates the
-  result, and holds the house rules in full (`references/house-rules.md`).
-  In one line each:
-  - our tools and sites are **Spatial** (graphite glass, near-white where you
-    are, colour only for meaning, forms open read-only);
-  - **navigation follows the portfolio** (`~/personal/portfolio`): a bottom
-    dock with its gliding lens on websites, the left pane on dashboards; copy
-    its CSS and `glide()`;
-  - **every corner is rounded** (terminals `╭╮╰╯`, never `border-radius: 0`);
-  - **a caret only where you can type**, in recordings too;
-  - **phone apps are true dark** (`#000`) with a soft light mode;
-  - **every list gets search + sort** (server-side when paginated);
-  - **ten interaction rules on every screen:** the main button in the same
-    spot, labels above inputs, errors that explain the fix, scroll position
-    kept, progress shown, unmistakable selected states, destructive actions
-    apart, empty states that teach, disabled buttons that say why, readable
-    line length (≈65ch);
-  - open creative choices go through `antialgorithm`.
+  component, illustration): it picks the lane and the plugin and gates the
+  result. The house UI rules (Spatial, the portfolio's dock, rounded corners,
+  caret only in fields, true dark phones, search + sort, the ten interaction
+  rules) load as a rule whenever you touch UI files; in full in shilpa's
+  `references/house-rules.md`.
 - **Fast, and proven fast:** the `vega` skill for every launch and every
   "it's slow": baseline first, one change at a time, before → after.
 - **Six legal risks before a launch** with signups, analytics, marketing

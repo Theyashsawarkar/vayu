@@ -13,40 +13,53 @@ timeout = 30
 status = "Checking keybinding registry..."
 
 # tmux's "N waiting" capsule: a session in another pane finished or asks you
-# something (prefix a jumps to it).
+# something (prefix a jumps to it). They only tell tmux, so they run in the
+# background (async) and never hold up a turn or the 1.5 s SessionEnd budget.
 [hooks.tmux-pre-ask]
 event = "PreToolUse"
 matcher = "AskUserQuestion"
 command = "~/.local/bin/claude-tmux hook PreToolUse"
 timeout = 5
+async = true
 
 [hooks.tmux-post-ask]
 event = "PostToolUse"
 matcher = "AskUserQuestion"
 command = "~/.local/bin/claude-tmux hook PostToolUse"
 timeout = 5
+async = true
 
 [hooks.tmux-stop]
 event = "Stop"
 command = "~/.local/bin/claude-tmux hook Stop"
 timeout = 5
+async = true
 
 [hooks.tmux-notification]
 event = "Notification"
 command = "~/.local/bin/claude-tmux hook Notification"
 timeout = 5
+async = true
 
 [hooks.tmux-prompt]
 event = "UserPromptSubmit"
 command = "~/.local/bin/claude-tmux hook UserPromptSubmit"
 timeout = 5
+async = true
 
 [hooks.tmux-session-start]
 event = "SessionStart"
 command = "~/.local/bin/claude-tmux hook SessionStart"
 timeout = 5
+async = true
 
 [hooks.tmux-session-end]
 event = "SessionEnd"
 command = "~/.local/bin/claude-tmux hook SessionEnd"
 timeout = 5
+async = true
+
+# The house UI rules, loaded only when Claude reads or edits UI files (the
+# rule's `paths:`), instead of costing every session.
+[rules.ui]
+file = "~/.local/share/vishvakarma.d/rules/ui.md"
