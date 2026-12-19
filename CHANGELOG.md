@@ -145,6 +145,44 @@ full branch/release process.
   page around them.
 - The docs pages still use the old look (`assets/style.css`); they move next.
 
+## 2026-12-14 (Kīrti: one story, one burst)
+
+- **A new rule for agents** (global `CLAUDE.md`, Kīrti section): every story goes out
+  as its blog post (09:00), then its X post (09:01), then its LinkedIn post (09:02),
+  the same day, the posts linking the blog. A blog post one day and its posts days
+  later had happened (a blog live on 10 Dec, its posts due on the 18th). Kīrti 0.18.0
+  enforces it: no blog post, no slot; moving one version moves the story.
+  Then: everything goes out from the sites' own schedulers (`kirti sync`), so
+  the laptop can be off, and every story gets its own good-looking cover
+  (also a rule now).
+
+## 2026-12-10 (navbars and buttons follow the portfolio; an anti-slop design skill)
+
+- **A new rule for agents** (global `CLAUDE.md`): every site and web app's navigation
+  is the portfolio's bottom dock (icon tabs, the current page named, names sliding out
+  on hover, the gliding lens) and its buttons; inside a page, glass is tinted, never
+  live-blurred, and nothing animates under a blur, because that made Firefox/Zen
+  flicker. Agents load the anti-AI-slop design skills before designing a screen.
+  Dashboards and admin apps with many pages keep the classic left pane: tried
+  as a dock on Sambandh's dashboard, it looked wrong.
+- **impeccable** (github.com/pbakaus/impeccable, Apache-2.0) is now one of the user's
+  vishvakarma skills (`~/.config/vishvakarma/skills/impeccable`, source noted in its
+  `SOURCE.txt`), so every agent has it. taste-skill was looked at and left out: it
+  runs its own checker on every session's stop and its house style (stock photos,
+  shader scenes) fights the Spatial look.
+
+## 2026-12-10 (click to focus, a red do-not-disturb bell, no line under the clock)
+
+- **A window takes the focus when you click it**, not when the pointer
+  passes over it (`focus_follows_mouse no` in sway's config). Moving the
+  mouse no longer pulls the keyboard away from the window you're typing in.
+- **The bell is red in do not disturb.** The Spatial pass had made it
+  `@overlay0`, which read as an empty spot in the clock capsule; red is the
+  meaning colour for "you've turned something off" (style.css).
+- **The thin red line under the clock is gone**: an urgent popup closed
+  before its slide-in finished stayed in akashvani's popup window as a 1 px
+  sliver. Fixed in akashvani v0.9.2.
+
 ## 2026-12-07 (the site moves to AWS)
 
 - **vayu.theyashsawarkar.dev is served from AWS** (S3 + CloudFront in the
@@ -152,6 +190,36 @@ full branch/release process.
   theyashsawarkar.dev site. `.github/workflows/site-aws.yml` builds the same
   Jekyll site on each push to development and uploads it; the role comes
   from GitHub OIDC (no keys). `_config.yml` is still the Jekyll config.
+
+## 2026-12-07 (two AWS accounts)
+
+- **Agents name the AWS account on every call** (global `CLAUDE.md`):
+  profiles `work` and `personal`, picked by folder like git (`personal`
+  under `~/personal` and `~/dotfiles`). The shell side (`awsp`, `awslogin`,
+  the folder hook) lives in the machine-local `~/.zshrc.local`, since the
+  profiles name real accounts.
+
+## 2026-12-01 (Gradle builds stay small)
+
+- **A Gradle build takes at most a 3 GB heap and 2 workers** (`gradle`
+  package, `~/.gradle/gradle.properties`, which overrides a project's own).
+  A Flutter app's template asks for `-Xmx8G -XX:MaxMetaspaceSize=4G`; on
+  a 16 GB laptop an APK build pushed the desktop into swap. The Kotlin
+  compile daemon gets 1 GB. A project that really needs more: raise it here
+  (Troubleshooting, "Builds: Gradle fails with Java heap space").
+
+## 2026-11-30 (talk to Sārathi)
+
+- **Super+t talks to Sārathi** (hold to speak): the press opens its Vyom
+  popup already listening, letting go sends what you said, and the answer is
+  spoken and shown. A quick tap keeps it listening hands-free (the key again
+  or Enter sends, Esc drops it). Two sway bindings, `--no-repeat` on the
+  press and `--release` on the key-up; when Super goes up before the T the
+  release binding can't match, so the popup takes that key-up itself. The
+  popup lives in Sārathi's repo (`apps/vyom`, linked into Vyom's plugins).
+- **keybind-search shows a `--release` binding as its own key**
+  (`Super+t (release)`), so a key's press and release can each be bound
+  without `--check` calling it bound twice; "talk" is a known verb.
 
 ## 2026-11-28 (the bar's icons in colour, sliders out of the way, btop toggles)
 

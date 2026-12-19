@@ -82,6 +82,18 @@ bindsym $mod+Shift+p exec $vyom vishram
 #: Open quick settings (kendra: Wi-Fi, Bluetooth, hotspot, DND, volume...)
 bindsym $mod+q exec $vyom kendra
 
+#: Open posts and network (kirti: the week's LinkedIn and X posts, drafts, ideas)
+bindsym $mod+p exec $vyom kirti
+
+# Sārathi's voice popup: the press opens it listening, the release sends what
+# was said (a quick tap keeps it listening hands-free: the key again sends).
+# If Super goes up first, the release binding can't match; the popup, which
+# has the keyboard by then, takes that key-up itself.
+#: Talk to Sārathi (hold to speak)
+bindsym --no-repeat $mod+t exec $vyom sarathi listen
+#: Send what you said to Sārathi (on letting go of Super+t)
+bindsym --release $mod+t exec $vyom sarathi release
+
 # Jyoti keyboard path -- was click-only via waybar's
 # custom/jyoti module (on-click in waybar/config) until now. Direct
 # exec straight to jyoti-toggle.sh, not toggle-popup.sh -- there's no
@@ -154,9 +166,11 @@ layer_effects "nada" {
 # The two password windows: dvarapala's approval window (root commands for
 # AI agents, github.com/Theyashsawarkar/dvarapala) and pramana's polkit
 # prompt (apps asking for admin rights, github.com/Theyashsawarkar/pramana).
-# Float them centred with the glass blur the other popups have, above
-# whatever is on screen.
-for_window [app_id="^io\.github\.theyashsawarkar\.(Dvarapala|Pramana)$"] floating enable, move position center, blur enable, corner_radius 28, shadows enable, sticky enable
+# Float them centred with the glass blur the other popups have. Never
+# sticky (a rule, 2026-12-10): a window stays on the workspace it opened on
+# and moves like any other, so switching to the browser to fetch a secret
+# leaves the prompt behind instead of covering the page.
+for_window [app_id="^io\.github\.theyashsawarkar\.(Dvarapala|Pramana)$"] floating enable, move position center, blur enable, corner_radius 28, shadows enable
 
 # mpv's video window (music-search.py's play action, audio-only mode
 # never creates a window at all) -- floating and centered rather than
@@ -235,8 +249,8 @@ bindsym $mod+Shift+slash exec $vyom mudra
 # Core border style for windows
 # Spatial: a thin rim, not a frame. varna's sway.conf (included last) sets
 # these from the theme too (ui.border_width, ui.gaps, ui.radius).
-default_border pixel 1
-default_floating_border pixel 1
+default_border pixel 2
+default_floating_border pixel 2
 font pango:JetBrainsMono Nerd Font 12
 
 # --- Window Geometry (Margins / Gaps) ---
@@ -269,20 +283,16 @@ blur_passes 3
 blur_radius 8
 blur_saturation 1.3
 
-# Real compositor-level background blur behind every Vyom panel (the
-# launcher and system panels), via SwayFX's layer_effects (scenefx). This
-# is what makes "glass" read as glass: the panels' translucent background
-# has nothing real to blur behind it without this. Vyom's layer surfaces
-# are all named "vyom". No blur_xray: it blurred only the wallpaper,
-# so over a dark part a panel looked solid; without it the panel blurs
-# the windows actually behind it, which always reads as glass.
-# The card fills the surface exactly, so corner_radius is its CSS
-# border-radius (vyom/style.css: 28 px).
-layer_effects "vyom" {
-    blur enable
-    corner_radius 28
-    shadows enable
-}
+# Vyom's panels (the launcher and system panels) are ordinary windows
+# (Vyom ADR 18, 2026-12-10): each stays on the workspace it opened on and
+# moves like any window ($mod+drag, move to workspace). Never sticky, never
+# a layer surface: a panel must not follow you to another workspace. Vyom
+# floats them borderless itself (a fixed size floats them, and it adds a
+# rule at runtime); this adds SwayFX's glass: real blur behind the panel's
+# translucent card (no blur_xray: it blurred only the wallpaper, so over a
+# dark part a panel looked solid), the card's 28 px corners
+# (vyom/style.css) and a shadow.
+for_window [app_id="^dev\.vayu\.Vyom$"] floating enable, border none, blur enable, corner_radius 28, shadows enable
 
 # The bar: its capsules are glass too (waybar/style.css, "Spatial"), so
 # SwayFX blurs behind them; blur_ignore_transparent keeps the gaps between
@@ -306,8 +316,16 @@ layer_effects "notifications" {
 
 # --- Window borders ---
 # The theme sets them (varna's sway.conf, included at the end): in Vayu's
-# Spatial look a focused window has a thin light rim and the others almost
-# none; urgent is red.
+# Spatial look the focused window is outlined in the theme's primary colour
+# (its accent, Vayu's near-white, 2 px) and the others keep a faint rim;
+# urgent is red.
+
+# --- Focus ---
+# A window takes the focus when you click it, not when the pointer passes
+# over it (2026-12-10): moving the mouse across the screen no longer pulls
+# the keyboard away from the window you were typing in. The scroll wheel
+# still scrolls whatever is under the pointer without focusing it.
+focus_follows_mouse no
 
 
 ### Wallpaper configuration

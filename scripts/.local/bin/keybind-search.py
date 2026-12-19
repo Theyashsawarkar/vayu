@@ -146,7 +146,7 @@ cut cycle decline delete describe detach disconnect edit enter evaluate exit fil
 force format go grow hover install invert jump kill leave lock lower merge move normal open
 paste pause pick play post pull quit raise rate record reload remove rename reopen request
 rerun rescan reset resize restart restore rotate run save schedule scroll search seek select
-send set show shrink shuffle sort split start step stop swap switch take toggle trash undo update
+send set show shrink shuffle sort split start step stop swap switch take talk toggle trash undo update
 """.split())
 
 
@@ -210,6 +210,8 @@ def parse_sway():
         for var, val in sorted(variables.items(), key=lambda kv: -len(kv[0])):
             keys = keys.replace(var, val)
         keys = keys.replace("Mod4", "Super").replace("Mod1", "Alt")
+        if "--release" in _flags.split():
+            keys += " (release)"   # its own binding: a key's press and release can each have one
         command = command.strip()
 
         mm = re.match(r'mode\s+"([^"]+)"', command)

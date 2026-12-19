@@ -846,7 +846,9 @@ tooltip label {
 #network.disconnected, #network.disabled, #connectivity #network.disconnected,
 #connectivity #network.disabled, #system #pulseaudio.muted, #custom-recording, #system #custom-volume.muted { color: @red; }
 #clockbox #custom-notifications, #custom-notifications.normal { color: @text; }
-#clockbox #custom-notifications.dnd, #custom-notifications.dnd { color: @overlay0; }
+/* Do not disturb is a choice you made, so the bell says it in red (2026-12-10:
+   the dim grey read as "nothing there"). */
+#clockbox #custom-notifications.dnd, #custom-notifications.dnd { color: @red; }
 #clockbox #clock:not(.time) { color: @subtext0; font-weight: 600; }
 
 /* Workspaces: the current one a near-white pill with dark ink, occupied

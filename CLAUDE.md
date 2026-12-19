@@ -75,6 +75,19 @@ failing silently. Known limits go in `docs/TROUBLESHOOTING.md`
   heavy lines (`━┃`): Unicode has no heavy arc, and `┌┐└┘` or `┏┓┗┛` are never used.
   In CSS, a visible corner never has `border-radius: 0`. The only exceptions are
   what can't be rounded: fullscreen windows, and tmux's own pane borders.
+- **Panels and popups stay on their workspace** (a rule, no exceptions,
+  since 2026-12-10): every Vyom panel and every popup or window a tool opens
+  (dvarapala, pramana, a tool's own window) is an ordinary window that stays
+  on the workspace it opened on and moves like any other (`$mod`+drag, move
+  to workspace, `$mod+Shift+<n>`). Never `sticky enable`, never a
+  layer-shell surface for something you use (layer surfaces belong to the
+  screen and follow you everywhere), never anything that brings it along
+  when you switch workspaces: it must never cover the window you went to.
+  Only what isn't used, just glanced at, may be a layer surface: the bar,
+  notification toasts, the volume/brightness OSD, the wallpaper; and a
+  picture-in-picture you chose (drishya mini, nāda's mini player). Vyom's
+  ADR 18 has the why; check it in the headless sway (switch workspace,
+  move the panel) before calling a panel or popup done.
 - Test GUI changes in a headless sway with its own D-Bus session
   (`dbus-run-session`, `WLR_BACKENDS=headless`, grim, `wtype -s 250`),
   never by restarting or driving the user's running desktop.
