@@ -5,6 +5,41 @@ along the way. Newest first. Version markers (`## vX.Y.Z`) mark release
 boundaries on top of the dated entries -- see `docs/VERSIONING.md` for the
 full branch/release process.
 
+## 2026-12-19 (the design flow: shilpa and five design plugins)
+
+- **Design plugins for Claude Code**: Hallmark (themes and `sloplint`), unslop (the
+  audit, with its canon client's dependencies in the plugin's data folder), Astryx
+  (Meta's design system; its CLI installed globally) and 21st (the 21st.dev MCP, which
+  asks you to sign in on first use) come from their own marketplaces; Hairline's two
+  skills sit in `~/.config/vishvakarma/skills` so every agent has them.
+- **`shilpa`**, a skill of yours in vishvakarma, runs every design job through them in
+  one order (pick the lane, build, gate, preview), and the global CLAUDE.md now says to
+  load it. Where a plugin's rule fights a house rule (unslop wants motion under 300 ms,
+  Vayu's navigation glides for 1 s), the house wins and the project's DESIGN.md records
+  the decision so the audit stops flagging it.
+- **More skills and plugins, the same day**: antialgorithm, Scrolltide AI Studio, Visualize,
+  the cartoon-short and captions skills, MongoDB's, Callstack's React Native and Vercel's React
+  and interface-guideline skills, and diagram-design, kept as git clones in
+  `~/.local/share/skill-sources` and linked into vishvakarma (so every agent has them, and
+  `git pull` updates them); plugins ponytail, Google's Elephant-Goldfish (EGM) and five Trail of
+  Bits security reviews; Agent-Reach (read-only web, YouTube and GitHub reading) through uv.
+- **Two new skills of ours**: `vega`, 31 speed practices in a measure-first order with a code
+  scanner, and `vidhi`, an audit for six legal risks (age gate, fonts, session replay, marketing
+  email, renewal terms, DMCA agent) with a scanner and the law behind each. The global
+  CLAUDE.md now asks for both.
+- **The agent setup is declared and in git** (vishvakarma 0.19, its ADRs 9-11): every
+  third-party skill, plugin, server, pack and setting lives in `~/.config/vishvakarma/stack.toml`
+  (a private repo, `vishvakarma-stack`) with sources pinned in `stack.lock`; Expo, MongoDB,
+  React Native and the video skills come on only in projects that use them (`vishvakarma use`).
+  Claude Code's hooks moved from `claude-hooks-install.sh` (retired) into a vishvakarma fragment,
+  `claude/.local/share/vishvakarma.d/dotfiles.toml`, so one program writes `settings.json`; that
+  folder is a real directory (`STOW_REAL_DIRS`) because other tools drop fragments there too.
+- **The global CLAUDE.md went from 15.2 KB to 3.6 KB**: one line per rule, the detail in the
+  skills that use it (Kīrti's rules in the `kirti` skill, the house design rules in shilpa's
+  `references/house-rules.md`). Always-on skill descriptions went from ≈ 14k to ≈ 7.7k tokens;
+  the Astryx plugin (a 758 MB clone for one skill, installed twice) and 21st's eight extra
+  skills were dropped.
+
 ## 2026-12-18 (the last tours: Sārathi, sutradhar, ekatva and Vāgdevī)
 
 - **Every Vayu site now has its tour**: Sārathi (a made-up day, the money page, the gym's

@@ -260,10 +260,13 @@ same change:
 
 A Claude Code hook (PostToolUse on Edit/Write, `keybind-check-hook.sh`)
 runs `--check` automatically after edits to these files and reports any
-failure back -- fix it, don't ignore it. It is registered in
-`~/.claude/settings.json` by `scripts/.local/bin/claude-hooks-install.sh`
-(run by `install.sh`; merges with jq, since Claude Code rewrites that file
-itself). The global `~/.claude/CLAUDE.md` is the stowed `claude/` package.
+failure back -- fix it, don't ignore it. Every Claude Code hook of Vayu's
+(this one and claude-tmux's) is declared in the vishvakarma fragment
+`claude/.local/share/vishvakarma.d/dotfiles.toml`, and `vishvakarma sync`
+(run by `install.sh`) puts it in `~/.claude/settings.json`: vishvakarma is
+the one writer of that file, which Claude Code also rewrites itself. A new
+hook goes in the fragment, never into settings.json by hand. The global
+`~/.claude/CLAUDE.md` is the stowed `claude/` package.
 Edits made through Bash/sed don't trigger the hook: run `--check` yourself.
 
 ## tmux specifics worth knowing

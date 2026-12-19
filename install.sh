@@ -177,7 +177,7 @@ remedy() {
     setup_nvim) echo "open nvim and run :Lazy restore to see which plugin failed" ;;
     setup_node) echo "sudo corepack enable (needs the corepack package)" ;;
     setup_brew) echo "Homebrew's own error is above; after installing it, 'brew doctor' explains most failures" ;;
-    setup_claude_hooks) echo "~/dotfiles/scripts/.local/bin/claude-hooks-install.sh shows the error (needs jq)" ;;
+    setup_claude_hooks) echo "vishvakarma doctor shows what's wrong; vishvakarma sync retries" ;;
     setup_system_services) echo "for each failed unit: systemctl status <unit>; journalctl -b -u <unit>" ;;
     setup_groups) echo "sudo usermod -aG <group> \$USER, then log out and back in" ;;
     setup_user_services)
@@ -701,9 +701,11 @@ setup_brew() {
 }
 
 setup_claude_hooks() {
-  # ~/.claude/CLAUDE.md comes from the stowed claude/ package; settings.json
-  # is merged into rather than stowed (see the script for why).
-  "$DOTFILES_DIR/scripts/.local/bin/claude-hooks-install.sh"
+  # ~/.claude/CLAUDE.md comes from the stowed claude/ package. The hooks are a
+  # vishvakarma fragment (claude/.local/share/vishvakarma.d/dotfiles.toml):
+  # vishvakarma is the one writer of ~/.claude/settings.json (its ADR 11).
+  command -v vishvakarma >/dev/null || return 0
+  vishvakarma sync -q
 }
 
 setup_system_services() {

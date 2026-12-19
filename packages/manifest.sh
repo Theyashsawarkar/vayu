@@ -80,6 +80,8 @@ STOW_REAL_DIRS=(
   .config/systemd/user/vesha.service.d .config/systemd/user/vishvakarma.service.d
   .config/systemd/user/ekatva.service.d .config/systemd/user/sutradhar.service.d
   .local .local/bin .local/share .local/share/applications .local/state
+  # vishvakarma fragments: other tools drop theirs here too, so never a link into this repo.
+  .local/share/vishvakarma.d
   .tmux .tmux/scripts
   .gradle
 )

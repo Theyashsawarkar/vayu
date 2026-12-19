@@ -1,0 +1,52 @@
+# Vayu's (dotfiles') part of the agent stack: a vishvakarma fragment (ADR 11).
+# `vishvakarma sync` puts these hooks in ~/.claude/settings.json, each once,
+# and takes them out again if they're removed here. Replaces the old
+# claude-hooks-install.sh.
+
+# After any edit to a keybinding source: keybind-search.py --check, failures
+# reported back to Claude (see ~/dotfiles/CLAUDE.md, "Keybindings").
+[hooks.keybind-check]
+event = "PostToolUse"
+matcher = "Edit|Write|MultiEdit"
+command = "~/.local/bin/keybind-check-hook.sh"
+timeout = 30
+status = "Checking keybinding registry..."
+
+# tmux's "N waiting" capsule: a session in another pane finished or asks you
+# something (prefix a jumps to it).
+[hooks.tmux-pre-ask]
+event = "PreToolUse"
+matcher = "AskUserQuestion"
+command = "~/.local/bin/claude-tmux hook PreToolUse"
+timeout = 5
+
+[hooks.tmux-post-ask]
+event = "PostToolUse"
+matcher = "AskUserQuestion"
+command = "~/.local/bin/claude-tmux hook PostToolUse"
+timeout = 5
+
+[hooks.tmux-stop]
+event = "Stop"
+command = "~/.local/bin/claude-tmux hook Stop"
+timeout = 5
+
+[hooks.tmux-notification]
+event = "Notification"
+command = "~/.local/bin/claude-tmux hook Notification"
+timeout = 5
+
+[hooks.tmux-prompt]
+event = "UserPromptSubmit"
+command = "~/.local/bin/claude-tmux hook UserPromptSubmit"
+timeout = 5
+
+[hooks.tmux-session-start]
+event = "SessionStart"
+command = "~/.local/bin/claude-tmux hook SessionStart"
+timeout = 5
+
+[hooks.tmux-session-end]
+event = "SessionEnd"
+command = "~/.local/bin/claude-tmux hook SessionEnd"
+timeout = 5
