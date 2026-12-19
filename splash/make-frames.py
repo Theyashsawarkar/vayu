@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
-"""Renders the Vayu boot logo animation (M1: "draw in, then flow") into the
-PNG frames the Plymouth theme plays (splash/theme/). Re-run after changing
-the logo or the timing, and commit the frames with it:
+"""Renders the Vayu boot logo animation into the PNG frames the Plymouth
+theme plays (splash/theme/). Re-run after changing the logo or the timing,
+and commit the frames with it:
 
     splash/make-frames.py
 
-Needs rsvg-convert (librsvg). The frames are transparent; vayu.script
-paints the black background and centres them.
+The logo is read from assets/logo/vayu-logo.svg (the one used everywhere
+else), so the splash can't drift from it. The intro is the motion of
+assets/logo/vayu-logo-animated.svg, frame for frame:
 
-  intro-NNN.png  the letters write themselves, then the wind line sweeps
-                 out and curls (played once)
+  intro-NNN.png  the two glass triangles weave themselves in (the upward
+                 one first, the downward one 0.5 s later), the smoke core
+                 settles, then यं rises into place (played once, 2.5 s)
   logo.png       the finished logo, shown under every glow frame
-  glow-NNN.png   a soft light running along the wind line (looped)
+  glow-NNN.png   a soft light circling each triangle, half a turn apart,
+                 passing under the crossings like the strokes do (looped)
 
-Dash lengths are computed here from the path geometry rather than with
-SVG's pathLength, so the result doesn't depend on the renderer.
+Needs rsvg-convert (librsvg). The frames are transparent; vayu.script
+paints the black background and centres them. Dash lengths are computed
+here from the path geometry rather than with SVG's pathLength, so the
+result doesn't depend on the renderer.
 """
 import math
 import os
@@ -23,64 +28,51 @@ import subprocess
 import sys
 import tempfile
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+LOGO = os.path.join(HERE, "..", "assets", "logo", "vayu-logo.svg")
+
 FPS = 25
-# Canvas in logo units, and the pixel size of a frame at 1920x1080
-# (vayu.script scales the frames to other screen heights).
-VIEW = (-12, -8, 318, 126)
-WIDTH = 541
-HEIGHT = round(WIDTH * VIEW[3] / VIEW[2])
+# Pixel size of a frame on a 1080-pixel-high screen (vayu.script scales the
+# frames to other heights). The mark fills ~75% of its 200-unit viewBox.
+SIZE = 280
 
-LETTERS = [  # V, A (no crossbar), Y, U
-    "M0 0 L22 52 L44 0",
-    "M84 52 L106 0 L128 52",
-    "M168 0 L190 27 L212 0 M190 27 V52",
-    "M252 0 V32 C252 45 262 52 274 52 C286 52 296 45 296 32 V0",
-]
-WIND = "M-6 80 H262 C284 80 300 90 294 102 C289 111 276 109 277 99"
-
-# Timing, in seconds, as in the approved browser preview.
-LETTER_DUR, LETTER_STAGGER = 0.9, 0.15
-WIND_START, WIND_DUR = 0.9, 1.2
-INTRO_END = 2.2
-GLOW_PERIOD = 2.4
-GLOW_LEN = 0.12  # fraction of the wind line lit at once
-
-GRADIENT = ('<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" '
-            'x2="300" y2="0"><stop offset="0" stop-color="#cba6f7"/>'
-            '<stop offset="1" stop-color="#f5e0dc"/></linearGradient>')
+# Timing, in seconds, as in vayu-logo-animated.svg.
+EASE = (.65, 0, .35, 1)          # the house curve (slow in, slow out)
+UP_START, DOWN_START, DRAW_DUR = 0.0, 0.5, 1.5
+CORE_START, CORE_DUR = 1.0, 1.0  # fades in from scale .8
+YAM_START, YAM_DUR = 1.5, 1.0    # fades in, rising 8 units
+INTRO_END = 2.5
+GLOW_PERIOD = 4.0                # one turn round a triangle
+GLOW_LEN = 0.14                  # fraction of a triangle lit at once
+GLOW_OPACITY = 0.55
 
 
 def path_length(d):
-    """Length of a path made of absolute M/L/H/V/C commands."""
-    tokens = re.findall(r"[MLHVC]|-?[\d.]+", d)
-    total, x, y, i, cmd = 0.0, 0.0, 0.0, 0, None
+    """Length of a path made of absolute M/L/Q/Z commands (the logo's)."""
+    tokens = re.findall(r"[MLQZ]|-?\d*\.?\d+", d)
+    total, x, y, sx, sy, i, cmd = 0.0, 0.0, 0.0, 0.0, 0.0, 0, None
     while i < len(tokens):
         if tokens[i].isalpha():
             cmd = tokens[i]
             i += 1
         nums = lambda n: [float(t) for t in tokens[i:i + n]]
         if cmd == "M":
-            x, y = nums(2); i += 2
-        elif cmd in "LHV":
-            if cmd == "L":
-                nx, ny = nums(2); i += 2
-            elif cmd == "H":
-                nx, ny = nums(1)[0], y; i += 1
-            else:
-                nx, ny = x, nums(1)[0]; i += 1
-            total += math.hypot(nx - x, ny - y)
-            x, y = nx, ny
-        elif cmd == "C":
-            x1, y1, x2, y2, nx, ny = nums(6); i += 6
+            x, y = nums(2); sx, sy = x, y; i += 2
+        elif cmd == "L":
+            nx, ny = nums(2); i += 2
+            total += math.hypot(nx - x, ny - y); x, y = nx, ny
+        elif cmd == "Q":
+            cx, cy, nx, ny = nums(4); i += 4
             px, py = x, y
-            for k in range(1, 201):
-                t = k / 200
-                mt = 1 - t
-                bx = mt**3 * x + 3 * mt * mt * t * x1 + 3 * mt * t * t * x2 + t**3 * nx
-                by = mt**3 * y + 3 * mt * mt * t * y1 + 3 * mt * t * t * y2 + t**3 * ny
-                total += math.hypot(bx - px, by - py)
-                px, py = bx, by
+            for k in range(1, 101):
+                t = k / 100; mt = 1 - t
+                bx = mt * mt * x + 2 * mt * t * cx + t * t * nx
+                by = mt * mt * y + 2 * mt * t * cy + t * t * ny
+                total += math.hypot(bx - px, by - py); px, py = bx, by
             x, y = nx, ny
+        elif cmd == "Z":
+            total += math.hypot(sx - x, sy - y); x, y = sx, sy
+            cmd = None
     return total
 
 
@@ -99,58 +91,67 @@ def bezier(x1, y1, x2, y2):
     return f
 
 
-draw_letter = bezier(.6, 0, .3, 1)
-draw_wind = bezier(.5, 0, .2, 1)
-run_glow = bezier(.45, 0, .25, 1)
+ease = bezier(*EASE)
 
 
-def stroke(d, width, drawn):
-    """A gradient stroke with only the first `drawn` fraction visible. Each
-    subpath (the Y's stem) is its own <path>, drawn after the one before:
-    cairo restarts the dash at every moveto, which left a dot there."""
-    subpaths = ["M" + s for s in d.split("M") if s.strip()]
-    lengths = [path_length(s) for s in subpaths]
-    left = sum(lengths) * drawn
-    out = ""
-    for s, length in zip(subpaths, lengths):
-        if left <= 0:
-            break
-        dash = "" if left >= length else (
-            f' stroke-dasharray="{left:.3f} {length * 2:.3f}"')
-        out += (f'<path d="{s.strip()}" fill="none" stroke="url(#g)" stroke-width="{width}" '
-                f'stroke-linecap="round" stroke-linejoin="round"{dash}/>')
-        left -= length
-    return out
-
-
-def svg(body, defs=""):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{" ".join(map(str, VIEW))}" '
-            f'width="{WIDTH}" height="{HEIGHT}"><defs>{GRADIENT}{defs}</defs>{body}</svg>')
-
-
-def progress(t, start, dur, ease):
+def progress(t, start, dur):
     return ease(min(max((t - start) / dur, 0.0), 1.0))
 
 
+with open(LOGO) as f:
+    SOURCE = f.read()
+OPEN = re.search(r"<svg[^>]*>", SOURCE).group(0)
+DEFS = re.search(r"<defs>.*?</defs>", SOURCE, re.S).group(0)
+BODY = SOURCE[SOURCE.index("</defs>") + len("</defs>"):SOURCE.rindex("</svg>")]
+D = {c: re.search(rf'class="{c}" d="([^"]+)"', SOURCE).group(1) for c in ("bu", "bd")}
+LEN = {c: path_length(d) for c, d in D.items()}
+
+
+def with_size(svg_open):
+    svg_open = re.sub(r'\swidth="[^"]*"', f' width="{SIZE}"', svg_open)
+    return re.sub(r'\sheight="[^"]*"', f' height="{SIZE}"', svg_open)
+
+
+def dashed(text, cls, drawn):
+    """Show only the first `drawn` fraction of every `cls` path (the stroke
+    and the matching cut in the other triangle's mask, so the weave grows
+    with the line, as in the animated SVG)."""
+    if drawn >= 1:
+        return text
+    n = LEN[cls]
+    dash = f' stroke-dasharray="{max(drawn * n, 0.001):.3f} {n * 2:.3f}"'
+    if drawn <= 0:
+        dash += ' stroke-opacity="0"'
+    return text.replace(f'class="{cls}" ', f'class="{cls}"{dash} ')
+
+
 def intro_frame(t):
-    body = "".join(stroke(d, 4, progress(t, i * LETTER_STAGGER, LETTER_DUR, draw_letter))
-                   for i, d in enumerate(LETTERS))
-    return svg(body + stroke(WIND, 3, progress(t, WIND_START, WIND_DUR, draw_wind)))
+    up = progress(t, UP_START, DRAW_DUR)
+    down = progress(t, DOWN_START, DRAW_DUR)
+    core = progress(t, CORE_START, CORE_DUR)
+    yam = progress(t, YAM_START, YAM_DUR)
+    defs = dashed(dashed(DEFS, "bu", up), "bd", down)
+    body = dashed(dashed(BODY, "bu", up), "bd", down)
+    s = 0.8 + 0.2 * core
+    body = body.replace('class="core" ', f'class="core" opacity="{core:.3f}" '
+                        f'transform="translate(100 100) scale({s:.4f}) translate(-100 -100)" ')
+    body = body.replace('class="yam" ', f'class="yam" opacity="{yam:.3f}" '
+                        f'transform="translate(0 {8 * (1 - yam):.3f})" ')
+    return with_size(OPEN) + defs + body + "</svg>"
 
 
 def glow_frame(t):
-    """The light: a blurred white dash travelling along the wind line,
-    fading in over the first 15% of its run and out over the last."""
+    """A short white highlight on each triangle's stroke, at constant speed
+    so the loop has no seam, under the same masks as the strokes."""
     p = t / GLOW_PERIOD
-    opacity = 0.9 * min(1.0, p / 0.15, (1 - p) / 0.15)
-    length = path_length(WIND)
-    offset = (GLOW_LEN - (1 + GLOW_LEN) * run_glow(p)) * length
-    blur = ('<filter id="b" x="-20%" y="-50%" width="140%" height="200%">'
-            '<feGaussianBlur stdDeviation="1.6"/></filter>')
-    body = (f'<path d="{WIND}" fill="none" stroke="#fff" stroke-width="3.5" '
-            f'stroke-linecap="round" stroke-dasharray="{GLOW_LEN * length:.3f} {length * 2:.3f}" '
-            f'stroke-dashoffset="{offset:.3f}" opacity="{opacity:.3f}" filter="url(#b)"/>')
-    return svg(body, blur)
+    body = ""
+    for cls, mask, phase in (("bu", "mu", 0.0), ("bd", "md", 0.5)):
+        n = LEN[cls]
+        offset = -((p + phase) % 1.0) * n
+        body += (f'<g mask="url(#{mask})"><path d="{D[cls]}" stroke="#fff" stroke-width="7" '
+                 f'stroke-opacity="{GLOW_OPACITY}" stroke-dasharray="{GLOW_LEN * n:.3f} {n:.3f}" '
+                 f'stroke-dashoffset="{offset:.3f}"/></g>')
+    return with_size(OPEN) + DEFS + body + "</svg>"
 
 
 def render(svg_text, out):
@@ -163,7 +164,7 @@ def render(svg_text, out):
 
 
 def main():
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "theme")
+    out = os.path.join(HERE, "theme")
     os.makedirs(out, exist_ok=True)
     for name in os.listdir(out):
         if re.fullmatch(r"(intro|glow)-\d{3}\.png|logo\.png", name):
@@ -175,7 +176,8 @@ def main():
     render(intro_frame(INTRO_END), f"{out}/logo.png")
     for n in range(glow):
         render(glow_frame(n / FPS), f"{out}/glow-{n:03d}.png")
-    print(f"{intro} intro + {glow} glow frames, {WIDTH}x{HEIGHT}, in {out}")
+    print(f"{intro} intro + {glow} glow frames, {SIZE}x{SIZE}, in {out}")
+    return 0
 
 
 if __name__ == "__main__":

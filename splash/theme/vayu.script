@@ -1,11 +1,11 @@
 # Vayu boot splash (Plymouth script theme), installed by splash/apply.sh.
-# Plays the intro once (the letters write themselves, the wind line sweeps
-# out and curls), then loops a light running along the wind line until the
-# login screen takes over. Frames come from splash/make-frames.py, drawn
+# Plays the intro once (the two glass triangles weave themselves in, the
+# smoke core settles, then यं rises), then loops a soft light circling the
+# triangles until the login screen takes over. Frames come from splash/make-frames.py, drawn
 # for a 1080-pixel-high screen and scaled here to any other height.
 
-INTRO = 55;   # intro-000.png .. intro-054.png
-GLOW = 60;    # glow-000.png .. glow-059.png
+INTRO = 62;   # intro-000.png .. intro-061.png
+GLOW = 100;   # glow-000.png .. glow-099.png
 # Plymouth calls refresh() 50 times a second; the frames are 25 fps.
 TICKS_PER_FRAME = 2;
 
@@ -55,7 +55,7 @@ fun refresh() {
 Plymouth.SetRefreshFunction(refresh);
 
 # Prompts and messages (a password, an fsck note) as one quiet line of
-# Mocha "subtext" text below the logo. Esc still switches to the full
+# soft neutral grey text below the logo (Spatial: no colour without meaning). Esc still switches to the full
 # boot log.
 text = Sprite();
 text.SetOpacity(0);
@@ -64,7 +64,7 @@ fun show(line) {
   if (line == "") {
     global.text.SetOpacity(0);
   } else {
-    img = Image.Text(line, 0.65, 0.68, 0.78);
+    img = Image.Text(line, 0.70, 0.70, 0.68);
     global.text.SetImage(img);
     global.text.SetPosition(Window.GetX() + Math.Int((Window.GetWidth() - img.GetWidth()) / 2),
                             global.y + global.logo.GetHeight() + Math.Int(40 * global.scale), 3);

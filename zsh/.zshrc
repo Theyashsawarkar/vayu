@@ -143,8 +143,8 @@ unset _varna
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 
 alias cat="bat"
-alias ls="eza --icons"
-alias ll="eza -l --icons"
+alias ls="eza --icons=auto"
+alias ll="eza -l --icons=auto"
 
 # Zoxide (smart cd)
 eval "$(zoxide init zsh --cmd cd)"
@@ -182,3 +182,5 @@ tmux() {
 
 # kosha (Vayu's package manager): tab completion for its commands and packages.
 (( $+commands[kosha] )) && source <(kosha completions zsh)
+
+ eval "$(vesha init zsh)" 

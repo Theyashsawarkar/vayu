@@ -1,9 +1,10 @@
 # splash/ -- the Vayu boot splash
 
 Between the firmware logo and the login screen, Plymouth shows the Vayu
-logo instead of kernel and systemd text: the letters write themselves, the
-wind line sweeps out and curls, then a soft light keeps running along the
-wind line until tuigreet takes over. Reboot and power-off show it too
+logo instead of kernel and systemd text: the two glass triangles weave
+themselves in, the smoke core settles and यं rises (the motion of
+`assets/logo/vayu-logo-animated.svg`), then a soft light keeps circling
+the triangles until tuigreet takes over. Reboot and power-off show it too
 (Plymouth's own shutdown units): `vayu-splash-hold.service` keeps the
 machine up until the intro has finished even when shutdown is quicker, and
 `vayu-splash-blank.shutdown` keeps the screen black from the logo to the
@@ -12,8 +13,7 @@ Press Esc for the full log.
 
 | File | What |
 |---|---|
-| `logo.svg` | the logo itself (hairline capitals, wind line), for use anywhere |
-| `make-frames.py` | renders the animation into `theme/*.png` (needs `rsvg-convert`) |
+| `make-frames.py` | renders the animation into `theme/*.png` from `assets/logo/vayu-logo.svg`, the one Vayu logo (needs `rsvg-convert`) |
 | `theme/` | the Plymouth script theme, installed to `/usr/share/plymouth/themes/vayu/` |
 | `plymouthd.conf` | selects the theme, no show delay; installed to `/etc/plymouth/` |
 | `vayu-splash-hold.service` | on reboot/power-off, holds the final step until the intro has played (2.6 s from the splash appearing) |

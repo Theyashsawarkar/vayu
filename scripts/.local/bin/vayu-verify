@@ -71,7 +71,17 @@ else while read -r l; do bad "$l"; done <<<"$ai_out"; fi
 section "Vayu's tools (kosha)"
 if command -v kosha >/dev/null && kosha_out=$(kosha doctor 2>&1); then ok "every tool installed by kosha is healthy"
 elif ! command -v kosha >/dev/null; then bad "kosha isn't installed: run install.sh"
-else while read -r l; do [ -n "$l" ] && bad "$l"; done < <(grep -v '^✓' <<<"$kosha_out"); fi
+# One failure per finding ("tool: issue  fix: ..."), from the Findings
+# block; the per-tool table above it (healthy ones too) isn't repeated.
+# If the layout ever changes and nothing parses, show the raw lines.
+else
+  findings=$(sed 's/\x1b\[[0-9;]*m//g' <<<"$kosha_out" | awk '
+    /Findings/ { on = 1; next }  /Summary/ { on = 0 }
+    on && /╰/ { sub(/^[[:space:]]*╰[[:space:]]*/, ""); print tool ": " $0; next }
+    on && NF  { tool = $1 }')
+  [ -n "$findings" ] || findings=$(grep -v '✓' <<<"$kosha_out")
+  while read -r l; do [ -n "$l" ] && bad "$l"; done <<<"$findings"
+fi
 
 section "System files (system/ -> /)"
 if sys_out=$("$DOTFILES_DIR/system/apply.sh" --check 2>&1); then ok "$sys_out"

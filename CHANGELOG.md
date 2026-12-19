@@ -5,6 +5,31 @@ along the way. Newest first. Version markers (`## vX.Y.Z`) mark release
 boundaries on top of the dated entries -- see `docs/VERSIONING.md` for the
 full branch/release process.
 
+## 2026-12-19 (the new logo on the boot splash; a health check's fixes)
+
+- **The boot and reboot splash shows the new Vayu logo**: the two glass triangles
+  weave themselves in, the smoke core settles and यं rises (the motion of
+  `assets/logo/vayu-logo-animated.svg`, 2.5 s), then a soft light circles the
+  triangles until the login screen. `splash/make-frames.py` now reads
+  `assets/logo/vayu-logo.svg`, so the splash can't drift from the logo again;
+  the old hairline-capitals `splash/logo.svg` is gone. The shutdown hold (2.6 s)
+  still covers the intro.
+- **`vayu-verify` was failing 96 checks, mostly false**: `tour/` (the recording
+  kit) was treated as a stow package (36 "LINK" lines); `dotfiles-stow-packages`
+  now skips it. Eleven links made by hand as absolute paths (ekatva scripts,
+  service drop-ins, darshan's desktop file) are now stow's relative ones. And
+  kosha's section printed every healthy tool as a failure once any tool had a
+  finding: it now lists one line per finding. 96 failures -> 6 (tools with
+  local work in progress, left alone).
+- **I/O scheduler rule** matched partitions too (`sd[a-z]*` caught `sda1`), which
+  logged an error at every boot; it now applies to whole disks only.
+- **`ls`/`ll`** broke on any path: eza's `--icons` now takes an optional value
+  and swallowed the path. They use `--icons=auto`.
+- Outside this repo, same day: Sārathi's unit starts its `sarathi-pg` container
+  first (Docker is socket-activated, so the database came up only when something
+  else touched Docker: Sārathi crash-looped for two hours after boot), and Kīrti's
+  reach reader no longer crashes on a lone "." in an X label.
+
 ## 2026-12-19 (the design flow: shilpa and five design plugins)
 
 - **Design plugins for Claude Code**: Hallmark (themes and `sloplint`), unslop (the
